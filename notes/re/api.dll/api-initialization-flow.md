@@ -57,8 +57,8 @@ existing authorization; no additional installation input required at checkpoint.
 
 ## Structured source and splash procedure model (2026-11-03)
 
-User preference: avoid goto in maintained pilot source where structured control
-flow expresses the same behavior. Search found exactly one in src/api-pilot,
+User preference: avoid goto in maintained reconstruction source where structured control
+flow expresses the same behavior. Search found exactly one in src/api,
 startup_window.cpp ready-event branch. Replaced with explicit wait-result tests:
 ready event keeps thread handle, thread termination closes it, other results post
 WM_QUIT then close. No goto statements remain in current src C++/header search.
@@ -254,7 +254,7 @@ address2020d468, third wrapper word, constant65h, value at2020e028. Source names
 and char-pointer interpretation are reconstructed; no callback implementation or
 meaning of every word is claimed.
 
-Added src/api-pilot/initialization_error.cpp in factory COFF translation unit.
+Added src/api/initialization_error.cpp in factory COFF translation unit.
 First trial api-init-error-20261103-001 succeeds at complete48-byte equality after
 three individually verified DIR32 global mappings (offsets7,18,36). Original PE
 export264 association independently checked from pinned EAT. No linked rebuilt
@@ -337,7 +337,7 @@ initialization helpers rather than attempt an infrastructure compiler matrix.
 
 ## Resolver source model built (2026-11-03)
 
-Added src/api-pilot/path_resolver.cpp to the existing factory COFF translation
+Added src/api/path_resolver.cpp to the existing factory COFF translation
 unit. Trial api-path-resolver-20261103-001 uses the unchanged fixed native profile;
 object SHA2566839A27DC137AD5EC0FBC209B8639590BA7D7EEFC2CA56AFF8022B297E3535B2.
 Retained compiled sources/command/receipt under the module-owned run/job paths.
@@ -353,7 +353,7 @@ Assembly snapshot:artifacts/api.dll/api-resolver-source-evidence-20261103.json.
 Native resolver238 bytes, versus258 stored original body addresses (the latter
 is Ghidra body cardinality, not an independently certified contiguous extent).
 resolver-diagnostic.json records eleven native reference fields. Two dependencies
-SelectSuffixSourceBoundaryPilot and CopyPathSourceBoundaryPilot deliberately use
+SelectSuffixSourceBoundary and CopyPathSourceBoundary deliberately use
 ordinary source stack interfaces instead of the original custom register ABIs.
 They remain undefined; do not normalize their calls into original targets or count
 resolver bytes as coverage. Explicit source-boundary names distinguish this model
@@ -371,7 +371,7 @@ No database edits/navigation in this source step; last saved revision507.
 Module clarification: final architecture remains separate fsx.exe and api.dll PE
 images. This trial emits only a COFF object (canonical api-factory.obj). The
 worker transport filename fsx.exe does not change object format or combine DLL
-logic into the EXE. Existing small DLL pilot and final linked API/export gates
+logic into the EXE. Existing small DLL reconstruction and final linked API/export gates
 remain separate from this object evidence.
 
 ## Cookie-helper model repaired (2026-11-03)
@@ -536,7 +536,7 @@ failure or outputFFFFFFFF, otherwise0; helper stdcall3 returns-1 at20133452
 and0 at201334d7. Its output is written only on success. The wrapper deliberately
 reuses its second argument slot as output storage; selector is passed unchanged
 into the helper before overwrite. These are selector values, not proven masks.
-Source names CheckPathExistsPilot/QueryPathAttributesPilot are reconstructed.
+Source names CheckPathExists/QueryPathAttributes are reconstructed.
 No Ghidra edits; revision314 remains saved. Next202-byte dependency reconstruction,
 with path resolution20133d17 and fallback2014507f interfaces checked first.
 

@@ -17,7 +17,7 @@ Names and original macro/file spelling remain reconstructed, not recovered.
 
 ## Message-map source and validation
 
-Canonical FSXAppPilot now uses DECLARE_MESSAGE_MAP and an empty
+Canonical FSXApp now uses DECLARE_MESSAGE_MAP and an empty
 BEGIN_MESSAGE_MAP/END_MESSAGE_MAP, as provided by installed VS2005 MFC headers.
 The generated six-byte MOV EAX,<map>;RET body matches the original. Original
 record0x010012f0 points to thunk0x01002020 and terminator0x010012d8. Both old
@@ -34,7 +34,7 @@ called with no explicit arguments, returned pointer is used as an MSG buffer
 for PeekMessage/TranslateMessage/DispatchMessage; null falls back to a localMSG.
 Thus earlier no-argument UnknownSlot08 source declaration was incomplete.
 
-Canonical interface now has reconstructed int RunMessageLoop(CurrentMessageCallbackPilot)
+Canonical interface now has reconstructed int RunMessageLoop(CurrentMessageCallback)
 at that slot, where the callback returns MSG* and uses WINAPI. Current caller
 sets ECX=this; this particular API body does not read incomingECX. Return word
 is observed zero. Callback's zero-argument calling convention is modeled from

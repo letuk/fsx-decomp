@@ -28,7 +28,7 @@ before callbacks. With +0x38 nonzero, call the controller's +0x18 slot,
 then obtain the external graphics receiver from API IAT `200e1338` and
 call its slot +0x38. The original ignores the first callback return and
 does not null-check the graphics receiver on this notification path.
-The pilot retains this order and virtual dispatch.
+The reconstruction retains this order and virtual dispatch.
 
 ## Controller slots and visibility
 

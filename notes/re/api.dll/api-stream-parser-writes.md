@@ -56,7 +56,7 @@ terminates a full or truncated result and distinguishes invalid capacity
 from truncation. The selected and default list writers use a 1024-byte
 heap buffer and comma separators. The bounded append at `201203f4` and
 the element append both receive a remaining-capacity value but start the
-terminator scan at the buffer base. The pilot retains that limit, including
+terminator scan at the buffer base. The reconstruction retains that limit, including
 its early truncation effect. An empty list still supplies an empty string.
 
 The source uses one write/retry implementation for both path families and

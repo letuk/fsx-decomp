@@ -137,7 +137,7 @@ body and helper200f6451's register ABI; callback/filter implementation and final
 GetApplication/VTable linking remain open. This supersedes older next-step cells.
 
 Build ownership: API runs and completed job snapshots are separated under
-vm-share/modules/api/{runs,jobs}; canonical outputs api-pilot.dll/map/pdb.
+vm-share/modules/api/{runs,jobs}; canonical outputs api-rebuilt.dll/map/pdb.
 Original fixed-name worker files are under each run's worker-output directory.
 See vm-share/modules/api/README.md and relocation-20261103.json. Existing EXE
 runs/archives, shared toolchains/worker queue and controller lock remain in place.
@@ -150,14 +150,14 @@ including target/initial-state and negative-control gates. GetApplication/full
 VTable integration remains pending. API-03 initializer/allocator source builds,
 but both heap bodies remain unmatched; a source-identical GL/LTCG control gives
 the same symbolic schedules, so that context question is closed. See
-[api-first-pilot.md](api-first-pilot.md). Next independent package is API-04's
+[api-first-body-match.md](api-first-body-match.md). Next independent package is API-04's
 outer-method/wrapper reconstruction; no blind heap permutations. This update
 supersedes the initial state cells below, not their completion requirements.
 
 2026-11-03. User-authorized next module after fsx.exe. Project documentation is
 English. Goal: reconstruct ordinary C++ with independently checked ABI, then
 target-validated linked body matches, expanding toward module code/data coverage.
-No promise of whole-file identity or a runnable replacement from partial pilots.
+No promise of whole-file identity or a runnable replacement from partial reconstructions.
 
 ## Fixed input and inherited evidence
 
@@ -187,7 +187,7 @@ own controls. Preserve the accepted EXE source and immutable41 ledger.
 | API-00 | Pin DLL, PE sections/directories, imports/exports and live identity | Reproducible inventory, export ordinal/name map, byte anchors and saved-state record; no generic match percentage | Complete for initial PE/boundary scope |
 | API-01 | EXE/DLL Application boundary: getter, four slots, globals, callback ABI | Cross-binary argument/return ledger; independently inspect stored VTable types and target signatures; document unresolved exception returns/lifetime paths | Initial boundary gate established; zero-argument original convention and deeper lifetime/concurrency questions remain explicit |
 | API-02 | Isolated comparison-only DLL build and first small bodies | Separate DLL job profile, effective source/command/library hashes, EXE regressions protected; first target GetWindowHandle21 bytes, then GetApplication72 bytes; validate references and export144 independently | Linked window21; factory72/table16 object gates complete; final linked factory/export table pending |
-| API-03 | Private heap dependency slice:2013623e,20135dd9 and direct helpers | Initialization/alloc/free/error-mode ABI, data ownership and initial state; bounded body pilots with no fake dependency equivalence claims | Allocator/initializer/reallocator/registration source compiled; helper whole matches remain open, native permutations stopped |
+| API-03 | Private heap dependency slice:2013623e,20135dd9 and direct helpers | Initialization/alloc/free/error-mode ABI, data ownership and initial state; bounded body reconstructions with no fake dependency equivalence claims | Allocator/initializer/reallocator/registration source compiled; helper whole matches remain open, native permutations stopped |
 | API-04 | Lifecycle wrappers: Initialize2012048a, slot042012052a, slot0820122817, common wrapper2013e3c1 | Five-word initializer ABI, callback return/SEH behavior, exit and message callback contract, full body/reference checks | Shutdown11/loop29/SEH137 and FDI140 object code verified; Initialize123 partial bytes only; implementations/link integration open |
 | API-05 | Initialization implementation rooted at20120869 | Establish real reachable instruction ranges across unusual transfers, identify phases and outputs, split into dependency-sized subpackages; then reconstruct each | Init/main-window/language success-flow inventories and geometry source/type checkpoint established. New monitor/geometry/language source remains unmatched; complete-code ledger1028. Next font lifecycle20121083/enumeration, then dependency integration; see api-window-geometry.md, api-language-module.md and api-code-ledger.md |
 | API-06 | Shutdown20120ed5 and message loop20122ae1 | Object teardown, callback/global lifetime, event/window operations and return behavior; code/data regression gates | Splash-stop2013b6a498-byte gate verified as shared lifecycle dependency; main shutdown/loop implementation pending |
@@ -224,7 +224,7 @@ control transfers merely to make the decompiler emit C.
   outcome, at most3 targeted trials. Stop earlier on success, identical output,
   lost reference mapping or regression. A new question requires new evidence.
 - Use natural C++ and compiler output. No arbitrary byte masking, binary patching,
-  fake original padding or guessed class sizes. Tiny isolated pilots are explicitly
+  fake original padding or guessed class sizes. Tiny isolated reconstructions are explicitly
   comparison-only; unresolved external dependencies remain unresolved.
 - Retain unique job IDs, original/effective sources, compiler/linker command,
   receipt and EXE/DLL/PDB/MAP/disassembly hashes. No automatic baseline promotion.

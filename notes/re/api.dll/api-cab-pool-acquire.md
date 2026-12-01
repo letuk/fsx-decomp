@@ -13,7 +13,7 @@ Ghidra access was read-only.
 
 ## Scope and source entry
 
-All five pool call sites now use AcquireCabPoolLockForStreamPoolsPilot with
+All five pool call sites now use AcquireCabPoolLockForStreamPools with
 mode 0, 1 or 3. Those original calls set infinite timeout, nonalertable waits,
 zero policy flags and NULL callback. The source entry takes only state and
 mode. Original 20146e07 has EDI receiver and six stack words. General modes,

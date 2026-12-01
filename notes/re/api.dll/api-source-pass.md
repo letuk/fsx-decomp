@@ -13,7 +13,7 @@ The original broad pass used VS2005 SP1. No extra agents were used.
 
 Target: `original/api.dll`, SHA256
 `9CD195AEADA1505F8CA73C6419AB0F03A8E7E7FC08550B754A4CC4030C370003`.
-All addresses below are original VAs. Generated and pilot names are reconstructed.
+All addresses below are original VAs. Generated and reconstruction names are reconstructed.
 
 ## Live evidence and whole-model inventory
 
@@ -58,7 +58,7 @@ All 5,077 internal entries have an automated-route disposition in
 1,447 storage/control-flow cases; 1,016 caller/callee argument-count conflicts;
 193 entries with retained native compiler contract diagnostics. Categories are
 ordered by the generator, not an exhaustive independent defect classification.
-Pending automated rows can already have hand-maintained pilot source.
+Pending automated rows can already have hand-maintained reconstruction source.
 
 Build profiles remain `/O2 /Oy- /hotpatch /GS /MD /Zi /GL- /Gy /GR-`, compiler
 14.00.50727.762. These settings are a tested candidate, not proven original flags.

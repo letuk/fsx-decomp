@@ -78,7 +78,7 @@ The InitInstance diagnostic remains777 vs769 bytes,246 instructions/frame0x554,
 43 non-branch positional differences; ShowErrorMessage remains two bytes. Thus
 this library correction resolves the CRT table discrepancy, not those near-matches.
 
-Adopted CrtLibrary Auto: RTM for MfcWindows, InstalledSP1 for ConsolePilot.
+Adopted CrtLibrary Auto: RTM for MfcWindows, InstalledSP1 for ConsoleHarness.
 Explicit -CrtLibrary InstalledSP1 retains the old control. The RTM file hash is
 pinned; an RTM MFC build must also pass the C initializer table role/order gate.
 The library does not need installing in XP: the linker reads the existing share.

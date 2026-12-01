@@ -24,13 +24,13 @@ const expected = original.subarray(offset, offset + size);
 
 const object = fs.readFileSync(run + '/api-factory.obj');
 const coff = parseNativeCoff(object);
-const symbol = coff.unique('_RegisterCabBufferCachePilot');
+const symbol = coff.unique('_RegisterCabBufferCache');
 const section = coff.sections[symbol.section - 1];
 assert.equal(symbol.value, 0);
 assert.equal(section.size, size);
 const candidate = object.subarray(section.raw, section.raw + size);
 const fields = [
-    {offset: 1, type: 20, target: 0x201274a6, name: '_InitializeCabBufferCachePilot'},
+    {offset: 1, type: 20, target: 0x201274a6, name: '_InitializeCabBufferCache'},
     {offset: 6, type: 6, target: 0x201eeeed, name: '?CleanUpCabBufferCache@@YAXXZ'},
     {offset: 11, type: 20, target: 0x20148c1f, name: '_atexit'}
 ];
@@ -60,7 +60,7 @@ for (const at of [0, size - 1]) {
     changed[at] ^= 1;
     assert.throws(() => verify(changed, relocations));
 }
-const wrongCallback = relocations.map(r => r.offset === 6 ? {...r, name: '_InitializeCabBufferCachePilot'} : r);
+const wrongCallback = relocations.map(r => r.offset === 6 ? {...r, name: '_InitializeCabBufferCache'} : r);
 assert.throws(() => verify(candidate, wrongCallback));
 
 const generated = JSON.parse(fs.readFileSync('scripts/matching/api-source-pass-accepted.json'));

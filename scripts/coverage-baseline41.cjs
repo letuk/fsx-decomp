@@ -7,7 +7,7 @@ const oh=hash('original/fsx.exe'), rh=hash(archive+'/fsx.exe');
 assert.equal(oh,'61FAE3F2B6F4338BB9D45FCC87A8FCAA1C56876088BFD9DD2BF950B1C5A57735');
 assert.equal(rh,'6953DEA3584BECDFBE03A0D55511D8B4093A593F421603B97EE3938214E8580B');
 const c=json(evidence), hex=n=>n.toString(16).padStart(8,'0').toUpperCase(), num=v=>typeof v==='number'?v:parseInt(v,16);
-for(const x of Object.values(c)){if(x.OriginalSHA256)assert.equal(x.OriginalSHA256,oh);if(x.RebuiltSHA256||x.PilotSHA256)assert.equal(x.RebuiltSHA256||x.PilotSHA256,rh);}
+for(const x of Object.values(c)){if(x.OriginalSHA256)assert.equal(x.OriginalSHA256,oh);if(x.RebuiltSHA256)assert.equal(x.RebuiltSHA256,rh);}
 const map=read(archive+'/fsx.map').toString(), symbols=new Map();
 for(const m of map.matchAll(/^\s*\w{4}:\w{8}\s+(\S+)\s+([\da-f]{8})\b/gim)) symbols.set(m[1],num(m[2]));
 function sym(s){assert(symbols.has(s),'Missing MAP symbol '+s);return symbols.get(s);}
@@ -22,30 +22,30 @@ function add(label,o,r,n,status,category,check,rule='',rn=n){
  const row={id:'R'+String(claims.length+1).padStart(4,'0'),label,category,status,original:o==null?null:{va:hex(o),bytes:n},rebuilt:r==null?null:{va:hex(r),bytes:rn},evidence:check,normalization:rule||'none',originalSHA256:oh,rebuiltSHA256:rh};claims.push(row);return row;
 }
 const normalized='Only individually checked address/displacement fields are replaced after target, import, string or state validation; see named comparator. All remaining bytes compared.';
-const scripts={Lifecycle:'app-lifecycle',Copy:'copy-pilot',Dispatch:'app-dispatch',Formatter:'formatter-pilot',PreCInit:'pre-c-init',AtlCodepage:'atl-codepage',CrtFailureStack:'crt-failure-stack',StaticInitialization:'static-glue',CrtOnexit:'crt-onexit',CrtImageHelpers:'crt-image-helpers',RuntimeRemainders:'runtime-remainders',CrtStartup:'crt-startup',Version:'version-pilot',PreCppInit:'pre-cpp-init',DataConstants:'data-constants'};
+const scripts={Lifecycle:'app-lifecycle',Copy:'string-copy',Dispatch:'app-dispatch',Formatter:'string-format',PreCInit:'pre-c-init',AtlCodepage:'atl-codepage',CrtFailureStack:'crt-failure-stack',StaticInitialization:'static-glue',CrtOnexit:'crt-onexit',CrtImageHelpers:'crt-image-helpers',RuntimeRemainders:'runtime-remainders',CrtStartup:'crt-startup',Version:'version-checks',PreCppInit:'pre-cpp-init',DataConstants:'data-constants'};
 function walk(x,p,cat,check){if(!x||typeof x!=='object')return;
- const r=x.RebuiltVA||x.PilotVA,n=x.Length||x.Bytes||x.RegionLength;
+ const r=x.RebuiltVA,n=x.Length||x.Bytes||x.RegionLength;
  if(x.OriginalVA&&r&&n){const raw=x.RawExactMatch===true, norm=x.AddressNormalizedExactMatch===true||x.RegionAddressNormalizedExactMatch===true||x.TargetNormalizedExactMatch===true||x.TargetsVerified===true||x.InitialZeroMatch===true;
  if(raw||norm)add(x.Name||x.Role||x.Function||p,x.OriginalVA,r,n,raw?'exact raw':'target-validated normalized',cat,check+'#'+p,raw?'':normalized);
  }
  for(const [k,v]of Object.entries(x))if(typeof v==='object')walk(v,p+'.'+k,cat,check);
 }
-for(const [k,s]of Object.entries(scripts)){const x=c[k];assert.equal(x.OriginalSHA256,oh);assert.equal(x.RebuiltSHA256||x.PilotSHA256,rh);walk(x,k,k==='DataConstants'?'executable-section data':'executable code',evidence+'; scripts/compare-'+s+'.ps1');}
+for(const [k,s]of Object.entries(scripts)){const x=c[k];assert.equal(x.OriginalSHA256,oh);assert.equal(x.RebuiltSHA256,rh);walk(x,k,k==='DataConstants'?'executable-section data':'executable code',evidence+'; scripts/compare-'+s+'.ps1');}
 // Explicit dependencies whose compact reports omit address pairs. Extents from comparator source.
 function body(o,s,n,check,raw=false){add(s,o,sym(s),n,raw?'exact raw':'target-validated normalized','executable code',evidence+'#'+check+'; scripts/compare-'+({Ole:'ole-filter',CrtStartup:'crt-startup',PreCInit:'pre-c-init',PreCppInit:'pre-cpp-init',StaticInitialization:'static-glue'}[check])+'.ps1',raw?'':normalized);}
 for(const [o,s,n,k,raw]of [
- [0x10018e0,'?InitializeOleAndMessageFilterPilot@@YAHXZ',237,'Ole'],[0x10018d0,'?OnMessagePending@FSXMessageFilterPilot@@UAEHPBUtagMSG@@@Z',8,'Ole',true],
- [0x1002ca8,'__ehhandler$?InitializeOleAndMessageFilterPilot@@YAHXZ',27,'Ole'],[0x100262e,'_WinMainCRTStartup',10,'CrtStartup'],[0x10029d4,'___security_init_cookie',148,'CrtStartup'],[0x1002940,'__SEH_prolog4',69,'CrtStartup'],[0x1002985,'__SEH_epilog4',20,'CrtStartup',true],[0x1002c03,'_WinMain@16',5,'CrtStartup'],[0x10029cc,'__matherr',3,'PreCInit',true],[0x100299e,'__setdefaultprecision',41,'PreCInit'],[0x10027d9,'__RTC_Initialize',36,'PreCInit'],[0x1002802,'__RTC_Terminate',36,'PreCppInit'],[0x1002c0d,'?AfxInitialize@@YGHHK@Z',38,'StaticInitialization']])body(o,s,n,k,raw);
-const vt=sym('??_7FSXMessageFilterPilot@@6B@');
+ [0x10018e0,'?InitializeOleAndMessageFilter@@YAHXZ',237,'Ole'],[0x10018d0,'?OnMessagePending@FSXMessageFilter@@UAEHPBUtagMSG@@@Z',8,'Ole',true],
+ [0x1002ca8,'__ehhandler$?InitializeOleAndMessageFilter@@YAHXZ',27,'Ole'],[0x100262e,'_WinMainCRTStartup',10,'CrtStartup'],[0x10029d4,'___security_init_cookie',148,'CrtStartup'],[0x1002940,'__SEH_prolog4',69,'CrtStartup'],[0x1002985,'__SEH_epilog4',20,'CrtStartup',true],[0x1002c03,'_WinMain@16',5,'CrtStartup'],[0x10029cc,'__matherr',3,'PreCInit',true],[0x100299e,'__setdefaultprecision',41,'PreCInit'],[0x10027d9,'__RTC_Initialize',36,'PreCInit'],[0x1002802,'__RTC_Terminate',36,'PreCppInit'],[0x1002c0d,'?AfxInitialize@@YGHHK@Z',38,'StaticInitialization']])body(o,s,n,k,raw);
+const vt=sym('??_7FSXMessageFilter@@6B@');
 add('Filter deleting destructor',0x10018a0,b.u32(vt+4),35,'target-validated normalized','executable code',evidence+'#Ole',normalized);
 add('Filter vtable',0x1001458,vt,112,'target-validated normalized','executable-section data',evidence+'#Ole','28 individually verified dispatch targets; original class name/size not inferred.');
 for(const i of [2,3,4])add('Filter RET leaf slot '+i,a.u32(0x1001458+i*4),b.u32(vt+i*4),i===3?1:3,'exact raw','executable code',evidence+'#Ole');
-const ha=0x1002ca8,hb=sym('__ehhandler$?InitializeOleAndMessageFilterPilot@@YAHXZ');
+const ha=0x1002ca8,hb=sym('__ehhandler$?InitializeOleAndMessageFilter@@YAHXZ');
 const ia=a.u32(ha+18),ib=b.u32(hb+18),ua=a.u32(ia+8),ub=b.u32(ib+8),ca=a.u32(ua+4),cb=b.u32(ub+4);
 for(const [label,o,r,n,cat]of [['OLE FuncInfo',ia,ib,36,'executable-section data'],['OLE unwind map',ua,ub,8,'executable-section data'],['OLE unwind cleanup',ca,cb,8,'executable code'],['OLE delete adapter',a.rel(ca,4),b.rel(cb,4),10,'executable code']])add(label,o,r,n,'target-validated normalized',cat,evidence+'#Ole; scripts/compare-ole-filter.ps1',normalized);
-const t=c.Target;assert.equal(t.PilotSHA256,rh);
-add('ShowErrorMessage whole body',t.OriginalVA,t.PilotVA,t.Length,'known difference','executable code',evidence+'#Target','16 validated reference fields; remaining offsets 0xDB/0xDC. No complete body certification.');
-add('InitInstance whole body',0x10019e0,sym('?InitInstance@FSXAppPilot@@UAEHXZ'),769,'known difference','executable code',archive+'/initinstance-operands.json; '+archive+'/initinstance-blocks.json','CFG pairing and instruction diagnostics only; no full body certification.',777);
+const t=c.Target;assert.equal(t.RebuiltSHA256,rh);
+add('ShowErrorMessage whole body',t.OriginalVA,t.RebuiltVA,t.Length,'known difference','executable code',evidence+'#Target','16 validated reference fields; remaining offsets 0xDB/0xDC. No complete body certification.');
+add('InitInstance whole body',0x10019e0,sym('?InitInstance@FSXApp@@UAEHXZ'),769,'known difference','executable code',archive+'/initinstance-operands.json; '+archive+'/initinstance-blocks.json','CFG pairing and instruction diagnostics only; no full body certification.',777);
 const thunkFile='artifacts/fsx.exe/all-import-thunk-placement41-20261103.json', th=json(thunkFile);assert.equal(th.RebuiltSHA256,rh);assert.equal(th.OriginalSHA256,oh);
 for(const x of th.Thunks){add(x.Identity,x.OriginalVA,x.RebuiltVA,6,'target-validated normalized','executable code',thunkFile,'FF25 opcode and unique IAT import identity validated.');if(x.OriginalTrailingCCBytes)add(x.Identity+' trailing CC',num(x.OriginalVA)+6,num(x.RebuiltVA)+6,x.OriginalTrailingCCBytes,'exact raw','padding/unknown zeros',thunkFile);}
 const dataFile='artifacts/fsx.exe/writable-data-layout41-20261103.json',d=json(dataFile);assert.equal(d.RebuiltSHA256,rh);assert.equal(d.OriginalSHA256,oh);
@@ -53,13 +53,13 @@ for(const x of d.ValidatedRanges){const equal=a.at(num(x.OriginalVA),x.Bytes).eq
 // Correct category of zero-storage children encountered in DataConstants.
 for(const x of claims)if(num(x.original.va)>=0x1004000)x.category='writable state';
 const dc=c.DataConstants;add('SafeSEH table',0x1001560,sym('___safe_se_handler_table'),8,'target-validated normalized','executable-section data',evidence+'#DataConstants','Both handler RVAs validated.');
-for(const [label,o,r,n]of [['CRT EH4 scope table',0x1002d80,b.u32(num(c.CrtStartup.RebuiltVA)+3),40],['onexit EH4 scope table',0x1002da8,b.u32(num(c.CrtOnexit.Onexit.RebuiltVA)+3),28],['Exception pointer pair',0x10012d0,b.u32(num(c.CrtFailureStack.FailureReporter.RebuiltVA)+0xd5),8],['C++ initializer table',0x1001238,sym('___xc_a'),24],['C initializer table',0x1001250,sym('___xi_a'),12],['Message map',0x10012f0,b.u32(sym('?GetMessageMap@FSXAppPilot@@MBEPBUAFX_MSGMAP@@XZ')+1),8]])add(label,o,r,n,'target-validated normalized','executable-section data',evidence+'; corresponding CRT/static/dispatch comparator',normalized);
-const msg=b.u32(sym('?GetMessageMap@FSXAppPilot@@MBEPBUAFX_MSGMAP@@XZ')+1);
+for(const [label,o,r,n]of [['CRT EH4 scope table',0x1002d80,b.u32(num(c.CrtStartup.RebuiltVA)+3),40],['onexit EH4 scope table',0x1002da8,b.u32(num(c.CrtOnexit.Onexit.RebuiltVA)+3),28],['Exception pointer pair',0x10012d0,b.u32(num(c.CrtFailureStack.FailureReporter.RebuiltVA)+0xd5),8],['C++ initializer table',0x1001238,sym('___xc_a'),24],['C initializer table',0x1001250,sym('___xi_a'),12],['Message map',0x10012f0,b.u32(sym('?GetMessageMap@FSXApp@@MBEPBUAFX_MSGMAP@@XZ')+1),8]])add(label,o,r,n,'target-validated normalized','executable-section data',evidence+'; corresponding CRT/static/dispatch comparator',normalized);
+const msg=b.u32(sym('?GetMessageMap@FSXApp@@MBEPBUAFX_MSGMAP@@XZ')+1);
 add('Empty message map terminator',0x10012d8,b.u32(msg+4),24,'exact raw','executable-section data',evidence+'#Dispatch');
 add('Empty RTC initializer sentinels',0x1001568,sym('___rtc_iaa'),16,'exact raw','executable-section data',evidence+'#PreCInit/#PreCppInit');
 // Independent target readback through previously paired code entries; pointer equality
 // does not promote a near-matched callee to a verified function body.
-const av=sym('??_7FSXAppPilot@@6B@');
+const av=sym('??_7FSXApp@@6B@');
 for(let i=0;i<48;i++){const x=a.u32(0x1001398+4*i),y=b.u32(av+4*i);assert(claims.some(q=>q.category==='executable code'&&q.original&&num(q.original.va)===x&&q.rebuilt&&num(q.rebuilt.va)===y),'Unmapped application slot '+i);add('Application vtable slot '+i,0x1001398+4*i,av+4*i,4,'target-validated normalized','executable-section data','scripts/coverage-baseline41.cjs; '+evidence,'Pointer maps to a paired code entry; callee body status remains separate.');}
 add('Application vtable sharing evidence',0x1001398,av,192,'diagnostic-only','executable-section data',evidence+'#VTableAliases','Alias relations alone do not certify bytes; separate slot claims do.');
 // Import identities are mapped by identity, not by physical slot index.

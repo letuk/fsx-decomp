@@ -8,16 +8,16 @@ const { openImage } = require('./lib/pe32-dll.cjs');
 const root = path.resolve(__dirname, '..');
 const [target, run, ...controls] = process.argv.slice(2);
 const targets = {
-    'checked-add': { entry: 0x2014e674, symbol: '_AddUnsignedCheckedPilot@12' },
-    'check-nonnegative': { entry: 0x201513ba, symbol: '_CheckNonnegativeLongPilot@8', evidenceDate: '20261124' },
-    'checked-subtract': { entry: 0x2015347a, symbol: '_SubtractUnsignedCheckedPilot@12' },
-    'checked-subtract64': { entry: 0x20171131, symbol: '_SubtractUnsigned64CheckedPilot@20' },
-    'compare-unsigned32': { entry: 0x20153784, symbol: '_CompareUnsigned32Pilot@8', diagnostic: true },
+    'checked-add': { entry: 0x2014e674, symbol: '_AddUnsignedChecked@12' },
+    'check-nonnegative': { entry: 0x201513ba, symbol: '_CheckNonnegativeLong@8', evidenceDate: '20261124' },
+    'checked-subtract': { entry: 0x2015347a, symbol: '_SubtractUnsignedChecked@12' },
+    'checked-subtract64': { entry: 0x20171131, symbol: '_SubtractUnsigned64Checked@20' },
+    'compare-unsigned32': { entry: 0x20153784, symbol: '_CompareUnsigned32@8', diagnostic: true },
     'checked-subtract64-forwarder': {
-        entry: 0x201711d2, symbol: '_ForwardUnsigned64SubtractionPilot@20',
-        call: { offset: 21, target: 0x20171131, symbol: '_SubtractUnsigned64CheckedPilot@20' }
+        entry: 0x201711d2, symbol: '_ForwardUnsigned64Subtraction@20',
+        call: { offset: 21, target: 0x20171131, symbol: '_SubtractUnsigned64Checked@20' }
     },
-    'string-compare': { entry: 0x20137fd2, symbol: '_CompareStringsPilot@8', ordinal: 160, diagnostic: true }
+    'string-compare': { entry: 0x20137fd2, symbol: '_CompareStrings@8', ordinal: 160, diagnostic: true }
 };
 assert(run && Object.hasOwn(targets, target), 'Pass a supported target and the retained factory run: ' + Object.keys(targets).join(', '));
 const { entry, symbol, ordinal, diagnostic, call, evidenceDate = '20261119' } = targets[target];

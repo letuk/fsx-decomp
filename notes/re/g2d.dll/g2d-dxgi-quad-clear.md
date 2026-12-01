@@ -14,8 +14,8 @@ and the x86 swap-chain descriptor used for the size comparison.
 | 206db495–206db4bb | Without flag 8, calls 2067ea50 with holder at window +0x160, low three flags as the state index, four color values, depth and stencil reference. Propagates the draw status. |
 | 2069067f, 206b94a9, 206b9544 | Live call sites into 206db390, from 20690570, 206b9440 and 206b94c0 respectively. These provide the upper caller boundary. |
 
-The pilot exposes a standard C++ clear entry and connects the quad
-branch to DrawG2dQuadSourcePilot. It explicitly falls back to the
+The reconstruction exposes a standard C++ clear entry and connects the quad
+branch to DrawG2dQuadSource. It explicitly falls back to the
 device clear when the scissor query returns zero rectangles. The
 original does not test that count. Alternate-target clear at 2067a270
 was subsequently connected in [compositor clear](g2d-dxgi-compositor-clear.md).

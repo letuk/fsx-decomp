@@ -29,17 +29,17 @@ const exportDirectory = originalBytes(base + pe.readUInt32LE(header + 120), 40);
 const ordinalBase = exportDirectory.readUInt32LE(16);
 const addresses = base + exportDirectory.readUInt32LE(28);
 const imports = readPE32Imports(pe);
-const global = '?g_panelMemoryDcPilot@@3PAUHDC__@@A';
+const global = '?g_panelMemoryDc@@3PAUHDC__@@A';
 const dc = offset => ({offset, type: 6, name: global, target: 0x2020d134});
 const gdi = (offset, target, api, stack) => {
     assert.deepEqual(imports.get(target), {dll: 'gdi32.dll', name: api});
     return {offset, type: 6, name: '__imp__' + api + '@' + stack, target};
 };
 const bodies = [
-    {entry: 0x2011d05c, ordinal: 182, size: 88, symbol: '_AcquirePanelMemoryDcPilot@8',
+    {entry: 0x2011d05c, ordinal: 182, size: 88, symbol: '_AcquirePanelMemoryDc@8',
         fields: [dc(36), gdi(50, 0x200e1be0, 'SaveDC', 4), dc(58),
             gdi(66, 0x200e1bac, 'SelectObject', 8), dc(75)]},
-    {entry: 0x2011d0b4, ordinal: 183, size: 56, alreadyAccepted: true, symbol: '_ReleasePanelMemoryDcPilot@8',
+    {entry: 0x2011d0b4, ordinal: 183, size: 56, alreadyAccepted: true, symbol: '_ReleasePanelMemoryDc@8',
         fields: [dc(26), gdi(39, 0x200e1bb0, 'RestoreDC', 8)]}
 ];
 const generated = JSON.parse(fs.readFileSync('scripts/matching/api-source-pass-accepted.json'));

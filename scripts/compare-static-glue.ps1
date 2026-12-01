@@ -10,11 +10,11 @@ function Symbol([string]$name){$m=[regex]::Match($map,'(?m)^\s*\S+\s+'+[regex]::
 function Rel($pe,[long]$entry,[int]$offset){return $entry+$offset+4+[BitConverter]::ToInt32((Bytes $pe ($entry+$offset) 4),0)}
 function Iat($pe,[long]$entry){$identity=$pe.Imports[$entry];Require ($null -ne $identity) 'Missing import identity';return $identity}
 function Thunk($pe,[long]$entry){$x=Bytes $pe $entry 6;Require ($x[0] -eq 255 -and $x[1] -eq 37) 'Expected FF25 import thunk';return Iat $pe ([long][BitConverter]::ToUInt32($x,2))}
-$window=Symbol '?g_mainWindowPilot@@3VCWnd@@A';$app=Symbol '?g_fsxAppPilot@@3VFSXAppPilot@@A'
-$vt=Symbol '??_7FSXAppPilot@@6B@';$afxState=Symbol '?_afxInitAppState@@3DA'
-$windowInit=Symbol '??__Eg_mainWindowPilot@@YAXXZ';$appInit=Symbol '??__Eg_fsxAppPilot@@YAXXZ'
-$afxInit=Symbol '??__E_afxInitAppState@@YAXXZ';$windowDtor=Symbol '??__Fg_mainWindowPilot@@YAXXZ';$appDtor=Symbol '??__Fg_fsxAppPilot@@YAXXZ'
-$appCtor=Symbol '??0FSXAppPilot@@QAE@XZ';$afxInitialize=Symbol '?AfxInitialize@@YGHHK@Z'
+$window=Symbol '?g_mainWindow@@3VCWnd@@A';$app=Symbol '?g_fsxApp@@3VFSXApp@@A'
+$vt=Symbol '??_7FSXApp@@6B@';$afxState=Symbol '?_afxInitAppState@@3DA'
+$windowInit=Symbol '??__Eg_mainWindow@@YAXXZ';$appInit=Symbol '??__Eg_fsxApp@@YAXXZ'
+$afxInit=Symbol '??__E_afxInitAppState@@YAXXZ';$windowDtor=Symbol '??__Fg_mainWindow@@YAXXZ';$appDtor=Symbol '??__Fg_fsxApp@@YAXXZ'
+$appCtor=Symbol '??0FSXApp@@QAE@XZ';$afxInitialize=Symbol '?AfxInitialize@@YGHHK@Z'
 $atexit=Symbol '_atexit';$onexit=Symbol '__onexit'
 # Identify the CRT adapter separately. Its internal _onexit implementation/EH
 # metadata is NOT certified here; existing original function evidence and MAP

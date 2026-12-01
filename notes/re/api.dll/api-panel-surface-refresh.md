@@ -65,7 +65,7 @@ for that variable is superseded by the instruction listing.
 regression comparators. COFF SHA256 is
 `13B19F0D5324BECA57EFFC8E980217D61A6CDF48E3ACFB69821542CCA81699D0`.
 The generated `2012b7fc` leaf still matches all 62 bytes and was
-already counted. The typed callbacks in the pilot and the larger
+already counted. The typed callbacks in the reconstruction and the larger
 handlers have no newly accepted byte matches. Accepted coverage
 remains 5263 code and 288 metadata bytes. Linking and runtime
 verification remain open. Ghidra was used read-only.

@@ -52,7 +52,7 @@ gates passed. Linked DLL and runtime verification remain open.
 [Comparison report](../../../artifacts/api.dll/construction-records-20261124/comparison.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-construction-records-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-construction-records-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-construction-records.cjs vm-share/modules/api/runs/api-construction-records-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-construction-records-UNIQUE-ID
 ```
@@ -99,9 +99,9 @@ Linked DLL and runtime verification remain open.
 [Constructor regression](../../../artifacts/api.dll/construction-default-copies-20261124/constructor-regression.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-construction-default-copies-UNIQUE-ID -FactoryObject -ConstructionDefaultsObject -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-construction-default-copies-UNIQUE-ID -FactoryObject -ConstructionDefaultsObject -Vc8Rtm
 node scripts/compare-api-construction-default-copies.cjs vm-share/modules/api/runs/api-construction-default-copies-UNIQUE-ID
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-construction-default-copies-regression-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-construction-default-copies-regression-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-construction-records.cjs vm-share/modules/api/runs/api-construction-default-copies-regression-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-construction-default-copies-regression-UNIQUE-ID
 ```

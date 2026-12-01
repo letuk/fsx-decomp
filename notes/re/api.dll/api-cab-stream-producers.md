@@ -69,7 +69,7 @@ Original factory EH FuncInfo201efcac has one unwind entry201efca4 pointing to
 201ed6eb. Action loads saved raw record and jumps to20126bd5, which passes EAX
 record to20127c12. This is POOL return, not the heap free used by the CAB-owner
 constructor. The placement tag/delete in source expresses that distinction.
-Fixed pilot profile emits no wrapper unwind handler; source intent is not native
+Fixed build profile emits no wrapper unwind handler; source intent is not native
 EH equivalence. Known blocker, no profile/flag matrix attempted.
 
 ## Owner reload failure remains unresolved
@@ -83,7 +83,7 @@ edge, not a resolved unreachable path or a reason to insert NULL initialization.
 
 ## Build and next work
 
-Source: src/api-pilot/cab_stream_producers.cpp; addReference slot typed in the
+Source: src/api/cab_stream_producers.cpp; addReference slot typed in the
 source-only observed VTable. Ghidra VTable types/signatures unchanged.
 Run vm-share/modules/api/runs/api-cab-stream-producers-20261108-001.
 Object SHA25686DAD616F17054FFD3B5A3F8F82CD327E890951BC9D90AB3454330C0875F23C6.

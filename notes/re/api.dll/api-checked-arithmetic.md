@@ -8,7 +8,7 @@ unsigned comparison against the first to detect wraparound. On success
 it writes the result and returns zero. On overflow it returns
 `0x80070216` and leaves the output untouched. The three stack arguments
 and both paths through `RET 0xc` support the reconstructed C++ signature
-`HRESULT __stdcall AddUnsignedCheckedPilot(DWORD left, DWORD right, DWORD* result)`.
+`HRESULT __stdcall AddUnsignedChecked(DWORD left, DWORD right, DWORD* result)`.
 The SDK expression `HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)`
 compiled to the observed constant. [Live listing and caller inventory](../../../artifacts/api.dll/checked-add-20261119/ghidra-2014e674.json).
 
@@ -29,7 +29,7 @@ inspection. Suggested decompiler names are `param_1` → `left`,
 and successful output store.
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-checked-add-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-checked-add-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-coff-body.cjs checked-add vm-share/modules/api/runs/api-checked-add-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-checked-add-UNIQUE-ID
 ```
@@ -42,7 +42,7 @@ and uses an unsigned comparison of the difference against the first
 operand to detect underflow. On success it stores the difference and
 returns zero. On underflow it returns `0x80070216` and leaves the
 output untouched. The stack accesses and `RET 0xc` support the
-reconstructed `HRESULT __stdcall SubtractUnsignedCheckedPilot(DWORD left, DWORD right, DWORD* result)`.
+reconstructed `HRESULT __stdcall SubtractUnsignedChecked(DWORD left, DWORD right, DWORD* result)`.
 Ghidra reports six callers, including `0x20151449` and `0x20151e3c`,
 which also call the checked add.
 [Live listing and caller inventory](../../../artifacts/api.dll/checked-subtract-20261119/ghidra-2015347a.json).
@@ -65,7 +65,7 @@ Suggested decompiler parameter names are `param_1` → `left`,
 subtraction operands and the conditional store.
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-checked-subtract-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-checked-subtract-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-coff-body.cjs checked-subtract vm-share/modules/api/runs/api-checked-subtract-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-checked-subtract-UNIQUE-ID
 ```
@@ -81,7 +81,7 @@ stores both result words and returns zero. On underflow it returns
 
 The original five stack words, paired arithmetic and `RET 0x14`
 support the reconstructed signature
-`HRESULT __stdcall SubtractUnsigned64CheckedPilot(ULONGLONG left, ULONGLONG right, ULONGLONG* result)`.
+`HRESULT __stdcall SubtractUnsigned64Checked(ULONGLONG left, ULONGLONG right, ULONGLONG* result)`.
 Ghidra names the function `FUN_20171131` and identifies the forwarding
 caller at `0x201711d2`. The caller still displays five separate words.
 Suggested names are `param_1` → `leftLow`, `param_2` → `leftHigh`,
@@ -102,7 +102,7 @@ and object. Linked DLL and runtime verification remain open.
 [Exact comparison](../../../artifacts/api.dll/checked-subtract64-20261119/comparison.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-checked-subtract64-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-checked-subtract64-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-coff-body.cjs checked-subtract64 vm-share/modules/api/runs/api-checked-subtract64-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-checked-subtract64-UNIQUE-ID
 ```
@@ -114,7 +114,7 @@ Live verified in `api.dll` on 2026-11-19. Ghidra names the entry
 five stack words in order for the original direct call at `0x201711e6`
 to `0x20171131`. It then restores the frame and returns with
 `RET 0x14`, preserving the callee's EAX. The reconstructed
-`ForwardUnsigned64SubtractionPilot` signature groups the four operand
+`ForwardUnsigned64Subtraction` signature groups the four operand
 words into two `ULONGLONG` arguments, takes an output pointer and
 returns the callee's `HRESULT`. No external caller was available
 to establish use of the returned value. Suggested decompiler names
@@ -138,7 +138,7 @@ Read-only Ghidra reported saved revision `1793741866691:51f17f6c:3`.
 [Normalized comparison](../../../artifacts/api.dll/checked-subtract64-forwarder-20261119/comparison.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-checked-subtract64-forwarder-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-checked-subtract64-forwarder-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-coff-body.cjs checked-subtract64-forwarder vm-share/modules/api/runs/api-checked-subtract64-forwarder-UNIQUE-ID
 node scripts/compare-api-coff-body.cjs checked-subtract64 vm-share/modules/api/runs/api-checked-subtract64-forwarder-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-checked-subtract64-forwarder-UNIQUE-ID
@@ -150,7 +150,7 @@ Live verified for `api.dll`. The body reads two unsigned 32-bit values
 through stack-passed pointers and returns -1, 0 or 1 for less than,
 equal or greater than. Both call sites at `0x20153864` and `0x20153ca4`
 test the sign. The two stack arguments and `RET 8` support the
-reconstructed `int __stdcall CompareUnsigned32Pilot(const DWORD* left,
+reconstructed `int __stdcall CompareUnsigned32(const DWORD* left,
 const DWORD* right)`. Suggested Ghidra names `param_1` → `left` and
 `param_2` → `right` follow the order of the compared values.
 The read-only follow-up on 2026-11-24 found the same bytes and saved
@@ -186,7 +186,7 @@ second word. The sole caller at `0x201513cf` passes the same value in
 both slots at `0x201513da` and copies it to the output only when the
 returned status is nonnegative.
 
-The reconstructed `HRESULT __stdcall CheckNonnegativeLongPilot(LONG value, LONG)`
+The reconstructed `HRESULT __stdcall CheckNonnegativeLong(LONG value, LONG)`
 preserves the two-word ABI. It returns `S_OK` for nonnegative values and
 `HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)` for negative values.
 Suggested Ghidra name `param_1` → `value` reflects the signed check.
@@ -205,7 +205,7 @@ log, receipt and object. Linked DLL and runtime verification remain
 open. [Exact comparison](../../../artifacts/api.dll/check-nonnegative-20261124/comparison.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-check-nonnegative-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-check-nonnegative-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-coff-body.cjs check-nonnegative vm-share/modules/api/runs/api-check-nonnegative-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-check-nonnegative-UNIQUE-ID
 ```

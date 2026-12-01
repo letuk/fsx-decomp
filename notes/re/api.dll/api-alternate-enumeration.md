@@ -45,7 +45,7 @@ advances for rejected and accepted entries; NULL cursor returns0.
 
 ## Source/build
 
-src/api-pilot/alternate_enumeration.h/.cpp add structured opener, creation and
+src/api/alternate_enumeration.h/.cpp add structured opener, creation and
 next-entry source, implementing two previously unresolved source boundaries.
 Ordinary explicit stack lists do not implement original register ABI. Resolver
 201452e1 and allocation-mode global2020d8ec remain unresolved; no fake cache,

@@ -37,7 +37,7 @@ Live verified in `fsx.exe` at `0x01001a51..0x01001a6a`. This block receives
 the D3DX module handle in ESI, resolves `D3DXCheckVersion` and calls it
 with `32, 34`. A missing export or a false return goes to the error
 path at `0x01001a6b`. The inlined C++ helper is
-`FSXAppPilot::HasRequiredD3DXVersion`.
+`FSXApp::HasRequiredD3DXVersion`.
 
 Rechecked the retained VC8 RTM build against the pinned original. The
 26 bytes at rebuilt `0x01001a31` match after validating the export-name
@@ -51,7 +51,7 @@ The Ghidra PRE comment was read back after saving revision
 
 **Live verified.** The complete `fsx.exe` method at `0x010019e0..0x01001ce0`
 matches after address normalization. The SP1 build places
-`FSXAppPilot::InitInstance` at `0x010019c0..0x01001cc0`. Both bodies contain
+`FSXApp::InitInstance` at `0x010019c0..0x01001cc0`. Both bodies contain
 769 bytes and 246 instructions. All 15 internal branches have identical
 encodings and displacements. The comparison checks 13 relative call operands
 and 31 absolute address operands. They account for all 33 unequal raw bytes
@@ -71,7 +71,7 @@ recovers the original `0x554` stack reservation. Each `MAX_PATH` buffer
 is initialized at its observed point of use. A zero-initialized `ACTCTXA`
 followed by assignments to `cbSize` and `lpSource` recovers the original store
 order. The class name, helper boundary and local names are reconstructions.
-[Source](../../../src/fsx/startup_context_pilot.cpp).
+[Source](../../../src/fsx/startup_context.cpp).
 
 Two actual XP builds isolate the last instruction at `0x01001c2a`. Testing
 the OLE initializer against `FALSE` and returning a literal `FALSE` emits
@@ -126,7 +126,7 @@ Status: live verified assembly and offline rebuilt PE comparison; no exact match
 Read-only Ghidra inspection found only fsx.exe open/current. Saved revision
 1793559605675:8eb5e96a:275, no unsaved changes. No navigation, edits or save.
 Fresh instruction/decompilation snapshots: artifacts/fsx.exe/initinstance/original-*.json.
-Rebuilt function resolved from ?InitInstance@FSXAppPilot@@UAEHXZ in its MAP.
+Rebuilt function resolved from ?InitInstance@FSXApp@@UAEHXZ in its MAP.
 The fresh worker smoke baseline remained 758 bytes / 229 instructions and reserved
 0x564 stack bytes. This is independently verified for the post-OLE reconstruction,
 not merely copied from the older experiment20 result.
@@ -183,7 +183,7 @@ implementation. Ten InitInstance job attempts: nine compiled successfully,
 one source-generation error failed (run002). Local D3DX failure-label and common
 return variants008/009 grew to857 bytes and were rejected as the baseline choice.
 Selected proposal06-buffer-order is reproduced as final run010 and copied into
-canonical src/fsx/startup_context_pilot.cpp and application_interface_pilot.h.
+canonical src/fsx/startup_context.cpp and application_interface.h.
 
 Final run: vm-share/modules/fsx/runs/initinstance-20261102-010, diagnostic_complete.
 Rebuilt VA0x00401340,777 bytes /245 instructions, stack frame0x554. Eight bytes
@@ -317,7 +317,7 @@ class? Fresh read-only fsx.exe evidence, with api.dll still the current tab:
   InitInstance0x00401340 (read from actual linked PE, not inferred from names).
 
 These independent associations strongly support the current CWinApp-derived
-InitInstance override model. FSXApp/FSXAppPilot remain reconstructed class names,
+InitInstance override model. FSXApp/FSXApp remain reconstructed class names,
 not identified original names or complete layout proofs. A wrong base/layout/
 virtual declaration could affect matching, whereas a Ghidra namespace label
 cannot itself change compiled instructions. Source names can influence linkage,
@@ -389,7 +389,7 @@ ABI change, binary patch or flag variation. Original source syntax remains unkno
 Actual job:vm-share/modules/fsx/runs/initinstance-module-local-20261103/candidates/
 initinstance-module-local-20261103-001. Candidate SHA256:
 71AC546145A95B8E79BF5E972729DFEFDB0D0928089DD5050BC0FCD4EA3EB5E8.
-Build command byte-identical to41; only effective startup_context_pilot.cpp
+Build command byte-identical to41; only effective startup_context.cpp
 source hash changes, with the exact predicted local/expression delta.
 
 | Code | Original01001C5D / candidate01001C45 | Baseline41 at01001C45 |
@@ -414,7 +414,7 @@ initinstance-module-local-thunks-20261103.json and
 initinstance-module-local-data-20261103.json. Reproduce the independent
 source/whole-section/five-byte audit with scripts/verify-initinstance-module-local.cjs.
 
-Accepted the small source change into src/fsx/startup_context_pilot.cpp. Archive41
+Accepted the small source change into src/fsx/startup_context.cpp. Archive41
 and its coverage ledger remain immutable; the new candidate is retained in its
 run, with no golden/replay/default-inventory path promotion. The reconstructed
 local name currentInstance is an actual source addition, not a Ghidra rename or

@@ -57,7 +57,7 @@ tolerance. Old37 and the ordered candidate both pass the corrected check.
 
 The first expanded response accidentally used a no-argument decorated name for
 OnMessagePending; actual source/MAP has the const MSG* parameter. LNK4037 reported
-it as ignored. Corrected to ?OnMessagePending@FSXMessageFilterPilot@@UAEHPBUtagMSG@@@Z.
+it as ignored. Corrected to ?OnMessagePending@FSXMessageFilter@@UAEHPBUtagMSG@@@Z.
 That initial run is retained as a rejected ordering diagnostic even though body
 gates passed. New verify-function-order.ps1 rejects ignored/unresolved option
 warnings and requires strictly increasing actual MAP addresses for all response
@@ -76,7 +76,7 @@ Reports:
 - artifacts/fsx.exe/application-order-negative-controls-20261103.json
 
 Default FunctionOrder Auto resolves to ApplicationPrefix for MfcWindows and
-Default for ConsolePilot. Explicit Default omits /ORDER; FirstThree retains the
+Default for ConsoleHarness. Explicit Default omits /ORDER; FirstThree retains the
 small control. No runtime candidate execution or VM UI/worker change.
 
 Golden/replay/inventory38-application-order preserves actual order-default output

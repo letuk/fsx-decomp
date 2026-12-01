@@ -15,7 +15,7 @@ The table cells and import identities were checked separately.
 | 20689d80, 20689df0, 20689eb0, 2068a1c0 | End insertion writes directly when capacity is available. Growth uses the larger of size plus one and capacity plus half capacity when representable. It copies the old range, inserts the pointer, frees the old block via API ordinal 108 and publishes begin, end and capacity-end at controller +8, +0xc and +0x10. The source specializes the generic insertion path for the observed end insertion. |
 | 20689c8c, 20689c9b, 206938de, 2069391e | D3D9 publishes before slot +0xbc. DXGI publishes only after +0xbc succeeds. On a failed DXGI +0xbc, the existing controller path calls the window's +0x9c target and leaves it out of the list. |
 
-The implementation is in src/g2d-pilot/window_construction.h and is
+The implementation is in src/g2d/window_construction.h and is
 compiled by controller_transition.cpp. Both backend loops call the
 new constructors and list append. The source uses the existing API
 private-heap interface and keeps all table symbols explicit. To handle

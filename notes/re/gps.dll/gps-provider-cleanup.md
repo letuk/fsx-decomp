@@ -19,7 +19,7 @@ only proves its zero test and reset. This supersedes the earlier
 description of +8 and +0x14 in the provider as fields with only
 known widths and initial values.
 
-The pilot connects `Release` to the reconstructed destructor and
+The reconstruction connects `Release` to the reconstructed destructor and
 entry loop. A local RAII guard runs the shared buffer cleanup on
 the normal path and during C++ unwinding. The reconstructed
 `ReleaseGpsLegacyStorage` entry uses a 12-byte ABI adapter to push

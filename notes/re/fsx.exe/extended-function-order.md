@@ -41,7 +41,7 @@ improvement does not certify placement of remaining runtime/library groups.
 ## Two specific obstacles and isolated controls
 
 1. Actual ApplicationAll/Static trial receives LNK4037 for the file-local
-   GetCurrentMessagePilot. The mandatory warning gate rejects that trial.
+   GetCurrentMessage. The mandatory warning gate rejects that trial.
 2. A separately controlled ApplicationPrefix/External trial removes only static
    from the reconstructed callback definition. Its five-byte tail-jump body,
    stdcall signature/MSG* result and MFC import target retain the existing exact

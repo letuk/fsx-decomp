@@ -84,7 +84,7 @@ comparison gates passed. Linked DLL and runtime verification remain open.
 [Comparison report](../../../artifacts/api.dll/pointer-owner-updates-20261124/comparison.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-pointer-owner-updates-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-pointer-owner-updates-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-updates-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-pointer-owner-updates-UNIQUE-ID
 ```
@@ -130,7 +130,7 @@ verification remain open.
 [Update regression](../../../artifacts/api.dll/pointer-owner-release-20261124/update-regression.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-pointer-owner-release-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-pointer-owner-release-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-release-UNIQUE-ID release
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-release-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-pointer-owner-release-UNIQUE-ID
@@ -181,7 +181,7 @@ DLL and runtime verification remain open.
 [Release regression](../../../artifacts/api.dll/pointer-owner-heap-20261124/release-regression.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-pointer-owner-heap-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-pointer-owner-heap-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-heap-UNIQUE-ID heap
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-heap-UNIQUE-ID release
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-heap-UNIQUE-ID updates
@@ -227,7 +227,7 @@ checks passed. Read-only Ghidra reported saved revision
 open. [Comparison report](../../../artifacts/api.dll/pointer-owner-adapters-20261124/comparison.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-pointer-owner-adapters-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-pointer-owner-adapters-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-adapters-UNIQUE-ID adapters
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-pointer-owner-adapters-UNIQUE-ID
 ```
@@ -254,7 +254,7 @@ transfer sets its source DWORD to `0xffffffff` before replacement.
 
 The original predicate entry at `0x20173c46` receives a stack word,
 returns through stack-based control flow, and is followed by an AL
-test at both in-scope call sites. `HandleValueRejectedPilot` is a
+test at both in-scope call sites. `HandleValueRejected` is a
 provisional name for the observed caller contract. Its actual
 acceptance conditions remain open. The IAT at `0x200e176c` resolves
 to `kernel32.dll!CloseHandle`. Suggested decompiler names are `this`
@@ -272,7 +272,7 @@ and source hashes agree. Read-only Ghidra reported saved revision
 open. [Comparison report](../../../artifacts/api.dll/pointer-owner-mapping-20261124/comparison.json).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-pointer-owner-mapping-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-pointer-owner-mapping-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-mapping-UNIQUE-ID mapping
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-pointer-owner-mapping-UNIQUE-ID
 ```
@@ -321,7 +321,7 @@ compiled-source hash, and all 20 source-pass checks and the previous
 pointer-owner, heap and constructor comparisons passed.
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-pointer-owner-leases-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-pointer-owner-leases-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-leases-UNIQUE-ID leases
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-pointer-owner-leases-UNIQUE-ID
 ```
@@ -359,7 +359,7 @@ Linked DLL and runtime verification remain open.
 · [XP run](../../../vm-share/modules/api/runs/api-pointer-owner-buffer-20261124-001/).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-pointer-owner-buffer-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-pointer-owner-buffer-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-buffer-UNIQUE-ID buffer
 ```
 
@@ -398,6 +398,6 @@ Linked DLL and runtime verification remain open.
 · [XP run](../../../vm-share/modules/api/runs/api-pointer-owner-cleanup-20261124-001/).
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-pointer-owner-cleanup-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-pointer-owner-cleanup-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-pointer-owner-updates.cjs vm-share/modules/api/runs/api-pointer-owner-cleanup-UNIQUE-ID cleanup
 ```

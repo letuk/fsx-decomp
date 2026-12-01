@@ -47,7 +47,7 @@ record. `2013bd13` computes the physical index from the record pointer.
 At nonzero traversal depth it sets the flag and appends a pending removal.
 Otherwise it decrements count and shifts the tail. The original calls
 the memcpy thunk at `201ec951` for the lower-address overlapping shift.
-The pilot uses memmove to express the shift with defined overlap behavior.
+The reconstruction uses memmove to express the shift with defined overlap behavior.
 
 `2013bdee` increments traversal depth, checks pending entries and stops on
 a nonnull callback return. Its pending skip compares traversal ordinal,
@@ -55,7 +55,7 @@ even on the reverse path where the physical record is chosen separately.
 After the outermost traversal, it processes pending entries for that
 owner in reverse queue order. The original also tests whether the pending
 array itself is under traversal when removing a pending entry. The same
-index removal model covers that branch. This pilot connects the dialog
+index removal model covers that branch. This reconstruction connects the dialog
 consumer. Other original callers of the shared container remain outside
 this package. Shutdown writes and releases the registry storage in the
 unreconstructed prefix of `20120ed5`.
@@ -66,7 +66,7 @@ Live verified on 2026-11-19 for `api.dll` at `0x2013bdcc`. The PE
 export slot resolves ordinal 172 to the same address. Ghidra names the
 function `FUN_2013bdcc` and shows only an external entry-point reference.
 The two stack arguments, unsigned comparison and `RET 8` support the
-reconstructed `__stdcall GetCallbackArrayRecordPilot(array, index)`.
+reconstructed `__stdcall GetCallbackArrayRecord(array, index)`.
 The lookup returns NULL when the unsigned index is greater than or equal
 to the count at offset 0. Otherwise it returns the backing pointer at
 offset 0x18 plus the index multiplied by the stride at offset 0xc.
@@ -74,7 +74,7 @@ The existing reconstructed callback-array layout covers these fields.
 [Live listing and references](../../../artifacts/api.dll/callback-array-record-20261119/ghidra-2013bdcc.json).
 
 The generated candidate's byte result is superseded for this scope by
-the typed C++ definition in `src/api-pilot/dialog_registry.cpp`. The
+the typed C++ definition in `src/api/dialog_registry.cpp`. The
 generated control remains in the same factory object and differs at
 offsets 0x0b and 0x0d. It reverses the CMP operands and uses JA where the
 original uses JB. The typed definition uses the unsigned index as the
@@ -99,7 +99,7 @@ reported saved revision `1793741866691:51f17f6c:3`.
 Reproduce with the factory source-pass profile:
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-callback-array-record-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-callback-array-record-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-callback-array-record.cjs vm-share/modules/api/runs/api-callback-array-record-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-callback-array-record-UNIQUE-ID
 ```
@@ -114,7 +114,7 @@ below are untyped. Target evidence is separate from the field read.
 | `200f2ce0` (+0) | `20124dcc` returns whether the signed field at +0x34 is positive. |
 | `200f2ce4` (+4) | `20124dd5` returns byte +0x38 in AL. |
 | `200f2cf0` (+0x10) | `20126129` returns true for an iconic window or a rectangle whose left or top is at least 20000. |
-| `200f2cfc` (+0x1c) | `20124ddd` returns byte +0x3b in AL, already used by the pilot idle path. |
+| `200f2cfc` (+0x1c) | `20124ddd` returns byte +0x3b in AL, already used by the reconstruction idle path. |
 | `200f2d04` (+0x24) | `20125ee5` handles controller hide and invokes the registered-dialog hide visitor. |
 | `200f2d0c` (+0x2c) | `20125b7f` reads two stack words and ends with RET 8. Its second argument is tested as a byte. It changes fields +0x44 and +0x48 and can call additional slots. |
 
@@ -122,7 +122,7 @@ below are untyped. Target evidence is separate from the field read.
 it writes `MAIN/Maximized` using mode 1 for slot +4 true, otherwise 2
 for IsZoomed and 0 for false. It can set object byte +0x3f around a
 WM_COMMAND. It then moves the window to (20000, 20000) with flags 0x15
-and visits the registered dialogs. The pilot reconstructs this body and
+and visits the registered dialogs. The reconstruction reconstructs this body and
 shares the extended controller interface with the existing idle path.
 The controller object, its original VTable placement and the +0x2c method
 implementation remain external. No Ghidra field or signature was edited.

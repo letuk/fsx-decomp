@@ -32,7 +32,7 @@ function readImage(file) {
 }
 
 const original = readImage(path.join(__dirname, '../original/api.dll'));
-const linked = readImage(path.join(run, 'api-pilot.dll'));
+const linked = readImage(path.join(run, 'api-rebuilt.dll'));
 assert.equal(sha(original.data), '9cd195aeada1505f8ca73c6419ab0f03a8e7e7fc08550b754a4cc4030c370003');
 assert.equal(linked.entryRva, 0);
 const map = fs.readFileSync(path.join(run, 'worker-output/fsx.map'), 'utf8');

@@ -47,7 +47,7 @@ for ($i = 0; $i -lt $originalOffsets.Count; $i++) {
 $originalAppendBody = Bytes $original $originalAppend 62
 
 $results = foreach ($run in @($ControlRun, $LtcgRun)) {
-    $file = Join-Path $run 'api-pilot.dll'
+    $file = Join-Path $run 'api-rebuilt.dll'
     $image = Open-PE $file
     $copy = ExportEntry $image 157
     $append = ExportEntry $image 218
@@ -91,7 +91,7 @@ $report = @{
 }
 if ($VariantRuns.Count) {
     $report.variants = @(foreach ($run in $VariantRuns) {
-        $file = Join-Path $run 'api-pilot.dll'
+        $file = Join-Path $run 'api-rebuilt.dll'
         $image = Open-PE $file
         Load-Imports $image
         $copy = ExportEntry $image 157
@@ -102,7 +102,7 @@ if ($VariantRuns.Count) {
         Require ((Hex $appendBody) -ceq (Hex $originalAppendBody)) 'Variant append body differs'
 
         $listing = Get-Content "$run/worker-output/disassembly.txt" -Raw
-        $block = [regex]::Match($listing, '(?ms)^_CopyResolvedPathPilot@12:\r?\n(.*?)(?=^\S.*?:\r?$)')
+        $block = [regex]::Match($listing, '(?ms)^_CopyResolvedPath@12:\r?\n(.*?)(?=^\S.*?:\r?$)')
         Require $block.Success 'Copy symbol missing'
         $instructions = @()
         $length = 0

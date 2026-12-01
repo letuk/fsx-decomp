@@ -36,12 +36,12 @@ try {
   }
   $run=Assert-WorkspacePath "$moduleRoot\runs\$id"
   New-Item -ItemType Directory -Path "$run\worker-output"|Out-Null
-  foreach($pair in @(@('fsx.map','api-pilot.map'),@('fsx.pdb','api-pilot.pdb'))){Copy-Item -LiteralPath "$run\$($pair[0])" -Destination "$run\$($pair[1])"}
+  foreach($pair in @(@('fsx.map','api-rebuilt.map'),@('fsx.pdb','api-rebuilt.pdb'))){Copy-Item -LiteralPath "$run\$($pair[0])" -Destination "$run\$($pair[1])"}
   $relocated=@()
   foreach($name in @('fsx.exe','fsx.map','fsx.pdb','build-log.txt','headers.txt','disassembly.txt','compiled-source')){if(Test-Path -LiteralPath "$run\$name"){[void](Assert-WorkspacePath "$run\$name");[void](Assert-WorkspacePath "$run\worker-output\$name");Move-Item -LiteralPath "$run\$name" -Destination "$run\worker-output\$name";$relocated+=@{OldRelative=$name;NewRelative="worker-output/$name"}}}
-  foreach($pair in @(@('fsx.exe','api-pilot.dll'),@('fsx.map','api-pilot.map'),@('fsx.pdb','api-pilot.pdb'))){if((Get-FileHash "$run\worker-output\$($pair[0])").Hash -cne (Get-FileHash "$run\$($pair[1])").Hash){throw 'Canonical alias hash mismatch'}}
-  @{Module='api.dll';RunId=$id;RunDirectory=$run;JobDirectory="$moduleRoot\jobs\$id";CanonicalFiles=@('api-pilot.dll','api-pilot.map','api-pilot.pdb');WorkerOutputDirectory='worker-output';RelocatedFiles=$relocated;HistoricalManifest='output-hashes.json records original filenames; see relocation manifest';Scope='Completed original job/request/receipt/log bytes preserved; only filesystem organization and canonical aliases added'}|ConvertTo-Json -Depth 5|Set-Content "$run\module.json"
+  foreach($pair in @(@('fsx.exe','api-rebuilt.dll'),@('fsx.map','api-rebuilt.map'),@('fsx.pdb','api-rebuilt.pdb'))){if((Get-FileHash "$run\worker-output\$($pair[0])").Hash -cne (Get-FileHash "$run\$($pair[1])").Hash){throw 'Canonical alias hash mismatch'}}
+  @{Module='api.dll';RunId=$id;RunDirectory=$run;JobDirectory="$moduleRoot\jobs\$id";CanonicalFiles=@('api-rebuilt.dll','api-rebuilt.map','api-rebuilt.pdb');WorkerOutputDirectory='worker-output';RelocatedFiles=$relocated;HistoricalManifest='output-hashes.json records original filenames; see relocation manifest';Scope='Completed original job/request/receipt/log bytes preserved; only filesystem organization and canonical aliases added'}|ConvertTo-Json -Depth 5|Set-Content "$run\module.json"
  }
- @{Date='2026-11-03';Module='api.dll';Records=$records;WithinRunRule='fsx.exe/map/pdb, build-log, headers, disassembly and compiled-source moved into worker-output; api-pilot.dll/map/pdb are canonical aliases';Scope='Filesystem relocation only; archived build commands, sources, receipts and binary content unchanged'}|ConvertTo-Json -Depth 8|Set-Content "$moduleRoot\relocation-20261103.json"
+ @{Date='2026-11-03';Module='api.dll';Records=$records;WithinRunRule='fsx.exe/map/pdb, build-log, headers, disassembly and compiled-source moved into worker-output; api-rebuilt.dll/map/pdb are canonical aliases';Scope='Filesystem relocation only; archived build commands, sources, receipts and binary content unchanged'}|ConvertTo-Json -Depth 8|Set-Content "$moduleRoot\relocation-20261103.json"
  Write-Output 'Three API runs relocated and completed jobs snapshotted; original hashes/canonical aliases verified. Shared transport queue retained.'
 }finally{$lock.Dispose()}

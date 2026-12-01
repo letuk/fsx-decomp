@@ -1461,7 +1461,7 @@ Dashboard records three Compiled entries with both listings. Ghidra read-only.
 Next is target binding and update at 206db1e0 and 206db8f0.
 See [clear-target registry](g2d.dll/g2d-dxgi-clear-target-registry.md).
 
-2026-11-15 G2D DX10 upper clear entry points connected to the pilot selector.
+2026-11-15 G2D DX10 upper clear entry points connected to the reconstruction selector.
 VC8 x86 run g2d-clear-entrypoints-20261115-001 passed without warnings.
 Dashboard records three Compiled entries with both listings. Ghidra read-only.
 Next is the clear target lifecycle behind window +0x15c. Final table
@@ -1630,7 +1630,7 @@ publication at 206857d0, 2068f710 and 2068f8f0.
 See g2d-controller-backends.md.
 
 2026-11-12 G2D shared controller transition and fatal report build.
-G2D source is separate in src/g2d-pilot. VC8 object compiled; Ghidra
+G2D source is separate in src/g2d. VC8 object compiled; Ghidra
 read-only, no new unsaved edits. Next are per-backend slots +0x44 and
 +0x4c. See g2d-controller-transition.md.
 
@@ -2156,7 +2156,7 @@ No Ghidra edits/tab changes/runtime; live unsaved_changes=false/modification3.
 and normal resolver source compile in api-cab-cache-20261108-001; ten gates
 retain4450/44. Original constructor unwind action201ee2d3 and one-entry map
 verified; frees raw allocation through200f40a9, no cache-lock release. Fixed
-pilot profile omits emitted resolver unwind cleanup despite placement-delete
+build profile omits emitted resolver unwind cleanup despite placement-delete
 source intent; explicit blocker, no further matching trials. Four new bodies
 remain unmatched (443/376,106/105,144/128,259/311 native/original). See
 api-cab-owner-cache.md. Next201449c4/2014420b CAB load/stream/error ownership
@@ -2430,17 +2430,17 @@ then dependency expansion/link integration. Heap context permutations remain clo
 2026-11-03 artifact organization: three initial API runs relocated to
 vm-share/modules/api/runs; completed jobs copied and hash-verified under
 modules/api/jobs while live queue transport remains intact. Canonical outputs
-api-pilot.dll/map/pdb; legacy worker artifacts under worker-output. API dispatcher
+api-rebuilt.dll/map/pdb; legacy worker artifacts under worker-output. API dispatcher
 and comparator use these module-owned paths. Relocation manifest and module READMEs
 record provenance; original build/source/binary bytes and EXE paths preserved.
 No rebuild or Ghidra action. Saved-state evidence remains the preceding API save,
 not freshly rechecked in this filesystem-only task. See vm-share/README.md.
 
-2026-11-03 API progress: see api.dll/api-first-pilot.md and updated boundary/roadmap.
+2026-11-03 API progress: see api.dll/api-first-body-match.md and updated boundary/roadmap.
 First complete DLL body match: GetWindowHandle21 bytes, one validated global
 mapping, both initial zeros and two rejected negative controls. Native comparison
 DLL run api-window-20261103-001, SHACE0C3E803BFCBA376549FA190134CE9748C1766F409CED4941F4C0760614414B.
-Separate /DLL /NOENTRY pilot uses existing worker without changing EXE source or
+Separate /DLL /NOENTRY reconstruction uses existing worker without changing EXE source or
 worker; no runtime execution/full DLL startup/export144 claim. API-01 normal and
 handled-EH return resolved; shutdown frees/resets application and decrements heap
 counter. Ghidra wrapper renamed/typed int stdcall with explicit callback definition;
@@ -2460,7 +2460,7 @@ GetApplication ordinal144),828 IAT entries; hash9CD195AEADA1505F8CA73C6419AB0F03
 API-01 in progress: getter/four targets verified; wrapper2013e3c1 forwards EAX
 on normal path despite void decompilation; exception return and teardown at
 2012103f/2012105a remain open. Next resolve these and prepare a separate DLL
-pilot profile, first GetWindowHandle then GetApplication. No DLL body match yet.
+build profile, first GetWindowHandle then GetApplication. No DLL body match yet.
 Live api.dll revision1793405534817:636d9e2e:3 saved, no edits/save/backup/navigation.
 Both programs open; MCP reports fsx.exe current, API explicitly targeted.
 Worker ready; no extra installation files needed yet. EXE near-match is parked;
@@ -2474,7 +2474,7 @@ Unique code union:3962 verified bytes plus1206 known-different original bytes
 not a whole-EXE percentage. One subsequent InitInstance trial succeeded:
 explicit HINSTANCE local restores original load ordering at01001c5d..01001c61,
 candidate01001c45..01001c49.43->41 differing nonbranch positions, still777 versus
-769 bytes. Canonical startup_context_pilot.cpp updated after regression and
+769 bytes. Canonical startup_context.cpp updated after regression and
 whole-section delta checks; candidate retained in run initinstance-module-local-
 20261103 (SHA71AC546145A95B8E79BF5E972729DFEFDB0D0928089DD5050BC0FCD4EA3EB5E8).
 Archive41 remains the immutable ledger/default inventory baseline, not the new
@@ -2495,7 +2495,7 @@ Defer16-byte data,32-byte placement gap and103 IAT positions pending new evidenc
 This supersedes older chronological "next layout/toolchain trial" suggestions.
 Bound each hypothesis to at most3 targeted trials; no regression-based adoption.
 
-2026-11-01 recompilation planning: see [shared/manual-recompilation-workflow.md](shared/manual-recompilation-workflow.md). Live on-disk x86 PE/linker 8.0 and VC80 strings support VS2005-family experiments, not an exact compiler revision. fsx.exe/api.dll SHA-256 identities recorded; Ghidra MCP hash semantics remain unresolved, so verify input identity before address-based comparison. Only fsx.exe currently open, superseding older open-program inventories. Pilot proposal: helpers 0x01001760/0x01001800 and linked build/PDB; reccmp VC8 compatibility needs testing. No compiler/VM installed or Ghidra edits/navigation/save. Last documented unsaved state was not freshly checked.
+2026-11-01 recompilation planning: see [shared/manual-recompilation-workflow.md](shared/manual-recompilation-workflow.md). Live on-disk x86 PE/linker 8.0 and VC80 strings support VS2005-family experiments, not an exact compiler revision. fsx.exe/api.dll SHA-256 identities recorded; Ghidra MCP hash semantics remain unresolved, so verify input identity before address-based comparison. Only fsx.exe currently open, superseding older open-program inventories. Reconstruction proposal: helpers 0x01001760/0x01001800 and linked build/PDB; reccmp VC8 compatibility needs testing. No compiler/VM installed or Ghidra edits/navigation/save. Last documented unsaved state was not freshly checked.
 
 Updated: 2026-10-31 (Europe/Berlin). Canonical project: G:/Projects/Reversing/fsx-decomp. This knowledge base lives in notes/re; AGENTS.md is at the project root.
 
@@ -2603,23 +2603,23 @@ Latest completed repair 2026-11-01: formatter 0x01001590 now uses program-local 
 
 Latest 2026-11-01: ShowErrorMessage messageText char[1024] applied at Stack[-0x410], replacing local_410 char[1028]. Separate resourceText[512] preserved. Revision 1793546575673:c57cedf3:77 unsaved; no database save.
 
-2026-11-01 build setup: XP guest smoke build/execution verified from shared report: cl 14.00.50727.42 and link 8.00.50727.42. Supersedes earlier no-toolchain-installed report. MFC presence unresolved due to corrected probe path. Version-helper reconstruction and manual pilot build staged, not yet compiled/compared. Ghidra MCP currently refuses connection; database save state and input identity remain open. See manual-recompilation-workflow.md.
+2026-11-01 build setup: XP guest smoke build/execution verified from shared report: cl 14.00.50727.42 and link 8.00.50727.42. Supersedes earlier no-toolchain-installed report. MFC presence unresolved due to corrected probe path. Version-helper reconstruction and manual rebuild staged, not yet compiled/compared. Ghidra MCP currently refuses connection; database save state and input identity remain open. See manual-recompilation-workflow.md.
 
-2026-11-01: Ghidra MCP reachable again; fsx.exe is the only open/current program. Pilot 0x01001760 read_memory returned 144 bytes; exact equality against original/fsx.exe PE section bytes verified. This establishes this pilot range only, not full input identity or MCP hash semantics. No pilot-output files present yet. No Ghidra edits/navigation/save; save state not rechecked.
+2026-11-01: Ghidra MCP reachable again; fsx.exe is the only open/current program. Reconstruction 0x01001760 read_memory returned 144 bytes; exact equality against original/fsx.exe PE section bytes verified. This establishes this reconstruction range only, not full input identity or MCP hash semantics. No fsx-output files present yet. No Ghidra edits/navigation/save; save state not rechecked.
 
-2026-11-01 pilot experiment 1: guest build successful, MFC headers verified. Both rebuilt helpers are 144 bytes but ESP-based, while originals use EBP frames and MOV EDI,EDI entries. See pilot-comparison.md. Baseline archived; experiment 2 adds /Oy- /hotpatch, pending guest execution. Ghidra live revision 1793546795596:8eb5e96a:3 is saved, superseding older unsaved reports. No Ghidra edits/navigation/save.
+2026-11-01 experiment 1: guest build successful, MFC headers verified. Both rebuilt helpers are 144 bytes but ESP-based, while originals use EBP frames and MOV EDI,EDI entries. See version-helper-comparison.md. Baseline archived; experiment 2 adds /Oy- /hotpatch, pending guest execution. Ghidra live revision 1793546795596:8eb5e96a:3 is saved, superseding older unsaved reports. No Ghidra edits/navigation/save.
 
-2026-11-01 pilot experiment 2 verified: /Oy- /hotpatch recovered entry/frame instruction forms; both 144-byte helpers differ at only seven non-address byte positions, consistently representing eight-byte frame/structure placement difference. Exact match not achieved. See pilot-comparison.md. Archived results; experiment 3 /O1 instead of /O2 staged for guest execution. No Ghidra edits/save; last verified saved state unchanged by agent.
+2026-11-01 experiment 2 verified: /Oy- /hotpatch recovered entry/frame instruction forms; both 144-byte helpers differ at only seven non-address byte positions, consistently representing eight-byte frame/structure placement difference. Exact match not achieved. See version-helper-comparison.md. Archived results; experiment 3 /O1 instead of /O2 staged for guest execution. No Ghidra edits/save; last verified saved state unchanged by agent.
 
-2026-11-01 pilot experiment 3: O1 build verified; helper lengths 139/137 bytes, changed registers/scheduling and LEAVE, same 0xa0 frame. Experiment 2 remains closest. O1 artifacts archived; experiment 4 O2+GL/LTCG staged, pending guest run. See pilot-comparison.md. No Ghidra edits/save.
+2026-11-01 experiment 3: O1 build verified; helper lengths 139/137 bytes, changed registers/scheduling and LEAVE, same 0xa0 frame. Experiment 2 remains closest. O1 artifacts archived; experiment 4 O2+GL/LTCG staged, pending guest run. See version-helper-comparison.md. No Ghidra edits/save.
 
-2026-11-01 milestone: experiment 4 /O2 /Oy- /hotpatch /GS /MD /Zi /GL + /LTCG yields exact address-normalized matches for both 144-byte version helpers. Five reference fields per function independently mapped to known original targets and pilot MAP symbols; zero remaining byte differences. Raw difference 16 bytes/function, so not literal byte equality or whole-file match. See fsx.exe/pilot-comparison.md and scripts/compare-version-pilot.ps1. Matching artifacts/source/commands archived in vm-share/pilot-ltcg-match/. No further guest build required for this milestone. No Ghidra changes/save; last verified saved state remains prior readback.
+2026-11-01 milestone: experiment 4 /O2 /Oy- /hotpatch /GS /MD /Zi /GL + /LTCG yields exact address-normalized matches for both 144-byte version helpers. Five reference fields per function independently mapped to known original targets and rebuilt MAP symbols; zero remaining byte differences. Raw difference 16 bytes/function, so not literal byte equality or whole-file match. See fsx.exe/version-helper-comparison.md and scripts/compare-version-checks.ps1. Matching artifacts/source/commands archived in vm-share/fsx-ltcg-match/. No further guest build required for this milestone. No Ghidra changes/save; last verified saved state remains prior readback.
 
-2026-11-01 next pilot staged: SDK StringCchCopyA candidate for FUN_01001600 (72 bytes, ECX destination/EAX source, fixed 1024 capacity). Live assembly verified; current incomplete Ghidra prototype preserved. Source and batch prepared, guest build required. Version-helper matching baseline preserved in pilot-ltcg-match; regression comparison pending. Current fsx.exe revision saved, no Ghidra edits/save by agent. See startup.md.
+2026-11-01 next reconstruction staged: SDK StringCchCopyA candidate for FUN_01001600 (72 bytes, ECX destination/EAX source, fixed 1024 capacity). Live assembly verified; current incomplete Ghidra prototype preserved. Source and batch prepared, guest build required. Version-helper matching baseline preserved in fsx-ltcg-match; regression comparison pending. Current fsx.exe revision saved, no Ghidra edits/save by agent. See startup.md.
 
-2026-11-01 experiment 5: version helpers retain exact normalized matches. SDK emits near-original StringCopyWorkerA but specializes global destination; no copy match yet. Archived in pilot-copy-05; experiment 6 stack-local destination staged, guest build pending. See startup.md. No Ghidra changes/save.
+2026-11-01 experiment 5: version helpers retain exact normalized matches. SDK emits near-original StringCopyWorkerA but specializes global destination; no copy match yet. Archived in fsx-copy-05; experiment 6 stack-local destination staged, guest build pending. See startup.md. No Ghidra changes/save.
 
-2026-11-01 milestone experiment 6: third matching body verified. Original copy helper 0x01001600 equals SDK StringCopyWorkerA at pilot 0x00401180 across 72 RAW bytes, no normalization. EAX source/ECX destination generated by GL/LTCG with stack-local caller buffer. Both version helpers remain normalized exact. Archived pilot-copy-06-match; reproducible scripts/compare-copy-pilot.ps1 added. Strong SDK worker identification; exact original header version and Cch/Cb entry still unproven. Rename suggestion documented, not applied. No Ghidra edits/save; no new database-state query. Next candidate: SDK formatter 0x01001590 with caller context.
+2026-11-01 milestone experiment 6: third matching body verified. Original copy helper 0x01001600 equals SDK StringCopyWorkerA at reconstruction 0x00401180 across 72 RAW bytes, no normalization. EAX source/ECX destination generated by GL/LTCG with stack-local caller buffer. Both version helpers remain normalized exact. Archived fsx-copy-06-match; reproducible scripts/compare-string-copy.ps1 added. Strong SDK worker identification; exact original header version and Cch/Cb entry still unproven. Rename suggestion documented, not applied. No Ghidra edits/save; no new database-state query. Next candidate: SDK formatter 0x01001590 with caller context.
 
 2026-11-01 shared-folder organization and formatter preparation: active launcher vm-share/BUILD.bat; input/07-formatter; outputs results/07-formatter (pending guest run); prior outputs results/06-three-matches; matching archives archive/04-version-matches and archive/06-three-matches. Older historical paths in notes refer to pre-organization names. Three obsolete input directories remain VMware-locked despite user closing guest Explorer; finishing their archival requires released guest handles/shutdown. Added README.txt. Formatter source experiment 7 staged; no Ghidra changes. Current live revision 1793554472087:8eb5e96a:5 saved.
 
@@ -2629,7 +2629,7 @@ Latest 2026-11-01: ShowErrorMessage messageText char[1024] applied at Stack[-0x4
 
 2026-11-01 experiment 9 staged: ShowErrorMessage reconstruction with SDK StringCchPrintfA/StringCchCopyA, actual MFC headers and minimal Application interface boundary. Full original function range verified 437 bytes 0x01001d30..0x01001ee4, six stack args, DWORD result. Current stored undefined return and fragmented MSGBOXPARAMSA remain Ghidra cleanup suggestions; no edits applied. BUILD.bat needs guest run, outputs results/09-show-error. Four prior matching functions will be regression-checked. Current fsx.exe revision 1793554472087:8eb5e96a:5 saved. See startup.md.
 
-2026-11-01 experiment 9 failed linking due to C++ definition versus C-style pilot export name. No binary comparison performed. Experiment 10 extern C correction staged; BUILD.bat outputs results/10-show-error-c-linkage. Existing four-match baseline preserved. No Ghidra changes/save.
+2026-11-01 experiment 9 failed linking due to C++ definition versus C-style reconstruction export name. No binary comparison performed. Experiment 10 extern C correction staged; BUILD.bat outputs results/10-show-error-c-linkage. Existing four-match baseline preserved. No Ghidra changes/save.
 
 2026-11-01 experiment 10: ShowErrorMessage builds (444 bytes vs original437), four prior matches retained. Main differences shared vs duplicated HRESULT check and final owner/style store order. Archived first successful build; experiment 11 common check staged, BUILD.bat outputs results/11-show-error-common-check. No Ghidra changes/save; see startup.md.
 
@@ -2659,7 +2659,7 @@ Latest 2026-11-01: ShowErrorMessage messageText char[1024] applied at Stack[-0x4
 
 2026-11-01 experiment19 compile failed from missing afxdisp.h for AfxEnableControlContainer. Archived; experiment20 header-only correction staged in BUILD.bat, outputs results/20-initinstance-mfc-header. No new comparisons yet; prior SP1/RTM baselines retained. No Ghidra changes/save.
 
-2026-11-01 experiment20 complete: shared TU InitInstance caller built successfully. Four helpers retained matches; ShowErrorMessage same two-byte difference after16 mappings. InitInstance pilot758 bytes/frame0x564 vs original769/frame0x554, NOT matching and still explicit OLE/event scaffolding. Archive20-startup-context-near-match holds full results/source. No guest run pending, no Ghidra changes/save. Remaining context and original TU/options questions documented in startup.md.
+2026-11-01 experiment20 complete: shared TU InitInstance caller built successfully. Four helpers retained matches; ShowErrorMessage same two-byte difference after16 mappings. InitInstance rebuilt 758 bytes/frame0x564 vs original769/frame0x554, NOT matching and still explicit OLE/event scaffolding. Archive20-startup-context-near-match holds full results/source. No guest run pending, no Ghidra changes/save. Remaining context and original TU/options questions documented in startup.md.
 
 2026-11-01 experiment21 staged: replaced event constructor/destructor placeholders using reverified original95/70-byte functions; OLE/filter stub remains until matching MFC header evidence captured. BUILD.bat additionally copies four installed MFC header/inl files into results/21-startup-event-and-mfc-evidence. Guest run needed; no Ghidra edits, live saved state verified.
 
@@ -2695,9 +2695,9 @@ Latest 2026-11-01: ShowErrorMessage messageText char[1024] applied at Stack[-0x4
 
 2026-11-02 dispatch milestone: canonical GetMessageMap via empty MFC message-map macros, Run override and current-message wrapper added. Independent api.dll0x20122817/20122ae1 inspection confirms one callback parameter and MSG* use; source UnknownSlot08 corrected to reconstructed RunMessageLoop(MSG* callback). New bodies normalized-exact: GetMessageMap6, Run35, callback5; empty8-byte map/24-byte terminator and base import verified. Fresh worker app-dispatch-20261102-001 passed all13 explicitly counted bodies/1001 bytes; new mandatory dispatch comparator and negative target test pass. Golden archive25 preserved, inventory updated: no missing application overrides, InitInstance alone not matched in app vtable. InitInstance777/769,246/frame0x554 and ShowErrorMessage2 differences unchanged; all earlier OLE/EH checks retained. No Ghidra edits/navigation/save, api.dll current with saved revision returned by readback. Next isolated ICF hypothesis test; canonical linker stillNOICF. See app-dispatch-matching.md.
 
-2026-11-02 ICF milestone: source hashes identical to baseline25, actual SP1 experiment icf-20261102-001 passes all13 bodies with /OPT:ICF. Across app48/filter28 slots, all2850 address-sharing relations agree with original (NOICF control had4 mismatches). ShowErrorMessage still2 bytes, InitInstance777/769 unchanged. Adopted ICF default after reporting result; fresh icf-default-20261102-001 passes13 gates, alias check0 differences offline. Golden26 preserved; NOICF25 kept. Added mode/command hash metadata, guest-local command logging and reusable alias check/future ICF gate. No Ghidra/source changes or candidate execution, worker ready. Next: actual Windows/MFC startup context instead of console pilot. See linker-folding.md.
+2026-11-02 ICF milestone: source hashes identical to baseline25, actual SP1 experiment icf-20261102-001 passes all13 bodies with /OPT:ICF. Across app48/filter28 slots, all2850 address-sharing relations agree with original (NOICF control had4 mismatches). ShowErrorMessage still2 bytes, InitInstance777/769 unchanged. Adopted ICF default after reporting result; fresh icf-default-20261102-001 passes13 gates, alias check0 differences offline. Golden26 preserved; NOICF25 kept. Added mode/command hash metadata, guest-local command logging and reusable alias check/future ICF gate. No Ghidra/source changes or candidate execution, worker ready. Next: actual Windows/MFC startup context instead of console reconstruction. See linker-folding.md.
 
-2026-11-02 Windows/MFC startup profile implemented and adopted as default. Source hashes unchanged vs26; actual builds mfc-startup-001/mfc-default-001 omit console main and synthetic helper TUs, compile actual application/getter TUs, linkGUI subsystem2. New static startup gate verifies WinMainCRTStartup/MFCS80 WinMain/E9->AfxWinMain/MFC#1207, rejects console control. All13 existing body matches/1001 bytes and vtable sharing/OLE/EH gates pass without artificial helper callers. InitInstance777/769,246/frame0x554 and ShowErrorMessage2 differences unchanged. Fresh default ends diagnostic_complete for InitInstance. Golden27 preserved; ConsolePilot control and baseline26 retained. No canonical C++ edits or binary execution. Read-only Ghidra open/import inventory, no navigation/edit/save; api.dll current. See mfc-startup-profile.md.
+2026-11-02 Windows/MFC startup profile implemented and adopted as default. Source hashes unchanged vs26; actual builds mfc-startup-001/mfc-default-001 omit console main and synthetic helper TUs, compile actual application/getter TUs, linkGUI subsystem2. New static startup gate verifies WinMainCRTStartup/MFCS80 WinMain/E9->AfxWinMain/MFC#1207, rejects console control. All13 existing body matches/1001 bytes and vtable sharing/OLE/EH gates pass without artificial helper callers. InitInstance777/769,246/frame0x554 and ShowErrorMessage2 differences unchanged. Fresh default ends diagnostic_complete for InitInstance. Golden27 preserved; ConsoleHarness control and baseline26 retained. No canonical C++ edits or binary execution. Read-only Ghidra open/import inventory, no navigation/edit/save; api.dll current. See mfc-startup-profile.md.
 
 2026-11-02 CUT at user's usage-limit request: both requested steps completed. GL-only and SameTU getter tests retain13 matches, open encodings unchanged. Canonical getter now ordinary /GL TU, obsolete retention helper removed; golden28-gl-getter-context preserved (B255FB5ECFBCC848A1D3760EF64589B221949997C51E0689A956B2F0C3DEA6F4). Read-only EXE export/inventory:188 model count=56 internal+132 external;174 unassigned instructions/70 ranges;80 raw import thunks,3 not disassembled;130 inventory rows are mixed regions, NOT function count. Executable9728 bytes:4628 instructions/3150 defined data/1950 undefined,15 nonzero undefined ranges remain open. Resources99.25% of file; original .rdata merged/organization differs (hypothesis, no exact flag proof). Reports: artifacts/fsx.exe/exe-inventory/inventory.html and notes/re/fsx.exe/getter-context-and-exe-inventory.md. No Ghidra changes/save/navigation or candidate execution. No job active; worker ready. Stop here, next static initializer/teardown glue and section/resource layout, avoid blind near-match rewrites.
 
@@ -2728,7 +2728,7 @@ was rejected by allocation-import gates and remains baseline_failed. Corrected
 source-identical build passes all18 existing body matches/1114 bytes and both C
 and C++ initializer table roles/order. This supersedes the open XIY discrepancy
 for the selected default, not full CRT-body/original-compiler identification.
-CrtLibrary Auto now selects RTM for MfcWindows, InstalledSP1 for ConsolePilot;
+CrtLibrary Auto now selects RTM for MfcWindows, InstalledSP1 for ConsoleHarness;
 InstalledSP1 explicit control retained. RTM library SHA256 pinned B1456D9A7E17865E3DC35663E0377BE4C7B8BE97A372210CD064F9F5635DFFEA.
 Fresh default crt-default-20261102-001 passes; golden30-rtm-crt-context SHA256
 D8973AC14E07DA44C01F0FA4AE207023E290361C2B2125460BB57FF902E17A7B.
@@ -3226,8 +3226,8 @@ API or VM UI changes; worker ready.
 
 2026-11-03 data contribution diagnostic: see data-contribution-alignment.md.
 Read-only MSF7/DBI reader pairs41 PDB/EXE GUID+age;20 public data owners cross-check
-MAP,3 known pilot globals lack table contributions (not padding).913 data bytes
-reported, unreported ranges4018/8,4024/12 (raw zero) and438d/267 (includes pilot
+MAP,3 known reconstruction globals lack table contributions (not padding).913 data bytes
+reported, unreported ranges4018/8,4024/12 (raw zero) and438d/267 (includes reconstruction
 storage). No original PDB/owner map or original-gap inference. Wrong-PDB override
 negative control rejects GUID/age; both genuine pairs parse. Native application
 TU control changes only contextGL->GL- and getterGL omission, retaining linkLTCG

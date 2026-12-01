@@ -12,7 +12,7 @@ The filename and entry-point strings were read directly from the PE at
 | 2067f8a0, 206d7580 | Defines occupy 0x40 bytes per record, with two strings and two pointers into their text. The variants use GSQUAD_EMIT_TEXCOORD, GAUSS_BLUR_HORZ or GAUSS_BLUR_VERT with value 1. |
 | 206d7940 | Classifies by substring in order .vsh, .gsh and .psh, allocates 0x74 bytes and selects table 2066f790, 2066f7c0 or 2066f7f0. Copies the record, runs 2067fe30 and 2067fbb0, then calls shader slot +4. The first nonzero status returns immediately. Success sets shader byte +8 and publishes the pointer in the corresponding slot. Catalogue byte +4 is set after all entries succeed. |
 
-The source in src/g2d-pilot/dxgi_shader_catalogue.h replaces the
+The source in src/g2d/dxgi_shader_catalogue.h replaces the
 catalogue constructor and initializer boundaries in the DXGI holder.
 It uses fixed initial arrays for the observed twelve entries, validates
 allocations and destroys an unpublished shader on initialization failure.

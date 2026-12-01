@@ -15,7 +15,7 @@ sections, enabling exact extent/relocation checks. This evidence level remains
 separate from the already linked21-byte GetWindowHandle match. No synthetic
 dependency call is represented as a certified implementation.
 
-Source:src/api-pilot/lifecycle.cpp and application_boundary.h. One hypothesis,
+Source:src/api/lifecycle.cpp and application_boundary.h. One hypothesis,
 one actual build; no source/flag permutation was necessary. /O2 /Oy- /hotpatch
 /GS /MD /Zi /GL- /Gy, compiler14.00.50727.762. Natural __try/__except source:
 return callback() on normal completion; exception filter receives code/pointers;
@@ -28,7 +28,7 @@ api-lifecycle.pdb is the compiler PDB, not a linked-image PDB. No DLL is linked
 or executed in this run. The fixed worker filename fsx.exe transports the COFF
 object; its actual format/header and module.json identify this explicitly.
 
-The initial request.json inherited generic window/DLL wording from the pilot
+The initial request.json inherited generic window/DLL wording from the reconstruction
 controller. Preserve that historical file; PLAN.md, experiment.json, actual
 build.cmd/object header and lifecycle-comparison.json identify the real test.
 Controller metadata has now been corrected for future object jobs. All artifacts

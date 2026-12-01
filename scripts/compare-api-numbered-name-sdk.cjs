@@ -36,7 +36,7 @@ function image(file) {
 }
 
 const original = image(path.join(__dirname, '../original/api.dll'));
-const rebuilt = image(path.join(run, 'api-pilot.dll'));
+const rebuilt = image(path.join(run, 'api-rebuilt.dll'));
 assert.equal(original.hash, '9cd195aeada1505f8ca73c6419ab0f03a8e7e7fc08550b754a4cc4030c370003');
 const listing = fs.readFileSync(path.join(run, 'worker-output/disassembly.txt'), 'latin1');
 function body(symbol, size, pe = rebuilt, disassembly = listing, returnCount = 2) {
@@ -83,8 +83,8 @@ assert.deepEqual(rebuilt.imports.get(rebuilt.bytes(formatter.address + 52, 4).re
 compare(formatterOriginal, formatter, 92, [52], {import: crt});
 
 for (const spec of [
-    {ordinal: 207, entry: 0x2013241b, symbol: '_FormatNumberedNamePilot@16', size: 38, literalOffset: 21, callOffset: 26, format: '%s.%d'},
-    {ordinal: 208, entry: 0x20132441, symbol: '_FormatDoubleNumberedNamePilot@20', size: 42, literalOffset: 25, callOffset: 30, format: '%s.%d.%d'}
+    {ordinal: 207, entry: 0x2013241b, symbol: '_FormatNumberedName@16', size: 38, literalOffset: 21, callOffset: 26, format: '%s.%d'},
+    {ordinal: 208, entry: 0x20132441, symbol: '_FormatDoubleNumberedName@20', size: 42, literalOffset: 25, callOffset: 30, format: '%s.%d.%d'}
 ]) {
     const {ordinal, entry, symbol, size, literalOffset, callOffset, format} = spec;
     const candidate = body(symbol, size);
@@ -101,13 +101,13 @@ for (const spec of [
 const result = {originalSHA256: original.hash, linkedDllSHA256: rebuilt.hash, functions: records};
 if (process.argv[3]) {
     const controlRun = process.argv[3];
-    const control = image(path.join(controlRun, 'api-pilot.dll'));
+    const control = image(path.join(controlRun, 'api-rebuilt.dll'));
     const controlListing = fs.readFileSync(path.join(controlRun, 'worker-output/disassembly.txt'), 'latin1');
-    const integrated = /^_AllocateNumberedNamePilot@8:/m.test(listing);
-    const symbol = integrated ? '_AllocateNumberedNamePilot@8' : '_AllocateNumberedNameSdkProbe@8';
+    const integrated = /^_AllocateNumberedName@8:/m.test(listing);
+    const symbol = integrated ? '_AllocateNumberedName@8' : '_AllocateNumberedNameSdkProbe@8';
     const candidate = body(symbol);
-    const controlSymbol = /^_AllocateNumberedNamePilot@8:/m.test(controlListing) ?
-        '_AllocateNumberedNamePilot@8' : '_AllocateNumberedNameSdkProbe@8';
+    const controlSymbol = /^_AllocateNumberedName@8:/m.test(controlListing) ?
+        '_AllocateNumberedName@8' : '_AllocateNumberedNameSdkProbe@8';
     const baseline = body(controlSymbol, undefined, control, controlListing);
     const entry = 0x201322e2;
     assert.equal(original.ordinal(206), entry);
@@ -132,7 +132,7 @@ if (process.argv[3]) {
     const calls = item => item.rows.filter(row => /^call\b/.test(row[2])).map(row => row[2]);
     const optimizedCalls = calls(candidate);
     const controlCalls = calls(baseline);
-    for (const helper of ['AllocatePrivateHeapMemoryPilot', 'AppendResolvedPathPilot']) {
+    for (const helper of ['AllocatePrivateHeapMemory', 'AppendResolvedPath']) {
         assert(controlCalls.some(call => call.includes(helper)));
         assert(!optimizedCalls.some(call => call.includes(helper)));
     }
@@ -141,7 +141,7 @@ if (process.argv[3]) {
     assert.deepEqual(rebuilt.imports.get(Buffer.from(heapLoad[1], 'hex').readUInt32LE(2)),
         {dll: 'kernel32.dll', name: 'HeapAlloc'});
     assert.equal(optimizedCalls.filter(call => /^call\s+ebx$/.test(call)).length, 2);
-    assert.equal(optimizedCalls.filter(call => call.includes('_CopyResolvedPathPilot@12')).length, 2);
+    assert.equal(optimizedCalls.filter(call => call.includes('_CopyResolvedPath@12')).length, 2);
     const indirectImports = (rows, pe) => rows
         .filter(row => /^(?:call|jmp)\s+dword ptr \[__imp__/.test(row[2]))
         .map(row => pe.imports.get(Buffer.from(row[1], 'hex').readUInt32LE(2)));
@@ -155,7 +155,7 @@ if (process.argv[3]) {
         matchedRange: {start, end, mappedOffsets}, optimizedCalls, controlCalls, heapFailureImports,
         scope: 'Linked diagnostic. The SDK formatting and length scan range matches with two target mappings. Allocation and copy call flow is verified; full body differs.'};
     if (integrated) {
-        const copy = body('_CopyResolvedPathPilot@12', undefined, rebuilt, listing, 3);
+        const copy = body('_CopyResolvedPath@12', undefined, rebuilt, listing, 3);
         const originalCopy = 0x20137e17;
         const copyCalls = candidate.rows.filter(row => row[2].includes('call') && row[2].includes(copy.symbol));
         for (const [pe, callAddresses, target] of [
@@ -176,8 +176,8 @@ if (process.argv[3]) {
             rightHex: rebuilt.bytes(copy.address, copy.length).toString('hex'), rebuilt: copy.rows,
             scope: 'Linked copy dependency with verified call targets and imports. Instruction selection and body size differ.'};
     }
-    if (/^_DuplicateHeapStringPilot@4:/m.test(listing)) {
-        const duplicate = body('_DuplicateHeapStringPilot@4', undefined, rebuilt, listing, 2);
+    if (/^_DuplicateHeapString@4:/m.test(listing)) {
+        const duplicate = body('_DuplicateHeapString@4', undefined, rebuilt, listing, 2);
         const originalEntry = 0x20137efe;
         assert.equal(original.ordinal(158), originalEntry);
         assert.equal(rebuilt.ordinal(158), duplicate.address);
@@ -197,24 +197,24 @@ if (process.argv[3]) {
         const originalFailure = original.bytes(0x20137f59, 67);
         assert.deepEqual(originalFailure, original.bytes(0x2013238d, 67));
         assert.deepEqual(originalFailure, original.bytes(0x20135e3b, 67));
-        const allocator = body('?AllocatePrivateHeapMemoryPilot@@YGHHKPAPAXH@Z', undefined, rebuilt, listing, 2);
-        const registrySymbol = '?RegisterCallbackListOwnerBoundaryPilot@@YGHPAPAUCallbackListDataBoundaryPilot@@P6AXKK@ZHKK@Z';
+        const allocator = body('?AllocatePrivateHeapMemory@@YGHHKPAPAXH@Z', undefined, rebuilt, listing, 2);
+        const registrySymbol = '?RegisterCallbackListOwnerBoundary@@YGHPAPAUCallbackListDataBoundary@@P6AXKK@ZHKK@Z';
         const registryLabel = listing.indexOf(registrySymbol + ':');
         const registryBlock = registryLabel < 0 ? '' : listing.slice(registryLabel).split(/\r?\n(?=\S[^\r\n]*:\s*(?:\r?\n|$))/)[0];
         const registry = registryBlock ? body(registrySymbol, undefined, rebuilt, listing,
             (registryBlock.match(/\bret\s+(?:10|14)h\b/g) || []).length) : null;
         if (registry) assert.deepEqual(originalFailure, original.bytes(0x200f64ab, 67));
         const matches = [duplicate, candidate, allocator, ...(registry ? [registry] : [])].map(fn => {
-            const errorReference = fn.rows.find(row => /mov\s+eax,.*g_errorResourceInstancePilot/.test(row[2]));
+            const errorReference = fn.rows.find(row => /mov\s+eax,.*g_errorResourceInstance/.test(row[2]));
             assert(errorReference, 'Inlined failure path missing');
             const address = parseInt(errorReference[0], 16);
             const linked = rebuilt.bytes(address, originalFailure.length);
             const normalized = Buffer.from(linked);
             const mappings = [];
             for (const [offset, originalTarget, symbol] of [
-                [1, 0x2020e028, '?g_errorResourceInstancePilot@@3PAUHINSTANCE__@@A'],
-                [22, 0x2020d770, '?g_heapErrorTextPilot@@3PADA'],
-                [40, 0x2020d770, '?g_heapErrorTextPilot@@3PADA']
+                [1, 0x2020e028, '?g_errorResourceInstance@@3PAUHINSTANCE__@@A'],
+                [22, 0x2020d770, '?g_heapErrorText@@3PADA'],
+                [40, 0x2020d770, '?g_heapErrorText@@3PADA']
             ]) {
                 assert.equal(originalFailure.readUInt32LE(offset), originalTarget);
                 assert.equal(linked.readUInt32LE(offset), mapSymbol(symbol));
@@ -235,7 +235,7 @@ if (process.argv[3]) {
         });
         const heapCalls = calls(duplicate).filter(call => /^call\s+ebx$/.test(call));
         assert.equal(heapCalls.length, 2);
-        assert(!calls(duplicate).some(call => call.includes('AllocatePrivateHeapMemoryPilot')));
+        assert(!calls(duplicate).some(call => call.includes('AllocatePrivateHeapMemory')));
         const allocLoad = duplicate.rows.find(row => /mov\s+ebx,.*__imp__HeapAlloc@12/.test(row[2]));
         assert(allocLoad);
         assert.deepEqual(rebuilt.imports.get(Buffer.from(allocLoad[1], 'hex').readUInt32LE(2)),
@@ -286,11 +286,11 @@ if (process.argv[3]) {
             return {bytes: expectedSize, mappings: mappings.sort((a, b) => a.offset - b.offset)};
         }
         const duplicateMatch = matchComplete(originalEntry, 178, duplicate, 0x20137f59, [
-            [0x20137f23, 'global', 0x2020e054, '?g_heapInitializedPilot@@3HA'],
-            [0x20137f2c, 'rel', 0x2013623e, '?InitializeHeapManagerPilot@@YAHXZ'],
-            [0x20137f32, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
+            [0x20137f23, 'global', 0x2020e054, '?g_heapInitialized@@3HA'],
+            [0x20137f2c, 'rel', 0x2013623e, '?InitializeHeapManager@@YAHXZ'],
+            [0x20137f32, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
             [0x20137f38, 'import', 0x200e19a8, 'HeapAlloc'],
-            [0x20137f4a, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
+            [0x20137f4a, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
             [0x20137fa3, 'import', 0x200e1990, 'lstrcpyA']
         ]);
         const allocatedMatch = matchComplete(entry, 313, candidate, 0x2013238d, [
@@ -298,58 +298,58 @@ if (process.argv[3]) {
             [0x20132308, 'rel', 0x20148b71, '@__security_check_cookie@4'],
             [0x20132318, 'literal', 0x200f30fc, '.%d'],
             [0x20132325, 'rel', formatterOriginal, formatter.symbol],
-            [0x20132350, 'global', 0x2020e054, '?g_heapInitializedPilot@@3HA'],
-            [0x2013235f, 'rel', 0x2013623e, '?InitializeHeapManagerPilot@@YAHXZ'],
-            [0x20132365, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
+            [0x20132350, 'global', 0x2020e054, '?g_heapInitialized@@3HA'],
+            [0x2013235f, 'rel', 0x2013623e, '?InitializeHeapManager@@YAHXZ'],
+            [0x20132365, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
             [0x2013236c, 'import', 0x200e19a8, 'HeapAlloc'],
-            [0x2013237d, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
-            [0x201323d7, 'rel', 0x20137e17, '_CopyResolvedPathPilot@12'],
-            [0x20132403, 'rel', 0x20137e17, '_CopyResolvedPathPilot@12'],
+            [0x2013237d, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
+            [0x201323d7, 'rel', 0x20137e17, '_CopyResolvedPath@12'],
+            [0x20132403, 'rel', 0x20137e17, '_CopyResolvedPath@12'],
             [0x20132411, 'rel', 0x20148b71, '@__security_check_cookie@4']
         ]);
         result.allocatedName.completeMatch = allocatedMatch;
         const allocatorMatch = matchComplete(0x20135dd9, 174, allocator, 0x20135e3b, [
-            [0x20135ddf, 'global', 0x2020e054, '?g_heapInitializedPilot@@3HA'],
-            [0x20135de8, 'rel', 0x2013623e, '?InitializeHeapManagerPilot@@YAHXZ'],
-            [0x20135e00, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
+            [0x20135ddf, 'global', 0x2020e054, '?g_heapInitialized@@3HA'],
+            [0x20135de8, 'rel', 0x2013623e, '?InitializeHeapManager@@YAHXZ'],
+            [0x20135e00, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
             [0x20135e06, 'import', 0x200e19a8, 'HeapAlloc'],
-            [0x20135e29, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA']
+            [0x20135e29, 'global', 0x2020e050, '?g_privateHeap@@3PAXA']
         ]);
         result.allocator = {entry: '20135dd9', rebuiltEntry: allocator.address.toString(16),
             originalBytes: 174, rebuiltBytes: allocator.length, completeMatch: allocatorMatch,
             leftHex: original.bytes(0x20135dd9, 174).toString('hex'),
             rightHex: rebuilt.bytes(allocator.address, allocator.length).toString('hex'), rebuilt: allocator.rows};
-        const initializer = body('?InitializeHeapManagerPilot@@YAHXZ', undefined, rebuilt, listing, 2);
+        const initializer = body('?InitializeHeapManager@@YAHXZ', undefined, rebuilt, listing, 2);
         const initMatch = matchComplete(0x2013623e, 144, initializer, null, [
-            [0x20136244, 'global', 0x2020e054, '?g_heapInitializedPilot@@3HA'],
+            [0x20136244, 'global', 0x2020e054, '?g_heapInitialized@@3HA'],
             [0x20136259, 'import', 0x200e19b0, 'HeapCreate'],
             [0x2013625f, 'import', 0x200e19b4, 'HeapSetInformation'],
-            [0x2013626d, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
+            [0x2013626d, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
             [0x2013627c, 'import', 0x200e1994, 'GetProcessHeap'],
             [0x20136294, 'import', 0x200e109c, '_get_heap_handle'],
-            [0x201362b1, 'global', 0x2020e058, '?g_heapInitCallCountPilot@@3HA'],
-            [0x201362b6, 'global', 0x2020e054, '?g_heapInitializedPilot@@3HA'],
-            [0x201362c3, 'global', 0x2020e058, '?g_heapInitCallCountPilot@@3HA']
+            [0x201362b1, 'global', 0x2020e058, '?g_heapInitCallCount@@3HA'],
+            [0x201362b6, 'global', 0x2020e054, '?g_heapInitialized@@3HA'],
+            [0x201362c3, 'global', 0x2020e058, '?g_heapInitCallCount@@3HA']
         ]);
         result.initializer = {entry: '2013623e', rebuiltEntry: initializer.address.toString(16),
             originalBytes: 144, rebuiltBytes: initializer.length, completeMatch: initMatch,
             leftHex: original.bytes(0x2013623e, 144).toString('hex'),
             rightHex: rebuilt.bytes(initializer.address, initializer.length).toString('hex'), rebuilt: initializer.rows};
-        const reallocSymbol = '?ReallocatePrivateHeapMemoryBoundaryPilot@@YGHHKPAPAX@Z';
+        const reallocSymbol = '?ReallocatePrivateHeapMemoryBoundary@@YGHHKPAPAX@Z';
         if (listing.includes(reallocSymbol + ':')) {
             const fn = body(reallocSymbol, undefined, rebuilt, listing, 3);
             const match = matchComplete(0x20135e98, 185, fn, null, [
-                [0x20135e9e, 'global', 0x2020e054, '?g_heapInitializedPilot@@3HA'],
+                [0x20135e9e, 'global', 0x2020e054, '?g_heapInitialized@@3HA'],
                 [0x20135ea7, 'rel', 0x2013623e, initializer.symbol],
                 [0x20135ec1, 'rel', 0x20135dd9, allocator.symbol],
-                [0x20135ecc, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
+                [0x20135ecc, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
                 [0x20135edb, 'import', 0x200e19a4, 'HeapReAlloc'],
-                [0x20135ef9, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
+                [0x20135ef9, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
                 [0x20135f05, 'import', 0x200e19a4, 'HeapReAlloc'],
-                [0x20135f11, 'global', 0x2020e028, '?g_errorResourceInstancePilot@@3PAUHINSTANCE__@@A'],
-                [0x20135f1b, 'global', 0x2020d770, '?g_heapErrorTextPilot@@3PADA'],
+                [0x20135f11, 'global', 0x2020e028, '?g_errorResourceInstance@@3PAUHINSTANCE__@@A'],
+                [0x20135f1b, 'global', 0x2020d770, '?g_heapErrorText@@3PADA'],
                 [0x20135f24, 'import', 0x200e1a04, 'LoadStringA'],
-                [0x20135f2c, 'global', 0x2020d770, '?g_heapErrorTextPilot@@3PADA'],
+                [0x20135f2c, 'global', 0x2020d770, '?g_heapErrorText@@3PADA'],
                 [0x20135f33, 'import', 0x200e1b8c, 'MessageBoxA'],
                 [0x20135f3b, 'import', 0x200e1720, 'GetCurrentProcess'],
                 [0x20135f42, 'import', 0x200e1848, 'TerminateProcess']
@@ -378,11 +378,11 @@ if (process.argv[3]) {
                     reallocatorCall: {original: '200f6526', rebuilt: call[0]},
                     scope: 'Linked probe with different owner ABI. The 67-byte allocation failure block matches after address mapping.'};
                 const matchedLayout = matchComplete(0x200f6451, 318, registry, 0x200f64ab, [
-                    [0x200f646b, 'global', 0x2020e054, '?g_heapInitializedPilot@@3HA'],
+                    [0x200f646b, 'global', 0x2020e054, '?g_heapInitialized@@3HA'],
                     [0x200f6474, 'rel', 0x2013623e, initializer.symbol],
-                    [0x200f647a, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
+                    [0x200f647a, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
                     [0x200f6481, 'import', 0x200e19a8, 'HeapAlloc'],
-                    [0x200f6497, 'global', 0x2020e050, '?g_privateHeapPilot@@3PAXA'],
+                    [0x200f6497, 'global', 0x2020e050, '?g_privateHeap@@3PAXA'],
                     [0x200f6527, 'rel', 0x20135e98, reallocSymbol]
                 ], true);
                 result.registry.completeMatch = matchedLayout?.differences ? null : matchedLayout;
@@ -433,8 +433,8 @@ if (process.argv.includes('--require-reallocator-match')) {
     console.log('Complete heap reallocator matches: 185 bytes.');
 }
 if (process.argv.includes('--require-heap-matches')) {
-    assert.equal(result.duplicate?.completeMatch?.bytes, 178, 'DuplicateHeapStringPilot full match regressed');
-    assert.equal(result.allocatedName?.completeMatch?.bytes, 313, 'AllocateNumberedNamePilot full match regressed');
+    assert.equal(result.duplicate?.completeMatch?.bytes, 178, 'DuplicateHeapString full match regressed');
+    assert.equal(result.allocatedName?.completeMatch?.bytes, 313, 'AllocateNumberedName full match regressed');
     console.log('Two complete linked heap caller bodies match: 491 bytes.');
 }
 fs.writeFileSync(path.join(run, 'numbered-name-sdk-comparison.json'), JSON.stringify(result, null, 2) + '\n');

@@ -5,7 +5,7 @@
 #define STRSAFE_NO_DEPRECATE
 #define _STRSAFE_USE_SECURE_CRT 0
 #include <strsafe.h>
-#include "application_interface_pilot.h"
+#include "application_interface.h"
 
 // Reconstruction-only storage for a localized format string.
 class ErrorFormatString {
@@ -51,7 +51,7 @@ extern "C" DWORD __stdcall ShowErrorMessage(UINT errorId, ULONG_PTR messageArgum
     if (directText || (static_cast<DWORD>(formatStatus) & 0x80000000UL) == 0) {
         parameters.cbSize = sizeof(parameters);
         if (pfnGetApplication != NULL) {
-            ApplicationPilot* application = pfnGetApplication();
+            Application* application = pfnGetApplication();
             parameters.hwndOwner = GetLastActivePopup(application->GetWindowHandle(0));
         } else {
             parameters.hwndOwner = NULL;

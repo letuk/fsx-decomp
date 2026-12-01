@@ -56,7 +56,7 @@ cab_owner.cpp implements path discovery, initialization, image/list destruction
 and normal resolver flow with structured C++. A placement-storage tag and
 matching placement delete express the observed constructor-failure free intent.
 This is a source model, not proof of original source syntax. The fixed native
-pilot profile emits NO resolver unwind handler/free action, so exception
+build profile emits NO resolver unwind handler/free action, so exception
 behavior is incomplete even though source compiles. Do not call this an EH
 match or a runnable replacement. No /EH flag matrix was attempted.
 

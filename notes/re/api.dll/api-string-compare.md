@@ -5,7 +5,7 @@ slot identifies ordinal 160 and Ghidra names the entry `FUN_20137fd2`.
 The 54-byte function compares two null-terminated strings as unsigned
 bytes, checks for termination before loading the second byte of each
 pair and returns -1, 0 or 1. The two stack arguments and `RET 8`
-support the reconstructed `__stdcall CompareStringsPilot` signature.
+support the reconstructed `__stdcall CompareStrings` signature.
 Ghidra records five internal call sites in `FUN_200fc2b7` in addition to
 the export. Read-only state was saved at `1793741866691:51f17f6c:3`.
 Suggested Ghidra names `param_1` → `left` and `param_2` → `right`

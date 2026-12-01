@@ -11,7 +11,7 @@ Real XP/SP1 tests:
 - getter-sametu-20261102-001: definition included in application TU, separate
   getter object omitted. Source inclusion is experimental, not original packaging.
 - getter-default-gl-20261102-001: selected clean default, separate ordinary /GL
-  TU; obsolete unused RetainErrorCallbackPilot/retainedErrorCallback removed.
+  TU; obsolete unused RetainErrorCallback/retainedErrorCallback removed.
 
 All13 body gates, startup and alias/OLE/EH checks pass. ShowErrorMessage remains
 2 differences; InitInstance777 vs769 bytes,246 instructions/frame0x554 and43

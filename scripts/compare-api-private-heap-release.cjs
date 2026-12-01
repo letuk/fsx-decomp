@@ -33,7 +33,7 @@ assert.deepEqual(readPE32Imports(pe).get(0x200e19a0), {dll: 'kernel32.dll', name
 
 const object = fs.readFileSync(run + '/api-factory.obj');
 const coff = parseNativeCoff(object);
-const definition = coff.unique('_FreePrivateHeapSlotPilot@4');
+const definition = coff.unique('_FreePrivateHeapSlot@4');
 const section = coff.sections[definition.section - 1];
 assert.equal(definition.value, 0);
 assert.equal(section.size, size);
@@ -41,7 +41,7 @@ assert(section.flags & 0x20);
 const expected = originalBytes(entry, size);
 const candidate = object.subarray(section.raw, section.raw + size);
 const fields = [
-    {offset: 17, type: 6, name: '?g_privateHeapPilot@@3PAXA', target: 0x2020e050},
+    {offset: 17, type: 6, name: '?g_privateHeap@@3PAXA', target: 0x2020e050},
     {offset: 26, type: 6, name: '__imp__HeapFree@12', target: 0x200e19a0}
 ];
 const relocations = section.relocations.map(r => ({offset: r.offset, type: r.type, name: r.symbol.name}));

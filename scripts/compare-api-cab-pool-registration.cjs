@@ -28,17 +28,17 @@ function originalBytes(va, size) {
 }
 
 const bodies = [
-    [0x201128d7, 31, '@CountCabPoolUsedPilot@4'],
-    [0x20124bf6, 7, '@CountCabFilePoolCapacityPilot@4'],
-    [0x20127cf7, 7, '@CountCabWrapperPoolCapacityPilot@4'],
-    [0x20112953, 4, '@CountCabPoolBlocksPilot@4'],
-    [0x20124bfd, 4, '@CountCabPoolPeakBlocksPilot@4'],
-    [0x200f48b0, 6, '_CountCabFilePoolSlotsPerBlockPilot'],
-    [0x20127cfe, 6, '_CountCabWrapperPoolSlotsPerBlockPilot'],
-    [0x20124c01, 10, '@CountCabFilePoolBytesPilot@4'],
-    [0x20127d04, 10, '@CountCabWrapperPoolBytesPilot@4'],
-    [0x20124c0b, 6, '_CabFilePoolRecordBytesPilot'],
-    [0x20127d0e, 6, '_CabWrapperPoolRecordBytesPilot']
+    [0x201128d7, 31, '@CountCabPoolUsed@4'],
+    [0x20124bf6, 7, '@CountCabFilePoolCapacity@4'],
+    [0x20127cf7, 7, '@CountCabWrapperPoolCapacity@4'],
+    [0x20112953, 4, '@CountCabPoolBlocks@4'],
+    [0x20124bfd, 4, '@CountCabPoolPeakBlocks@4'],
+    [0x200f48b0, 6, '_CountCabFilePoolSlotsPerBlock'],
+    [0x20127cfe, 6, '_CountCabWrapperPoolSlotsPerBlock'],
+    [0x20124c01, 10, '@CountCabFilePoolBytes@4'],
+    [0x20127d04, 10, '@CountCabWrapperPoolBytes@4'],
+    [0x20124c0b, 6, '_CabFilePoolRecordBytes'],
+    [0x20127d0e, 6, '_CabWrapperPoolRecordBytes']
 ];
 const generated = JSON.parse(fs.readFileSync('scripts/matching/api-source-pass-accepted.json'));
 const functions = bodies.map(([entry, size, name]) => {
@@ -63,16 +63,16 @@ const functions = bodies.map(([entry, size, name]) => {
 });
 const targets = new Map(bodies.map(([entry, , name]) => [entry, name]));
 for (const [entry, name] of [
-    [0x200f492a, '@DeleteCabPoolRegistryNodePilot@12'],
+    [0x200f492a, '@DeleteCabPoolRegistryNode@12'],
     [0x20148c31, '__purecall'],
-    [0x20124c75, '@DeleteCabFilePoolOwnerPilot@12'],
-    [0x201247c3, '@ResetCabFilePoolPilot@4'],
-    [0x20124845, '@TrimCabFilePoolPilot@4'],
-    [0x20124ba0, '@CountCabFilePoolAvailablePilot@4'],
-    [0x20127da5, '@DeleteCabWrapperPoolOwnerPilot@12'],
-    [0x201278c4, '@ResetCabWrapperPoolPilot@4'],
-    [0x20127946, '@TrimCabWrapperPoolPilot@4'],
-    [0x20127ca1, '@CountCabWrapperPoolAvailablePilot@4']
+    [0x20124c75, '@DeleteCabFilePoolOwner@12'],
+    [0x201247c3, '@ResetCabFilePool@4'],
+    [0x20124845, '@TrimCabFilePool@4'],
+    [0x20124ba0, '@CountCabFilePoolAvailable@4'],
+    [0x20127da5, '@DeleteCabWrapperPoolOwner@12'],
+    [0x201278c4, '@ResetCabWrapperPool@4'],
+    [0x20127946, '@TrimCabWrapperPool@4'],
+    [0x20127ca1, '@CountCabWrapperPoolAvailable@4']
 ]) targets.set(entry, name);
 
 const purecall = originalBytes(0x20148c31, 6);
@@ -80,9 +80,9 @@ assert.equal(purecall.readUInt16LE(0), 0x25ff);
 assert.deepEqual(readPE32Imports(original).get(purecall.readUInt32LE(2)), {dll:'msvcr80.dll', name:'_purecall'});
 
 const tables = [
-    [0x200f0528, '?g_cabPoolRegistryVTablePilot@@3QBQAXB', [0x200f492a, ...Array(10).fill(0x20148c31)]],
-    [0x200f2cb0, '?g_cabFilePoolOwnerVTablePilot@@3QBQAXB', [0x20124c75,0x201247c3,0x20124845,0x201128d7,0x20124ba0,0x20124bf6,0x20112953,0x20124bfd,0x200f48b0,0x20124c01,0x20124c0b]],
-    [0x200f2d90, '?g_cabWrapperPoolOwnerVTablePilot@@3QBQAXB', [0x20127da5,0x201278c4,0x20127946,0x201128d7,0x20127ca1,0x20127cf7,0x20112953,0x20124bfd,0x20127cfe,0x20127d04,0x20127d0e]]
+    [0x200f0528, '?g_cabPoolRegistryVTable@@3QBQAXB', [0x200f492a, ...Array(10).fill(0x20148c31)]],
+    [0x200f2cb0, '?g_cabFilePoolOwnerVTable@@3QBQAXB', [0x20124c75,0x201247c3,0x20124845,0x201128d7,0x20124ba0,0x20124bf6,0x20112953,0x20124bfd,0x200f48b0,0x20124c01,0x20124c0b]],
+    [0x200f2d90, '?g_cabWrapperPoolOwnerVTable@@3QBQAXB', [0x20127da5,0x201278c4,0x20127946,0x201128d7,0x20127ca1,0x20127cf7,0x20112953,0x20124bfd,0x20127cfe,0x20127d04,0x20127d0e]]
 ];
 const metadataRanges = [...tables.map(([entry, , slots]) => [entry, slots.length * 4]),
     [0x200f2b24, 16], [0x201f0808, 28]];

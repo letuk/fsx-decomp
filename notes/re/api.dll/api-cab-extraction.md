@@ -49,7 +49,7 @@ and the pinned PE string bytes. No Ghidra edits were applied.
 ## Native result and remaining work
 
 The source uses the installed VC8 SDK callback types and connects
-`FdiOpenBoundaryPilot` to the existing Initialize callback reference.
+`FdiOpenBoundary` to the existing Initialize callback reference.
 The image header model shares its observed offsets with the prefix loader.
 The native object retains a normal external FDICopy reference. The original
 library body and final library link remain separate verification work.

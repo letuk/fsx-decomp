@@ -62,7 +62,7 @@ window +0x74 and a matching handle. The valid alternate-handle case
 returns zero without restoring. The shared DC producer at `2012c92c`
 remains outside this source slice.
 
-The pilot connects `2012d7ac` to the transfer. The other original
+The reconstruction connects `2012d7ac` to the transfer. The other original
 caller at `2012d545` in `2012d3fb` remains a follow-up. No graphics
 callee implementation in g2d.dll was reconstructed.
 

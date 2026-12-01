@@ -24,7 +24,7 @@ foreach ($line in Get-Content "$BuildDirectory/fsx.map") {
     }
 }
 $entry = 0x010019e0L
-$rebuilt = $symbols['?InitInstance@FSXAppPilot@@UAEHXZ']
+$rebuilt = $symbols['?InitInstance@FSXApp@@UAEHXZ']
 $length = 769
 $original = Bytes $old $entry $length
 $candidate = Bytes $new $rebuilt $length
@@ -41,8 +41,8 @@ foreach ($ref in (Get-Content "$BuildDirectory/initinstance-references.json" -Ra
     $targets[[Convert]::ToInt64($ref.OriginalTarget,16)] = $ref.RebuiltSymbol
 }
 $targets[0x01004004L] = '___security_cookie'
-$targets[0x01004388L] = '?g_mainWindowPilot@@3VCWnd@@A'
-$targets[0x01004400L] = '?g_fsxAppPilot@@3VFSXAppPilot@@A'
+$targets[0x01004388L] = '?g_mainWindow@@3VCWnd@@A'
+$targets[0x01004400L] = '?g_fsxApp@@3VFSXApp@@A'
 $stringVAs = 0x01001304,0x01001314,0x01001324,0x01001338,0x01001348,0x01001350,0x01001360,0x010014c8
 
 function Resolve-Reference([long]$left, [long]$right, [bool]$isCall) {
@@ -120,6 +120,6 @@ for ($i=0; $i -lt $length; $i++) {
 $status = if (!$rawDifferences.Count) { 'Exact' } elseif (!$remaining.Count) { 'Normalized' } else { 'Different' }
 [ordered]@{status=$status; binary='fsx.exe'; originalVA='010019e0'; rebuiltVA=('{0:x8}' -f $rebuilt);
     originalSHA256=$originalHash; rebuiltSHA256=(Get-FileHash $candidateFile).Hash; bytes=$length;
-    instructions=$index; sourceSymbol='FSXAppPilot::InitInstance'; listing=$listing;
+    instructions=$index; sourceSymbol='FSXApp::InitInstance'; listing=$listing;
     rawDifferingBytes=$rawDifferences.Count; rawDifferingOffsets=$rawDifferences; validatedFields=$fields;
     remainingDifferingOffsets=$remaining; scope='Complete linked method. All internal branches compared verbatim. Only the listed 32-bit target fields are normalized.'} | ConvertTo-Json -Depth 5

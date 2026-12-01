@@ -68,7 +68,7 @@ occurs after successful open at20144a50 (or wrapper replacement20144a7f).
 There is no preceding initialization in the function. Stat failure also leaves
 the local timestamp pair unwritten before it is copied to owner. Do not replace
 these with invented NULL/zero values or certify an uninitialized C++ build.
-LoadCabOwnerSourceBoundaryPilot therefore stays unresolved; no full owner reload
+LoadCabOwnerSourceBoundary therefore stays unresolved; no full owner reload
 source/match is claimed. Investigate failure reachability/context before source
 translation of that branch. Existing source constructor still ignores load status.
 

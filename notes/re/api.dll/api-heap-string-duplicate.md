@@ -8,13 +8,13 @@ strlen(input) plus one bytes on the private heap with flags zero.
 It retries once after failure and calls kernel32!lstrcpyA at
 `20137fa1`. EAX receives the allocation pointer from ESI after the
 copy, independently of the copy API return. The caller owns the
-allocation. `DuplicateHeapStringPilot` is the reconstructed source
+allocation. `DuplicateHeapString` is the reconstructed source
 name. Suggested Ghidra name `DuplicateHeapString` for the existing
 `FUN_20137efe` follows from the allocation and copy. No rename
 or signature edit was applied.
 
 The 67-byte failure path at `20137f59` is raw equal to the path at
-`2013238d` in `api.dll:201322e2` (`AllocateNumberedNamePilot`).
+`2013238d` in `api.dll:201322e2` (`AllocateNumberedName`).
 Both are consistent with inlining the known allocator
 `api.dll:20135dd9` with retry enabled. The exact original source
 expression and failure mode constant are hypotheses. The duplicate
@@ -25,7 +25,7 @@ uses flag zero. The numbered-name helper uses HEAP_ZERO_MEMORY.
 The older duplicate source in `suffix_registry.cpp` spelled out the
 allocation. That state is retained as an expanded control. The regular
 implementation now lives in `duplicate_heap_string.cpp` and calls
-`AllocatePrivateHeapMemoryPilot`. VC8 SP1 /GL and /LTCG inlines that
+`AllocatePrivateHeapMemory`. VC8 SP1 /GL and /LTCG inlines that
 call. The expanded and shared linked probes each emit 177 bytes.
 The five differing raw bytes belong to the HeapAlloc, GetModuleHandleA,
 GetCurrentProcess, TerminateProcess and lstrcpyA IAT operands. Both
@@ -79,8 +79,8 @@ incomplete linked results above.
 
 | Original VA | Reconstructed source name | Linked VA | Complete bytes | Verified address fields |
 |---|---|---|---:|---:|
-| `20137efe` | `DuplicateHeapStringPilot` | `200e1200` | 178 | 14 |
-| `201322e2` | `AllocateNumberedNamePilot` | `200e10c0` | 313 | 20 |
+| `20137efe` | `DuplicateHeapString` | `200e1200` | 178 | 14 |
+| `201322e2` | `AllocateNumberedName` | `200e10c0` | 313 | 20 |
 
 The linked DLL SHA256 is
 `8b718d62a85fc7cbaf620487e3d708724563fab037f0ce6b9d2b2d791d1d6e8b`.
@@ -102,7 +102,7 @@ compile context can be replayed with `-HeapFlagProbe ReadBarrier`.
 ## Standalone linked allocator (2026-11-15)
 
 Live verified at `api.dll:20135dd9`. The same retained SP1 build
-links the standalone `AllocatePrivateHeapMemoryPilot` at `200e1360`.
+links the standalone `AllocatePrivateHeapMemory` at `200e1360`.
 Its complete 174-byte body matches after thirteen verified address
 fields. The allocator, numbered-name builder and string duplicate
 also share the same 67-byte original failure block. This supersedes

@@ -26,12 +26,12 @@ function Import-At($P,[long]$IAT){$v=$P.Imports[$IAT];if(!$v){throw ('No IAT ent
 function Thunk($P,[long]$VA){$v=Bytes $P $VA 6;if($v[0] -ne 255 -or $v[1] -ne 37){throw ('Not an import thunk {0:X}' -f $VA)};return Import-At $P ([BitConverter]::ToUInt32($v,2))}
 function Require($Condition,[string]$Message){if(!$Condition){throw $Message}}
 function Equal-Bytes($X,$Y){return [Convert]::ToBase64String($X) -ceq [Convert]::ToBase64String($Y)}
-function Compare-Body([long]$Original,[long]$Pilot,[int]$Length,$Offsets){$x=Bytes $a $Original $Length;$y=Bytes $b $Pilot $Length;foreach($o in $Offsets){[Array]::Copy($x,$o,$y,$o,4)};Require (Equal-Bytes $x $y) ('Body mismatch at '+('{0:X}' -f $Original))}
-function Compare-ImportedCall([long]$Original,[long]$Pilot,[int]$Offset){Require ((Thunk $a (Target $a $Original $Offset)) -ceq (Thunk $b (Target $b $Pilot $Offset))) 'Imported call target mismatch'}
+function Compare-Body([long]$Original,[long]$Rebuilt,[int]$Length,$Offsets){$x=Bytes $a $Original $Length;$y=Bytes $b $Rebuilt $Length;foreach($o in $Offsets){[Array]::Copy($x,$o,$y,$o,4)};Require (Equal-Bytes $x $y) ('Body mismatch at '+('{0:X}' -f $Original))}
+function Compare-ImportedCall([long]$Original,[long]$Rebuilt,[int]$Offset){Require ((Thunk $a (Target $a $Original $Offset)) -ceq (Thunk $b (Target $b $Rebuilt $Offset))) 'Imported call target mismatch'}
 
-$init=Symbol '?InitializeOleAndMessageFilterPilot@@YAHXZ'
-$vt=Symbol '??_7FSXMessageFilterPilot@@6B@'
-$pending=Symbol '?OnMessagePending@FSXMessageFilterPilot@@UAEHPBUtagMSG@@@Z'
+$init=Symbol '?InitializeOleAndMessageFilter@@YAHXZ'
+$vt=Symbol '??_7FSXMessageFilter@@6B@'
+$pending=Symbol '?OnMessagePending@FSXMessageFilter@@UAEHPBUtagMSG@@@Z'
 $destructor=U32 $b ($vt+4)
 Compare-Body 0x010018d0 $pending 8 @()
 Compare-ImportedCall 0x010018a0 $destructor 9
@@ -47,7 +47,7 @@ for($i=0;$i -lt 28;$i++){
  else{$kind=Thunk $a $x;Require ($kind -ceq (Thunk $b $y)) "Vtable import mismatch slot $i"}
  $slots+=[pscustomobject]@{Offset=('{0:X2}' -f (4*$i));Identity=$kind}
 }
-$handler=Symbol '__ehhandler$?InitializeOleAndMessageFilterPilot@@YAHXZ'
+$handler=Symbol '__ehhandler$?InitializeOleAndMessageFilter@@YAHXZ'
 Require ((U32 $a 0x010018e8) -eq 0x01002ca8 -and (U32 $b ($init+8)) -eq $handler) 'Handler reference mismatch'
 Require ((U32 $a 0x010018f8) -eq 0x01004004 -and (U32 $b ($init+0x18)) -eq (Symbol '___security_cookie')) 'Cookie mismatch'
 foreach($o in @(0x2d,0x46)){Require ((Import-At $a (U32 $a (0x010018e0+$o))) -ceq (Import-At $b (U32 $b ($init+$o)))) 'COM IAT mismatch'}
@@ -69,7 +69,7 @@ Compare-Body $deleteA $deleteB 10 @(4)
 Compare-Body 0x01002ca8 $handler 27 @(13,18,23)
 [pscustomobject]@{
  OriginalSHA256=(Get-FileHash "$PSScriptRoot\..\original\fsx.exe" -Algorithm SHA256).Hash
- PilotSHA256=(Get-FileHash (Join-Path $BuildDirectory 'fsx.exe') -Algorithm SHA256).Hash
+ RebuiltSHA256=(Get-FileHash (Join-Path $BuildDirectory 'fsx.exe') -Algorithm SHA256).Hash
  InitializerLength=237;InitializerAddressNormalizedExactMatch=$true
  PendingOverrideLength=8;PendingOverrideRawExactMatch=$true
  DeletingDestructorLength=35;DeletingDestructorAddressNormalizedExactMatch=$true

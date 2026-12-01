@@ -6,12 +6,12 @@ $ErrorActionPreference='Stop'
 $project=[IO.Path]::GetFullPath("$PSScriptRoot\..")
 $original=Get-Content "$project\artifacts\fsx.exe\initinstance\original-instructions.json" -Raw|ConvertFrom-Json
 $map=Get-Content "$BuildDirectory\fsx.map" -Raw
-$entry=[regex]::Match($map,'(?m)^\s*\S+\s+\?InitInstance@FSXAppPilot@@UAEHXZ\s+([0-9A-Fa-f]{8})')
+$entry=[regex]::Match($map,'(?m)^\s*\S+\s+\?InitInstance@FSXApp@@UAEHXZ\s+([0-9A-Fa-f]{8})')
 if(!$entry.Success){throw 'InitInstance MAP symbol missing'}
 $start=[Convert]::ToUInt32($entry.Groups[1].Value,16)
 $candidate=@();$collect=$false
 foreach($line in Get-Content "$BuildDirectory\disassembly.txt"){
- if($line -match '^\?InitInstance@FSXAppPilot@@UAEHXZ:'){$collect=$true;continue}
+ if($line -match '^\?InitInstance@FSXApp@@UAEHXZ:'){$collect=$true;continue}
  if(!$collect){continue}
  if($line -match '^\S.*:\s*$'){break}
  if($line -match '^\s+([0-9A-Fa-f]{8}):\s+((?:[0-9A-Fa-f]{2} )+)\s+([a-z][a-z0-9]*\s*.*)$'){

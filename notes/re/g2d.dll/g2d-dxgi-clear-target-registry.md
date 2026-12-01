@@ -12,7 +12,7 @@
 | 206dbd20 | Unbinds active output-merger views before clearing the active pointer. Walks all registered targets, clears each target's +4 field, invokes 206db090 and frees target storage through api.dll ordinal 108. Clears the tree through 206a85a0 and restores the sentinel links and zero count. |
 | 2068faf7–2068fb03 | The window destructor initializes EAX to window +0x110 and calls registry reset. |
 
-The pilot implements publication, unbinding and owner reset. It uses
+The reconstruction implements publication, unbinding and owner reset. It uses
 an exact-key tree search that returns the target directly and an
 in-order recursive walk for target destruction. The original uses
 checked iterators. Target binding and presentation-window membership

@@ -11,7 +11,7 @@
 | 2067f260 | EAX supplies the entry. If byte +5 is set, clears it and entry +8. Releases remaining nonnull COM interfaces in descending slot order from +0x294 through +0x288. |
 | 2067ea50 | A separate consumer reads the holder's indexed entry at 2067eb11 and calls 2067f500 at 2067eb18. This is the next scope for tracing how the holder applies the quad state. |
 
-The pilot wires the three reset helpers into the previous holder
+The reconstruction wires the three reset helpers into the previous holder
 destructor. The source uses loops for the original unrolled COM
 release sequences and keeps the release order and pointer clearing.
 The later inline-constant destructor sees a null GPU pointer after

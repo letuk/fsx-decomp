@@ -13,11 +13,11 @@ in [GPS provider registration](gps-provider-registration.md).
 `GpsLegacyRecord` is a reconstructed minimum layout of 0xb0 bytes.
 Padding covers fields outside these initialization paths. Storage
 allocation uses an out pointer. The original still loads storage +0xc
-after the null-return branch. The pilot preserves that sequence.
+after the null-return branch. The reconstruction preserves that sequence.
 The source receives both callback stack arguments as 32-bit values.
 The second argument's type and the external event names remain open.
 
-The updated pilot registers and unregisters a local
+The updated reconstruction registers and unregisters a local
 `GpsLegacyDataLifecycle` and reaches the previously built ESI cleanup.
 This supersedes the report that the lifecycle callback was an
 unresolved address. The refresh callback and record storage remain

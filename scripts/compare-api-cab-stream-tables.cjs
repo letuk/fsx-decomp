@@ -25,11 +25,11 @@ function bytes(va, size) {
     throw Error('Unmapped original span');
 }
 const methods = [
-    [0x2012438f,57,'_WriteCabFileMethodPilot@16'],
-    [0x2012707c,8,'_ResizeCabWrappedPilot@12'],
-    [0x2012a682,5,'_CommitCabStreamPilot@8'],
-    [0x201284f3,8,'_RevertCabStreamPilot@4'],
-    [0x201245cc,8,'_RegionCabStreamPilot@24']
+    [0x2012438f,57,'_WriteCabFileMethod@16'],
+    [0x2012707c,8,'_ResizeCabWrapped@12'],
+    [0x2012a682,5,'_CommitCabStream@8'],
+    [0x201284f3,8,'_RevertCabStream@4'],
+    [0x201245cc,8,'_RegionCabStream@24']
 ];
 const generated = JSON.parse(fs.readFileSync('scripts/matching/api-source-pass-accepted.json'));
 const functions = methods.map(([entry, size, name]) => {
@@ -62,21 +62,21 @@ const functions = methods.map(([entry, size, name]) => {
     return {entry:entry.toString(16), bytes:size, symbol:name, rawEqual:sec.relocations.length === 0};
 });
 
-const shared = [[0x2012451d,'_CopyCabStreamPilot@24'],[0x2012a682,'_CommitCabStreamPilot@8'],
-    [0x201284f3,'_RevertCabStreamPilot@4'],[0x201245cc,'_RegionCabStreamPilot@24'],[0x201245cc,'_RegionCabStreamPilot@24']];
+const shared = [[0x2012451d,'_CopyCabStream@24'],[0x2012a682,'_CommitCabStream@8'],
+    [0x201284f3,'_RevertCabStream@4'],[0x201245cc,'_RegionCabStream@24'],[0x201245cc,'_RegionCabStream@24']];
 const tables = [
-    [0x200f2c70, '?g_cabFileStreamVTablePilot@@3UCabStreamVTableObservedPilot@@B', [
-        [0x201242bc,'_QueryCabFileStreamPilot@12'],[0x200f40da,'_AddCabStreamReferencePilot@4'],
-        [0x2012431e,'_ReleaseCabFileMethodPilot@4'],[0x20124356,'_ReadCabFileMethodPilot@16'],
-        [0x2012438f,'_WriteCabFileMethodPilot@16'],[0x201243c8,'_SeekCabFileMethodPilot@20'],
-        [0x201244d2,'_ResizeCabFilePilot@12'],...shared,
-        [0x20124408,'_StatCabFileMethodPilot@12'],[0x20124549,'_CloneCabFileStreamPilot@8']]],
-    [0x200f2d50, '?g_cabWrappedStreamVTablePilot@@3UCabStreamVTableObservedPilot@@B', [
-        [0x20126cc3,'_QueryCabWrappedStreamPilot@12'],[0x200f40da,'_AddCabStreamReferencePilot@4'],
-        [0x20126d5b,'_ReleaseCabWrappedMethodPilot@4'],[0x20126dcf,'_ReadCabWrappedMethodPilot@16'],
-        [0x20126f2d,'_WriteCabWrappedMethodPilot@16'],[0x20126fc0,'_SeekCabWrappedMethodPilot@20'],
-        [0x2012707c,'_ResizeCabWrappedPilot@12'],...shared,
-        [0x2012701c,'_StatCabWrappedMethodPilot@12'],[0x201271d7,'_CloneCabWrappedStreamPilot@8']]]
+    [0x200f2c70, '?g_cabFileStreamVTable@@3UCabStreamVTableObserved@@B', [
+        [0x201242bc,'_QueryCabFileStream@12'],[0x200f40da,'_AddCabStreamReference@4'],
+        [0x2012431e,'_ReleaseCabFileMethod@4'],[0x20124356,'_ReadCabFileMethod@16'],
+        [0x2012438f,'_WriteCabFileMethod@16'],[0x201243c8,'_SeekCabFileMethod@20'],
+        [0x201244d2,'_ResizeCabFile@12'],...shared,
+        [0x20124408,'_StatCabFileMethod@12'],[0x20124549,'_CloneCabFileStream@8']]],
+    [0x200f2d50, '?g_cabWrappedStreamVTable@@3UCabStreamVTableObserved@@B', [
+        [0x20126cc3,'_QueryCabWrappedStream@12'],[0x200f40da,'_AddCabStreamReference@4'],
+        [0x20126d5b,'_ReleaseCabWrappedMethod@4'],[0x20126dcf,'_ReadCabWrappedMethod@16'],
+        [0x20126f2d,'_WriteCabWrappedMethod@16'],[0x20126fc0,'_SeekCabWrappedMethod@20'],
+        [0x2012707c,'_ResizeCabWrapped@12'],...shared,
+        [0x2012701c,'_StatCabWrappedMethod@12'],[0x201271d7,'_CloneCabWrappedStream@8']]]
 ];
 const metadata = tables.map(([entry, name, slots]) => {
     const s = coff.unique(name), sec = coff.sections[s.section - 1], size = 56;

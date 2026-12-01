@@ -13,13 +13,13 @@ not merely one linker bit: this is a startup/caller-context experiment.
 ## Profiles
 
 - MfcWindows (new default): guest-build-mfc.cmd compiles
-  startup_context_pilot.cpp with /GL and application_interface_pilot.cpp without
+  startup_context.cpp with /GL and application_interface.cpp without
   /GL; links /SUBSYSTEM:WINDOWS. MFC supplies its actual WinMain startup object.
-- ConsolePilot (retained control): guest-build.cmd also compiles the old console
+- ConsoleHarness (retained control): guest-build.cmd also compiles the old console
   main and synthetic string-copy/format caller translation units, and links
-  /SUBSYSTEM:CONSOLE. Select explicitly with -BuildProfile ConsolePilot.
+  /SUBSYSTEM:CONSOLE. Select explicitly with -BuildProfile ConsoleHarness.
 
-The unselected pilot files remain in source/input snapshots for reproducibility;
+The unselected reconstruction files remain in source/input snapshots for reproducibility;
 their presence does not mean they were compiled. The exact selected compilation
 commands and object list are printed from the actual guest-local build.cmd and
 retained per job. BuildProfile is recorded beside folding mode and command hash.
@@ -34,11 +34,11 @@ Added verify-startup-profile.ps1 and made it a build-acceptance gate:
 - MAP identifies _WinMain@16 at0x004025a7 from mfcs80:appmodul.obj.
 - Actual wrapper bytes are E9 to the AfxWinMain thunk; that thunk is FF25 to
   MFC80 ordinal1207, independently present in the original import table.
-- No _main, CopyErrorText_Pilot, RunFormatterPilot or g_pilot symbols in the
+- No _main, CopyErrorText, RunFormatter or harness global symbols in the
   linked MFC MAP. Build command excludes those translation units altogether.
 
 This verifies the selected static startup structure, not CRT-body equality or
-runtime behavior. The console control is accepted only as ConsolePilot and is
+runtime behavior. The console control is accepted only as ConsoleHarness and is
 correctly rejected when asserted to be MfcWindows (negative check recorded in
 artifacts/fsx.exe/vtables/startup-profile-negative.txt). Original Ghidra import naming
 was read explicitly from fsx.exe while api.dll remained current; no navigation.
@@ -50,7 +50,7 @@ all helper/OLE/EH/48+28-table sharing checks, input hashes, compiler and receipt
 Removing synthetic helper callers did not lose the actual SDK helper bodies:
 the reconstructed application caller context retains their established matches.
 
-Adopted MfcWindows as the controller default and retained ConsolePilot explicitly.
+Adopted MfcWindows as the controller default and retained ConsoleHarness explicitly.
 Fresh default build mfc-default-20261102-001 exercised the new startup gate plus
 all regressions and InitInstance diagnostics. It ends diagnostic_complete,
 because InitInstance remains nonmatching; this is not a build failure or a new

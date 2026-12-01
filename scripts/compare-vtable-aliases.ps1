@@ -5,7 +5,7 @@ $original="$PSScriptRoot\..\original\fsx.exe"
 $a=Open-PE $original;$b=Open-PE "$BuildDirectory\fsx.exe"
 $map=Get-Content "$BuildDirectory\fsx.map" -Raw
 function Symbol([string]$name){$m=[regex]::Match($map,'(?m)^\s*\S+\s+'+[regex]::Escape($name)+'\s+([0-9a-fA-F]{8})\b');if(!$m.Success){throw "Missing symbol $name"};return [Convert]::ToInt64($m.Groups[1].Value,16)}
-$tables=@(@{Name='App';Original=0x01001398;Rebuilt=(Symbol '??_7FSXAppPilot@@6B@');Count=48},@{Name='Filter';Original=0x01001458;Rebuilt=(Symbol '??_7FSXMessageFilterPilot@@6B@');Count=28})
+$tables=@(@{Name='App';Original=0x01001398;Rebuilt=(Symbol '??_7FSXApp@@6B@');Count=48},@{Name='Filter';Original=0x01001458;Rebuilt=(Symbol '??_7FSXMessageFilter@@6B@');Count=28})
 $targets=foreach($table in $tables){foreach($i in 0..($table.Count-1)){
  [pscustomobject]@{Label=$table.Name+'+'+('{0:X2}' -f (4*$i));Original=(U32 $a ($table.Original+4*$i));Rebuilt=(U32 $b ($table.Rebuilt+4*$i))}
 }}

@@ -43,7 +43,7 @@ try {
     }
     if (!(Select-String -LiteralPath "$output/build-log.txt" -Pattern 'Compiler Version 14\.00\.50727\.42\b' -Quiet) -or
         !(Select-String -LiteralPath "$output/headers.txt" -Pattern 'File Type: EXECUTABLE IMAGE' -Quiet) -or
-        !(Select-String -LiteralPath "$output/fsx.map" -Pattern '\?pfnGetApplication@@\S+\s+01004384\s+application_interface_pilot\.obj' -Quiet)) {
+        !(Select-String -LiteralPath "$output/fsx.map" -Pattern '\?pfnGetApplication@@\S+\s+01004384\s+application_interface\.obj' -Quiet)) {
         throw 'Unexpected compiler, artifact type or getter map entry'
     }
     $rows = Get-Content "$evidence/audit.json" -Raw | ConvertFrom-Json

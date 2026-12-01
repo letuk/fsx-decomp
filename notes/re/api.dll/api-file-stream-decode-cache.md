@@ -63,7 +63,7 @@ after the first four bytes. The output count is measured by pointer
 subtraction. The core also has explicit zero and -1 exits. The destination
 limit is compared at the loop boundary. This establishes the API-facing
 argument order and return interpretation. Complete bit-reader, back-reference
-and exception semantics remain open. The pilot retains the ordinal transform
+and exception semantics remain open. The reconstruction retains the ordinal transform
 as a source boundary.
 
 ## Independent file-stream cache

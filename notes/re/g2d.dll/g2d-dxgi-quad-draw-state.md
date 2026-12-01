@@ -14,10 +14,10 @@ Creation slots were checked against Windows SDK 10.0.26100.0 d3d10.h.
 | 2067f480 | Applies the selected state interfaces using the entry's stencil reference, blend factors and sample mask. Its input-layout branch is also gated by bit 3. |
 | 206db4b0 | The higher-level routine at 206db390 calls 2067ea50. It supplies the next integration boundary. |
 
-The pilot connects state preparation to the local quad draw path.
+The reconstruction connects state preparation to the local quad draw path.
 The default descriptors reproduce the fixed mask 7 path. Source
 publication follows successful creation, whereas the original publishes
-before initializing. The pilot rejects indices outside the cache,
+before initializing. The reconstruction rejects indices outside the cache,
 returns -1 on allocation failure and releases partially created
 interfaces so a later call can retry.
 

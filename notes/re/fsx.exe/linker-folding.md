@@ -72,6 +72,6 @@ The linker-folding mismatch is resolved at the observed-table scope. Remaining
 InitInstance/ShowErrorMessage differences are unaffected. A concrete next context
 experiment is a Windows/MFC startup target rather than the current console
 comparison harness with synthetic helper callers. Original startup reaches
-AfxWinMain; retained pilot harness uses main and /SUBSYSTEM:CONSOLE. Test an
+AfxWinMain; retained comparison harness uses main and /SUBSYSTEM:CONSOLE. Test an
 alternate startup without executing it, preserving all13 body gates, before
 further arbitrary source rewrites or compiler-version guesses.

@@ -53,7 +53,7 @@ artifacts/api.dll/api-boundary-after-edits-20261103.json. Saved revision
 artifacts/api.dll/ghidra-backups/api-before-boundary-20261103-1601.gzf. No tab switch.
 Evidence:ApiBoundaryEvidence.java, api-boundary-eh-lifetime-20261103.json and
 api-boundary-eh-memory-20261103.json; all new raw memory ranges match original
-on-disk bytes. See api-first-pilot.md for first actual DLL matching work.
+on-disk bytes. See api-first-body-match.md for first actual DLL matching work.
 
 2026-11-03; status: live verified listing/bytes and pinned original PE.
 Binary/hash and work-package order: [api-matching-roadmap.md](api-matching-roadmap.md).

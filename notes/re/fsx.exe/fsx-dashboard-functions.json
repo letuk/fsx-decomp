@@ -2,12 +2,12 @@
   {
     "entry": "01001720",
     "ghidraName": "LAB_01001720",
-    "source": { "symbol": "FSXAppPilot::ExitInstance" }
+    "source": { "symbol": "FSXApp::ExitInstance" }
   },
   {
     "entry": "01001d00",
     "ghidraName": "LAB_01001d00",
-    "source": { "symbol": "FSXAppPilot::Run" }
+    "source": { "symbol": "FSXApp::Run" }
   },
   {
     "entry": "010021ac",
@@ -37,7 +37,7 @@
     "bytes": 26,
     "group": "Startup",
     "source": {
-      "symbol": "FSXAppPilot::HasRequiredD3DXVersion"
+      "symbol": "FSXApp::HasRequiredD3DXVersion"
     },
     "notes": [
       {
@@ -171,9 +171,9 @@
     "bytes": 67,
     "group": "Startup",
     "source": {
-      "file": "src/fsx/startup_context_pilot.cpp",
+      "file": "src/fsx/startup_context.cpp",
       "line": 89,
-      "symbol": "FSXAppPilot::InitInstance"
+      "symbol": "FSXApp::InitInstance"
     },
     "notes": [
       {
@@ -546,9 +546,9 @@
     "ghidraName": "FSXApp::FSX_InitInstance",
     "description": "The D3DX startup sequence at 0x01001a44 is independently scoped in the November 18 RTM replay. All 67 bytes match after five address checks. See the InitInstance notes.",
     "source": {
-      "symbol": "FSXAppPilot::InitInstance",
+      "symbol": "FSXApp::InitInstance",
       "relatedSymbols": [
-        "FSXAppPilot::HasRequiredD3DXVersion"
+        "FSXApp::HasRequiredD3DXVersion"
       ]
     },
     "comparison": {
@@ -556,7 +556,7 @@
       "full": true,
       "scope": "Complete VC8 SP1 linked method, 769 bytes and 246 instructions. All 44 address fields verified. All 15 internal jumps compare verbatim.",
       "evidence": "artifacts/fsx.exe/initinstance/structured-20261117/match.json",
-      "symbol": "?InitInstance@FSXAppPilot@@UAEHXZ",
+      "symbol": "?InitInstance@FSXApp@@UAEHXZ",
       "mappedOffsets": [
         15,
         39,
@@ -1449,12 +1449,12 @@
         [
           "01001be3",
           "a390430001",
-          "mov         dword ptr [?pfnGetApplication@@3P6APAVApplicationPilot@@XZA],eax"
+          "mov         dword ptr [?pfnGetApplication@@3P6APAVApplication@@XZA],eax"
         ],
         [
           "01001be8",
           "391d90430001",
-          "cmp         dword ptr [?pfnGetApplication@@3P6APAVApplicationPilot@@XZA],ebx"
+          "cmp         dword ptr [?pfnGetApplication@@3P6APAVApplication@@XZA],ebx"
         ],
         [
           "01001bee",
@@ -1504,7 +1504,7 @@
         [
           "01001c05",
           "e8b6fcffff",
-          "call        ?InitializeOleAndMessageFilterPilot@@YAHXZ"
+          "call        ?InitializeOleAndMessageFilter@@YAHXZ"
         ],
         [
           "01001c0a",
@@ -1554,7 +1554,7 @@
         [
           "01001c23",
           "ff1590430001",
-          "call        dword ptr [?pfnGetApplication@@3P6APAVApplicationPilot@@XZA]"
+          "call        dword ptr [?pfnGetApplication@@3P6APAVApplication@@XZA]"
         ],
         [
           "01001c29",
@@ -1649,12 +1649,12 @@
         [
           "01001c58",
           "c7051044000198430001",
-          "mov         dword ptr ds:[1004410h],offset ?g_mainWindowPilot@@3VCWnd@@A"
+          "mov         dword ptr ds:[1004410h],offset ?g_mainWindow@@3VCWnd@@A"
         ],
         [
           "01001c62",
           "ff1590430001",
-          "call        dword ptr [?pfnGetApplication@@3P6APAVApplicationPilot@@XZA]"
+          "call        dword ptr [?pfnGetApplication@@3P6APAVApplication@@XZA]"
         ],
         [
           "01001c68",
@@ -2216,7 +2216,7 @@
         [
           "01001df3",
           "a190430001",
-          "mov         eax,dword ptr [?pfnGetApplication@@3P6APAVApplicationPilot@@XZA]"
+          "mov         eax,dword ptr [?pfnGetApplication@@3P6APAVApplication@@XZA]"
         ],
         [
           "01001df8",

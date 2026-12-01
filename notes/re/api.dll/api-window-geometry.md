@@ -95,7 +95,7 @@ optional waiting/message handling; its full461-byte implementation stays open.
 ## Source builds and bounded stops
 
 2026-11-11 startup follow-up. The source entry
-`ResolveMainWindowStartupBoundsPilot` connects the existing
+`ResolveMainWindowStartupBounds` connects the existing
 resolver and error handler in the loop at `20122412`. A zero
 geometry status succeeds. A zero error response would retry.
 The observed error handler returns 1 or E_FAIL, so its current

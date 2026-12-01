@@ -4,9 +4,9 @@ $order=(& "$PSScriptRoot\compare-application-order.ps1" -BuildDirectory $BuildDi
 if($order.Count -ne 22){throw 'Expected reviewed22-symbol scope'}
 $old=@(Get-Content "$ControlDirectory\source-hashes.json" -Raw|ConvertFrom-Json);$new=@(Get-Content "$BuildDirectory\source-hashes.json" -Raw|ConvertFrom-Json)
 if((@($old.File|Sort-Object)|ConvertTo-Json -Compress) -cne (@($new.File|Sort-Object)|ConvertTo-Json -Compress)){throw 'Unexpected source input list'}
-foreach($file in $old){if($file.File -cnotin @('startup_context_pilot.cpp','function-order-input.h')){if($file.Hash -cne ($new|Where-Object File -CEQ $file.File).Hash){throw 'Additional source change'}}}
-$before=[IO.File]::ReadAllText((Resolve-Path "$ControlDirectory\source\startup_context_pilot.cpp"));$after=[IO.File]::ReadAllText((Resolve-Path "$BuildDirectory\source\startup_context_pilot.cpp"))
-if($before.Replace('static MSG* WINAPI GetCurrentMessagePilot()','MSG* WINAPI GetCurrentMessagePilot()') -cne $after){throw 'Additional startup source change'}
+foreach($file in $old){if($file.File -cnotin @('startup_context.cpp','function-order-input.h')){if($file.Hash -cne ($new|Where-Object File -CEQ $file.File).Hash){throw 'Additional source change'}}}
+$before=[IO.File]::ReadAllText((Resolve-Path "$ControlDirectory\source\startup_context.cpp"));$after=[IO.File]::ReadAllText((Resolve-Path "$BuildDirectory\source\startup_context.cpp"))
+if($before.Replace('static MSG* WINAPI GetCurrentMessage()','MSG* WINAPI GetCurrentMessage()') -cne $after){throw 'Additional startup source change'}
 if([IO.File]::ReadAllText((Resolve-Path "$ControlDirectory\build.cmd")) -cne [IO.File]::ReadAllText((Resolve-Path "$BuildDirectory\build.cmd"))){throw 'Build command changed'}
 $comparison=Get-Content "$BuildDirectory\comparison.json" -Raw|ConvertFrom-Json
 $pe=(& "$PSScriptRoot\compare-pe-imports.ps1" -BuildDirectory $BuildDirectory -RequireImportContents|Out-String)|ConvertFrom-Json

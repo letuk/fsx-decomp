@@ -1828,7 +1828,7 @@ comparators pass with coverage unchanged. See api-window-controller-mode.md.
 
 Added dialog visibility and dispatch exports, shared callback-array
 iteration with deferred removal, and the controller hide path. Extended
-the pilot controller slot interface while retaining the idle slot.
+the reconstruction controller slot interface while retaining the idle slot.
 Eighteen comparators pass with coverage unchanged. See api-dialog-registry.md.
 
 ## 2026-11-09 — API numbered names and heap release
@@ -1864,7 +1864,7 @@ comparators with coverage unchanged. See api-stream-parser.md.
 Defined stream-cache storage, registration and lock cleanup. Connected the
 shutdown continuation through parser, stream-cache, CAB/FDI and suffix
 teardown. Added file create/copy and parser input/cleanup source and typed
-CopyTo in the pilot stream tables. The new relocation gate accepts 37 code
+CopyTo in the reconstruction stream tables. The new relocation gate accepts 37 code
 bytes. See api-file-stream-lifecycle-consumers.md.
 
 ## 2026-11-09 — File stream decoder and cache
@@ -1950,7 +1950,7 @@ unsaved=false. Larger splash/path checkpoint; main-window2012205d next.
 
 ## 2026-11-03 — Remove canonical goto and model splash procedure
 
-Replaced sole current pilot goto with wait-result conditions; src search clean.
+Replaced sole current reconstruction goto with wait-result conditions; src search clean.
 Added structured splash WndProc source; retained api-splash-procedure-20261103-001.
 New procedure620/475 and start225/227 unmatched.744/44 five-script gates pass.
 Preserved source-style preference and next image-control analysis; no DB/runtime.
@@ -2117,31 +2117,31 @@ Verified user-completed cleanup of fsx.exe 0x01001800: BOOL return, descriptive 
 
 2026-11-01: Added shared/manual-recompilation-workflow.md with live on-disk PE/version/runtime-string evidence, fsx.exe/api.dll SHA-256, proposed VM/compiler/function-comparison workflow and tool limitations. Updated STATUS.md. No build toolchain installed or Ghidra database edits/save; MCP hash semantics and input identity verification remain open.
 
-2026-11-01: Verified guest toolchain smoke report. Added reconstructed version helper source, separate pilot harness, shared input copies and manual build batch producing EXE/PDB/MAP/disassembly. Fixed MFC probe path. Pilot compilation pending; no Ghidra edits/save.
+2026-11-01: Verified guest toolchain smoke report. Added reconstructed version helper source, separate comparison harness, shared input copies and manual build batch producing EXE/PDB/MAP/disassembly. Fixed MFC probe path. Reconstruction compilation pending; no Ghidra edits/save.
 
-2026-11-01: Compared first compiled version-helper pilot against live Ghidra original assembly; documented frame/entry differences in pilot-comparison.md. Preserved baseline outputs and staged /Oy- /hotpatch experiment with unchanged source. MFC headers confirmed present. No Ghidra database changes.
+2026-11-01: Compared first compiled version-helper reconstruction against live Ghidra original assembly; documented frame/entry differences in version-helper-comparison.md. Preserved baseline outputs and staged /Oy- /hotpatch experiment with unchanged source. MFC headers confirmed present. No Ghidra database changes.
 
 2026-11-01: Archived experiment 2 and documented exact PE range comparison with explicit address-field mapping. Staged experiment 3 changing only /O2 to /O1; reconstructed source unchanged. No Ghidra changes.
 
-2026-11-01: Reviewed and archived O1 pilot; documented increased instruction differences and unchanged frame discrepancy. Staged GL/LTCG experiment based on best O2 baseline; source unchanged.
+2026-11-01: Reviewed and archived O1 reconstruction; documented increased instruction differences and unchanged frame discrepancy. Staged GL/LTCG experiment based on best O2 baseline; source unchanged.
 
 2026-11-01: Verified first two address-normalized exact function-body matches (version helpers) with GL/LTCG. Added reproducible PE comparison script validating five target mappings per function; archived matching artifacts, source and commands. Documented scope/limitations. No Ghidra database edits.
 
-2026-11-01: Added string_copy_pilot.cpp SDK provenance experiment and expanded comparison harness/build batch with include tracing and strsafe.h capture. Reverified FUN_01001600 assembly and documented unapplied ABI/name suggestions. No Ghidra changes; guest build pending.
+2026-11-01: Added string_copy.cpp SDK provenance experiment and expanded comparison harness/build batch with include tracing and strsafe.h capture. Reverified FUN_01001600 assembly and documented unapplied ABI/name suggestions. No Ghidra changes; guest build pending.
 
-2026-11-01: Verified SDK copy pilot, retained version-helper matches, archived experiment 5 including actual SDK header. Staged stack-local destination harness to remove observed global specialization. No Ghidra edits.
+2026-11-01: Verified SDK copy reconstruction, retained version-helper matches, archived experiment 5 including actual SDK header. Staged stack-local destination harness to remove observed global specialization. No Ghidra edits.
 
 2026-11-01: Verified 72-byte raw exact SDK copy-worker match, retained two normalized version-helper matches, added reproducible copy comparison and archived experiment 6 including sources/header/build command. Documented identification limits and unapplied rename suggestion. No Ghidra changes.
 
-2026-11-01: Organized shared-folder artifacts into numbered archive/results/setup directories, replaced old root launcher with BUILD.bat and README.txt, updated comparison-script defaults. Added SDK formatter pilot and fresh input/07-formatter. Three obsolete input folders remain locked and were preserved; no deletion. Reverified formatter assembly, no Ghidra edits/save.
+2026-11-01: Organized shared-folder artifacts into numbered archive/results/setup directories, replaced old root launcher with BUILD.bat and README.txt, updated comparison-script defaults. Added SDK formatter reconstruction and fresh input/07-formatter. Three obsolete input folders remain locked and were preserved; no deletion. Reverified formatter assembly, no Ghidra edits/save.
 
 2026-11-01: Archived formatter experiment 7, verified three regressions remain matching, identified secure-CRT header branch difference. Staged experiment 8 legacy CRT selection without modifying SDK source.
 
 2026-11-01: Verified SDK formatter normalized exact match with legacy CRT branch, retained three earlier matches. Added reproducible formatter comparator and archived complete four-function baseline/reports. No Ghidra changes.
 
-2026-11-01: Added ShowErrorMessage C++ reconstruction and minimal API interface pilot boundary; prepared experiment 9 with MFC development libraries and retained SDK helpers. Updated shared build/readme and comparison defaults. Reverified original 437-byte body and current prototype; no Ghidra modifications/save. Guest build pending.
+2026-11-01: Added ShowErrorMessage C++ reconstruction and minimal API interface reconstruction boundary; prepared experiment 9 with MFC development libraries and retained SDK helpers. Updated shared build/readme and comparison defaults. Reverified original 437-byte body and current prototype; no Ghidra modifications/save. Guest build pending.
 
-2026-11-01: Archived ShowErrorMessage link failure and corrected pilot export linkage with extern C; staged experiment 10. No original function/ABI conclusion from this failure; no Ghidra edits.
+2026-11-01: Archived ShowErrorMessage link failure and corrected reconstruction export linkage with extern C; staged experiment 10. No original function/ABI conclusion from this failure; no Ghidra edits.
 
 2026-11-01: Reviewed first successful ShowErrorMessage build and verified four regressions. Archived experiment 10; staged common HRESULT check in reconstructed source for experiment 11. No Ghidra edits.
 
@@ -2167,11 +2167,11 @@ Verified user-completed cleanup of fsx.exe 0x01001800: BOOL return, descriptive 
 
 2026-11-01: Verified SP1 toolchain build18 and all five comparisons, archived SP1 separately. Four matching helpers retained; ShowErrorMessage two-byte difference unchanged. No Ghidra edits.
 
-2026-11-01: Added startup_context_pilot.cpp real MFC InitInstance flow/TU experiment19, corrected minimum Application slot0 declaration, added explicit opaque OLE test stub, removed synthetic callback retention call. Rechecked original startup/helper decompilation read-only; no Ghidra edits. Guest build pending.
+2026-11-01: Added startup_context.cpp real MFC InitInstance flow/TU experiment19, corrected minimum Application slot0 declaration, added explicit opaque OLE test stub, removed synthetic callback retention call. Rechecked original startup/helper decompilation read-only; no Ghidra edits. Guest build pending.
 
 2026-11-01: Archived experiment19 C3861 failure; added required MFC Automation header and staged experiment20. No Ghidra changes.
 
-2026-11-01: Verified experiment20 shared startup context build, retained four helper matches and unchanged two-byte ShowErrorMessage difference. Measured InitInstance pilot758 bytes/frame0x564 without claiming match; archived full baseline/reports. No Ghidra changes.
+2026-11-01: Verified experiment20 shared startup context build, retained four helper matches and unchanged two-byte ShowErrorMessage difference. Measured InitInstance rebuilt 758 bytes/frame0x564 without claiming match; archived full baseline/reports. No Ghidra changes.
 
 2026-11-01: Reverified event creation/lifetime in Ghidra and added ordinary C++ constructor/destructor reconstruction; staged experiment21 with MFC header capture for next OLE/filter step. No Ghidra changes.
 
@@ -2215,7 +2215,7 @@ Verified user-completed cleanup of fsx.exe 0x01001800: BOOL return, descriptive 
 
 2026-11-02: Verified actual CRT initializer order and corrected global CWnd/application declaration order. Added five-wrapper/113-byte comparator, table-call bounds/import checks, mandatory MfcWindows gate and StaticInitialization target; two real XP builds retain previous13 matches (18 total/1114 bytes), negative old-order control rejected. Preserved baseline29 and refreshed inventory/replay defaults. Explicit extra XIY exception-filter initializer remains unmatched. Backed up fsx.exe to GZF, created/named/commented five bounded functions and two CRT table comments, verified readback and saved; API untouched. See static-initialization-matching.md.
 
-2026-11-02: Identified extra XIY initializer relocation in installed SP1 crtexew.obj; extracted pinned RTM msvcrt.lib from existing installation medium. Added optional toolchain diagnostics and CRT selection (Auto: RTM for MfcWindows, SP1 for ConsolePilot), preserved MFC allocation precedence after rejecting first incorrect-order build. Two accepted real builds retain18 body matches and recover original C-table roles/order; default/archive30 and inventories/replay updated. Existing near-matches unchanged. Updated and saved two Ghidra table comments; no function/type/API changes. See crt-library-context.md.
+2026-11-02: Identified extra XIY initializer relocation in installed SP1 crtexew.obj; extracted pinned RTM msvcrt.lib from existing installation medium. Added optional toolchain diagnostics and CRT selection (Auto: RTM for MfcWindows, SP1 for ConsoleHarness), preserved MFC allocation precedence after rejecting first incorrect-order build. Two accepted real builds retain18 body matches and recover original C-table roles/order; default/archive30 and inventories/replay updated. Existing near-matches unchanged. Updated and saved two Ghidra table comments; no function/type/API changes. See crt-library-context.md.
 
 2026-11-02: Identified and certified complete226-byte pre_c_init CRT body with27 validated reference fields and three raw PE dependencies. Added mandatory MfcWindows comparator; real XP build and negative literal control pass. Backed up fsx.exe, disassembled only the bounded body, created int __cdecl pre_c_init(void), commented/read back/saved. Refreshed inventory and documented auto-created one-byte dependency placeholders as incomplete. Existing18 source/helper/wrapper count, C++ source and baseline30 unchanged. See pre-c-init.md.
 
@@ -2362,7 +2362,7 @@ prefix/IAT/body/thunk gates unchanged, sidecar/resource equality still open.
 No Ghidra edit. See mfc-support-library.md.
 
 2026-11-03 — Added paired MSF7/DBI PDB contribution reader with MAP-owner checks
-and wrong-PDB negative control. Confirmed41's two small zero gaps; missing pilot
+and wrong-PDB negative control. Confirmed41's two small zero gaps; missing reconstruction
 contributions are not padding. Same-source native application-TU trial shrinks
 data delta to8 but fails existing initialization mapping; retained as rejected
 control. Baseline41/GL defaults unchanged, remaining16 unresolved. Ghidra untouched.
@@ -2401,7 +2401,7 @@ continuation priority. Documentation only, no build/default/binary/Ghidra change
   save/backup, DLL build or candidate execution. No new installation input needed.
 # 2026-11-03: first API DLL match, heap control and saved boundary corrections
 
-- Added separate DLL pilot source, guest command, locked one-job dispatcher and
+- Added separate DLL reconstruction source, guest command, locked one-job dispatcher and
   complete21-byte GetWindowHandle comparator with two negative controls. Actual
   window/native-heap/GL-heap runs retain inputs, outputs, hashes and receipts;
   window gate passes all three. No candidate execution or EXE/default changes.
@@ -2413,12 +2413,12 @@ continuation priority. Documentation only, no build/default/binary/Ghidra change
   wrapper name/prototype and provisional startupArgument parameter name, added
   comments, read back and saved at1793718640047:636d9e2e:31. VTable fields and
   legacy parameter type preserved pending coordinated review. No tab changes.
-- Added api.dll/api-first-pilot.md and updated boundary/roadmap/STATUS; packages beyond
+- Added api.dll/api-first-body-match.md and updated boundary/roadmap/STATUS; packages beyond
   these stated scopes remain open. See topics for hashes, addresses and limits.
 # 2026-11-03: module-owned API build organization
 
 - Relocated the three completed API runs into vm-share/modules/api/runs; added
-  canonical api-pilot.map/pdb alongside DLL, moved fixed-name worker artifacts
+  canonical api-rebuilt.map/pdb alongside DLL, moved fixed-name worker artifacts
   into worker-output, retained original file hashes/provenance.
 - Worker-held queue folders could not be moved; completed jobs instead copied
   and verified into modules/api/jobs, with shared queue retained. No restart.

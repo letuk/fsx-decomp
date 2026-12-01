@@ -25,7 +25,7 @@ of SetPropA's return value.
 
 The source connects the release sequences in `2013f296` and
 `201401d3` through this lookup and interface slot +0x70. The
-historical symbol ReleasePanelContextGraphicsSourcePilot is
+historical symbol ReleasePanelContextGraphicsSource is
 retained for existing callers, with a correction comment.
 Context +0x44 is a menu-interface handle in this path.
 The earlier graphics-context interpretation is superseded.

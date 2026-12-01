@@ -27,8 +27,8 @@ Pinned SHA256 for main.dll is
 
 ## Source and verification
 
-src/api-pilot/addon_startup.cpp implements ordinal 322 in the factory
-source pass and connects ConfigureServiceListenersSourcePilot before
+src/api/addon_startup.cpp implements ordinal 322 in the factory
+source pass and connects ConfigureServiceListenersSource before
 both readers. It shares property-set ownership with listener
 configuration, uses standard containers for buffers and the module
 list, guards null property sets and only closes non-null EXE handles.

@@ -38,7 +38,7 @@ $mapChecks=@(foreach($m in [regex]::Matches($map,'(?m)^\s*0002:([0-9a-fA-F]+)\s+
  $hit=@($contributions|Where-Object {$_.Section -eq 2 -and $_.Offset -le $offset -and $_.Offset+$_.Bytes -gt $offset})
  if($hit.Count -gt 1){throw 'Overlapping contributions at public data symbol'}
  if($hit.Count){$expected=if($owner -ceq '<common>'){'* Linker *'}else{$owner.Split(':')[-1]};$actual=[IO.Path]::GetFileName($hit[0].Module);if($actual -cne $expected){throw "PDB/MAP owner mismatch at $symbol"}}
- elseif($symbol -cnotin @('?pfnGetApplication@@3P6APAVApplicationPilot@@XZA','?g_mainWindowPilot@@3VCWnd@@A','?g_fsxAppPilot@@3VFSXAppPilot@@A')){throw "Unreviewed missing contribution at $symbol"}
+ elseif($symbol -cnotin @('?pfnGetApplication@@3P6APAVApplication@@XZA','?g_mainWindow@@3VCWnd@@A','?g_fsxApp@@3VFSXApp@@A')){throw "Unreviewed missing contribution at $symbol"}
  [pscustomobject]@{Symbol=$symbol;Offset=$offset;MapOwner=$owner;ContributionFound=($hit.Count -eq 1);PdbModule=$(if($hit.Count){$hit[0].Module}else{$null})}
 })
 [pscustomobject]@{ExeSHA256=(Get-FileHash "$BuildDirectory\fsx.exe").Hash;PdbFile=(Resolve-Path $PdbFile).Path;PdbSHA256=(Get-FileHash $PdbFile).Hash;PdbGuid=$guid;PdbMatchesExe=$true;BlockSize=$block;DbiVersion=[BitConverter]::ToUInt32($dbi,4);Modules=$modules;Contributions=$contributions;PublicDataMapChecks=$mapChecks;Scope='Read-only MSF7/DBI v60 section contributions paired by RSDS GUID/age. Module indices are reported as stored and require MAP cross-checks. No original PDB, original contribution order, symbol sizes or padding causation claim.'}|ConvertTo-Json -Depth 6

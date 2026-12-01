@@ -10,10 +10,10 @@ function bytes(va,n){const s=ps.find(s=>va>=s.va&&va+n<=s.va+s.size);assert(s,'O
 const objectPaths=['api-factory.obj','api-lifecycle.obj'].map(n=>run+'/'+n).filter(p=>fs.existsSync(p));assert.equal(objectPaths.length,1,'Choose an unambiguous object run');const objectPath=objectPaths[0];
 const ob=read(objectPath);assert.equal(ob.readUInt16LE(0),0x14c);assert.equal(ob.readUInt16LE(16),0,'Native COFF required');
 const {sections,symbols,byName,unique}=require('./lib/coff.cjs').parseNativeCoff(ob);
-function member(name){return byName.has(name)?name:name.replace('ApplicationBoundaryPilot@@QAE','ApplicationBoundaryPilot@@UAE');}
-const wrapper='?InvokeApplicationCallbackBoundaryPilot@@YGHP6AHXZ@Z',shutdown=member('?Shutdown@ApplicationBoundaryPilot@@QAEHXZ'),loop=member('?RunMessageLoop@ApplicationBoundaryPilot@@QAEHP6GPAUtagMSG@@XZ@Z'),table='__sehtable$'+wrapper;
-const targets=new Map([[wrapper,0x2013e3c1],[table,0x201f0808],['__except_handler4',0x20148e1d],['___security_cookie',0x201f6284],['?FilterApplicationExceptionPilot@@YGHKPAU_EXCEPTION_POINTERS@@@Z',0x2013e310],['?ShutdownApplicationBodyPilot@@YAHXZ',0x20120ed5],['?RunApplicationMessageLoopBodyPilot@@YAHXZ',0x20122ae1],['?g_currentMessageCallbackPilot@@3P6GPAUtagMSG@@XZA',0x2020de7c]]);
-for(const [name,va,n]of [['?FdiReadStreamBoundaryPilot@@YAIHPAXI@Z',0x2014474c,33],['?FdiWriteStreamBoundaryPilot@@YAIHPAXI@Z',0x2014476d,33],['?FdiCloseStreamBoundaryPilot@@YAHH@Z',0x2014478e,23],['?FdiSeekStreamBoundaryPilot@@YAJHJH@Z',0x201447a5,51]])targets.set(name,va);
+function member(name){return byName.has(name)?name:name.replace('ApplicationBoundary@@QAE','ApplicationBoundary@@UAE');}
+const wrapper='?InvokeApplicationCallbackBoundary@@YGHP6AHXZ@Z',shutdown=member('?Shutdown@ApplicationBoundary@@QAEHXZ'),loop=member('?RunMessageLoop@ApplicationBoundary@@QAEHP6GPAUtagMSG@@XZ@Z'),table='__sehtable$'+wrapper;
+const targets=new Map([[wrapper,0x2013e3c1],[table,0x201f0808],['__except_handler4',0x20148e1d],['___security_cookie',0x201f6284],['?FilterApplicationException@@YGHKPAU_EXCEPTION_POINTERS@@@Z',0x2013e310],['?ShutdownApplicationBody@@YAHXZ',0x20120ed5],['?RunApplicationMessageLoopBody@@YAHXZ',0x20122ae1],['?g_currentMessageCallback@@3P6GPAUtagMSG@@XZA',0x2020de7c]]);
+for(const [name,va,n]of [['?FdiReadStreamBoundary@@YAIHPAXI@Z',0x2014474c,33],['?FdiWriteStreamBoundary@@YAIHPAXI@Z',0x2014476d,33],['?FdiCloseStreamBoundary@@YAHH@Z',0x2014478e,23],['?FdiSeekStreamBoundary@@YAJHJH@Z',0x201447a5,51]])targets.set(name,va);
 const ws=unique(wrapper);assert.equal(ws.value,0);const checks=[];
 function verify(symbolName,originalVA,expectedSize,expectedRelocations,code=true,mutation=null){
  const sym=unique(symbolName),s=sections[sym.section-1];assert(s);assert.equal(sym.value,0,'Expected whole COMDAT');assert.equal(s.size,expectedSize,'Unexpected whole-section extent');assert.equal(s.relocations.length,expectedRelocations);assert.equal(Boolean(s.flags&0x20),code);
@@ -32,14 +32,14 @@ function verify(symbolName,originalVA,expectedSize,expectedRelocations,code=true
  return {symbol:symbolName,originalVA:hex(originalVA),objectSection:s.index,objectSectionName:s.name,bytes:expectedSize,status:'COFF relocation-validated body equality',fields};
 }
 checks.push(verify(wrapper,0x2013e3c1,137,4));checks.push(verify(shutdown,0x2012052a,11,2));checks.push(verify(loop,0x20122817,29,3));checks.push(verify(table,0x201f0808,28,2,false));
-const streams=[['?FdiReadStreamBoundaryPilot@@YAIHPAXI@Z',0x2014474c,33],['?FdiWriteStreamBoundaryPilot@@YAIHPAXI@Z',0x2014476d,33],['?FdiCloseStreamBoundaryPilot@@YAHH@Z',0x2014478e,23],['?FdiSeekStreamBoundaryPilot@@YAJHJH@Z',0x201447a5,51]];
+const streams=[['?FdiReadStreamBoundary@@YAIHPAXI@Z',0x2014474c,33],['?FdiWriteStreamBoundary@@YAIHPAXI@Z',0x2014476d,33],['?FdiCloseStreamBoundary@@YAHH@Z',0x2014478e,23],['?FdiSeekStreamBoundary@@YAJHJH@Z',0x201447a5,51]];
 const hasStreams=byName.has(streams[0][0]);
 if(hasStreams)for(const [name,va,n]of streams){const result=verify(name,va,n,0);result.status='exact raw native COFF body equality';checks.push(result);}
-const initName=member('?Initialize@ApplicationBoundaryPilot@@QAEHPAUHINSTANCE__@@IHPAX1@Z');
+const initName=member('?Initialize@ApplicationBoundary@@QAEHPAUHINSTANCE__@@IHPAX1@Z');
 let initializeDiagnostic=null;
 function compareInitialize(mutate=null){
  if(!byName.has(initName))return null;
- for(const [n,v]of Object.entries({'?g_applicationInstanceBoundaryPilot@@3PAUHINSTANCE__@@A':0x2020de68,'?g_startupArgumentBoundaryPilot@@3IA':0x2020de6c,'?g_startupModeBoundaryPilot@@3HA':0x201f9500,'?g_errorCallbackBoundaryPilot@@3PAXA':0x2020de78,'?g_exceptionReportingEnabledBoundaryPilot@@3HA':0x2020e0c0,'?g_singleInstanceEventBoundaryPilot@@3PAXA':0x2020de80,'?g_fdiErrorBoundaryPilot@@3UERF@@A':0x2020d8d0,'?g_fdiContextBoundaryPilot@@3PAXA':0x2020d8dc,'?FdiAllocateBoundaryPilot@@YAPAXK@Z':0x20144576,'?FdiFreeBoundaryPilot@@YAXPAX@Z':0x200f40a9,'?FdiOpenBoundaryPilot@@YAHPADHH@Z':0x201445fe,'_FDICreate':0x201493a1,'?InitializeApplicationBodyBoundaryPilot@@YAHXZ':0x20120869,'?OnApplicationEventBoundaryPilot@@YAXKK@Z':0x201355d3,'?g_initializeCallbackRegistryBoundaryPilot@@3VCallbackRegistryOwnerBoundaryPilot@@A':0x2020bb48,'?Register@CallbackRegistryOwnerBoundaryPilot@@QAEHP6AXKK@ZHKK@Z':0x200f6451}))targets.set(n,v);
+ for(const [n,v]of Object.entries({'?g_applicationInstanceBoundary@@3PAUHINSTANCE__@@A':0x2020de68,'?g_startupArgumentBoundary@@3IA':0x2020de6c,'?g_startupModeBoundary@@3HA':0x201f9500,'?g_errorCallbackBoundary@@3PAXA':0x2020de78,'?g_exceptionReportingEnabledBoundary@@3HA':0x2020e0c0,'?g_singleInstanceEventBoundary@@3PAXA':0x2020de80,'?g_fdiErrorBoundary@@3UERF@@A':0x2020d8d0,'?g_fdiContextBoundary@@3PAXA':0x2020d8dc,'?FdiAllocateBoundary@@YAPAXK@Z':0x20144576,'?FdiFreeBoundary@@YAXPAX@Z':0x200f40a9,'?FdiOpenBoundary@@YAHPADHH@Z':0x201445fe,'_FDICreate':0x201493a1,'?InitializeApplicationBodyBoundary@@YAHXZ':0x20120869,'?OnApplicationEventBoundary@@YAXKK@Z':0x201355d3,'?g_initializeCallbackRegistryBoundary@@3VCallbackRegistryOwnerBoundary@@A':0x2020bb48,'?Register@CallbackRegistryOwnerBoundary@@QAEHP6AXKK@ZHKK@Z':0x200f6451}))targets.set(n,v);
  const sym=unique(initName),s=sections[sym.section-1];assert.equal(sym.value,0);assert.equal(s.size,158,'Native Initialize extent changed');assert.equal(s.relocations.length,21);
  const logical=Buffer.from(ob.subarray(s.raw,s.raw+s.size)),originalBytes=bytes(0x2012048a,160),fields=[];
  if(mutate)mutate(logical,s);
@@ -51,10 +51,10 @@ function compareInitialize(mutate=null){
  return {symbol:initName,originalVA:'2012048A',originalBytes:160,objectSection:s.index,objectBytes:158,wholeBodyMatch:false,fields,verifiedSpans:[{originalVA:'2012048A',objectOffset:0,bytes:14,status:'exact raw'},{originalVA:'20120499',objectOffset:15,bytes:109,status:'target-validated object equality'}],unverifiedOriginalBytes:37,unverifiedObjectBytes:35,residual:'Original saves EDI for result, passes registry owner via ESI and locally preserves ESI around registration; native uses ESI for result and ECX for thiscall owner, omitting that extra PUSH/POP pair. Branch length/content and remaining tail not certified. Full function/ABI not matched.'};
 }
 initializeDiagnostic=compareInitialize();
-const factoryName='_GetApplication',vtableName='??_7ApplicationBoundaryPilot@@6B@',windowName=member('?GetWindowHandle@ApplicationBoundaryPilot@@QAEPAUHWND__@@H@Z');
+const factoryName='_GetApplication',vtableName='??_7ApplicationBoundary@@6B@',windowName=member('?GetWindowHandle@ApplicationBoundary@@QAEPAUHWND__@@H@Z');
 const hasFactory=byName.has(factoryName);
 if(hasFactory){
- for(const [name,va]of [[initName,0x2012048a],[shutdown,0x2012052a],[loop,0x20122817],[windowName,0x20120535],[vtableName,0x200f2b24],['?g_applicationBoundaryPilot@@3PAVApplicationBoundaryPilot@@A',0x2020de64],['?g_factoryZeroInitializeBoundaryPilot@@3HA',0x2020d8ec],['?InitializeHeapManagerPilot@@YAHXZ',0x2013623e],['?AllocatePrivateHeapMemoryPilot@@YGHHKPAPAXH@Z',0x20135dd9],['?g_mainWindowHandlePilot@@3PAUHWND__@@A',0x2020e010]])targets.set(name,va);
+ for(const [name,va]of [[initName,0x2012048a],[shutdown,0x2012052a],[loop,0x20122817],[windowName,0x20120535],[vtableName,0x200f2b24],['?g_applicationBoundary@@3PAVApplicationBoundary@@A',0x2020de64],['?g_factoryZeroInitializeBoundary@@3HA',0x2020d8ec],['?InitializeHeapManager@@YAHXZ',0x2013623e],['?AllocatePrivateHeapMemory@@YGHHKPAPAXH@Z',0x20135dd9],['?g_mainWindowHandle@@3PAUHWND__@@A',0x2020e010]])targets.set(name,va);
  checks.push(verify(factoryName,0x20120442,72,7));checks.push(verify(windowName,0x20120535,21,1));checks.push(verify(vtableName,0x200f2b24,16,4,false));
  const vs=sections[unique(vtableName).section-1];assert.equal(vs.name,'.rdata');
  for(const [i,name]of [initName,shutdown,loop,windowName].entries()){const r=vs.relocations[i];assert.equal(r.offset,i*4);assert.equal(r.symbol.name,name);assert(r.symbol.section>0,'VTable member must be defined');assert(sections[r.symbol.section-1].flags&0x20);}
@@ -73,7 +73,7 @@ assert.equal(bytes(0x2020de7c,4).readUInt32LE(),0,'Original callback slot initia
 function rejects(action){let failed=false;try{action();}catch{failed=true;}assert(failed,'Negative control was accepted');}
 rejects(()=>verify(loop,0x20122817,29,3,true,b=>{b[0]^=1;}));
 rejects(()=>verify(loop,0x20122817,29,3,true,(b,s)=>{b.writeUInt32LE(4,s.relocations[0].offset);}));
-const previous=targets.get('?ShutdownApplicationBodyPilot@@YAHXZ');targets.set('?ShutdownApplicationBodyPilot@@YAHXZ',previous+1);rejects(()=>verify(shutdown,0x2012052a,11,2));targets.set('?ShutdownApplicationBodyPilot@@YAHXZ',previous);
+const previous=targets.get('?ShutdownApplicationBody@@YAHXZ');targets.set('?ShutdownApplicationBody@@YAHXZ',previous+1);rejects(()=>verify(shutdown,0x2012052a,11,2));targets.set('?ShutdownApplicationBody@@YAHXZ',previous);
 if(hasStreams)rejects(()=>verify(streams[0][0],0x2014474c,33,0,true,b=>{b[0x19]=0x10;}));
 const report={originalSHA256:sha(original),objectSHA256:sha(objectPath),compilerCandidate:'VS2005 SP1 .762, native O2/Oy-/hotpatch/GS/MD/Gy'+(hasFactory?'/GR-':''),checks,uniqueOriginalCodeBytes:177,metadataBytes:28,negativeControls:['changed opcode rejected','relocation addend changed rejected','wrong callback target rejected'],scope:'Complete native object COMDAT code/metadata compared with original linked bytes after symbol/label/addend validation. Includes wrapper normal path90 plus detached EH47. External filter, callbacks, cookie helper, globals and final linker resolution remain dependencies; this is not a newly linked DLL match or runtime proof. No original class/type/name/full-size claim.'};
 if(hasStreams){report.uniqueOriginalCodeBytes+=140;report.rawStreamCallbackBytes=140;report.negativeControls.push('read-vtable slot changed to write slot rejected');}

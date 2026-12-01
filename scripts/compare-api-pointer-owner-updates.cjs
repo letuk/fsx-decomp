@@ -41,147 +41,147 @@ for (const fn of [...live.functions, ...(live.dependencies || [])]) {
 }
 
 const updates = [
-    [0x20161815, '?TakeFrom@InterfacePointerOwnerPilot@@QAEPAV1@PAPAUIUnknown@@@Z',
-        20, 0x201611be, '?Attach@InterfacePointerOwnerPilot@@AAEXPAUIUnknown@@@Z'],
-    [0x20161834, '?ReplaceAndReturn@PrivateHeapPointerOwnerPilot@@QAEPAV1@PAX@Z',
-        12, 0x201611d5, '?Replace@PrivateHeapPointerOwnerPilot@@AAEXPAX@Z'],
-    [0x2016184b, '?Replace@PrefixedBufferOwnerPilot@@QAEXPAX@Z',
-        9, 0x2015115f, '?Release@PrefixedBufferOwnerPilot@@AAEXXZ'],
-    [0x20161862, '?ReplaceAndReturn@PrefixedBufferOwnerPilot@@QAEPAV1@PAX@Z',
-        12, 0x2016184b, '?Replace@PrefixedBufferOwnerPilot@@QAEXPAX@Z']
+    [0x20161815, '?TakeFrom@InterfacePointerOwner@@QAEPAV1@PAPAUIUnknown@@@Z',
+        20, 0x201611be, '?Attach@InterfacePointerOwner@@AAEXPAUIUnknown@@@Z'],
+    [0x20161834, '?ReplaceAndReturn@PrivateHeapPointerOwner@@QAEPAV1@PAX@Z',
+        12, 0x201611d5, '?Replace@PrivateHeapPointerOwner@@AAEXPAX@Z'],
+    [0x2016184b, '?Replace@PrefixedBufferOwner@@QAEXPAX@Z',
+        9, 0x2015115f, '?Release@PrefixedBufferOwner@@AAEXXZ'],
+    [0x20161862, '?ReplaceAndReturn@PrefixedBufferOwner@@QAEPAV1@PAX@Z',
+        12, 0x2016184b, '?Replace@PrefixedBufferOwner@@QAEXPAX@Z']
 ];
 const releases = [
-    [0x201611be, '?Attach@InterfacePointerOwnerPilot@@AAEXPAUIUnknown@@@Z',
-        9, 0x20161203, '?Release@InterfacePointerOwnerPilot@@AAEXXZ'],
-    [0x201611d5, '?Replace@PrivateHeapPointerOwnerPilot@@AAEXPAX@Z',
-        9, 0x20161030, '?Release@PrivateHeapPointerOwnerPilot@@AAEXXZ'],
-    [0x201611ec, '?Release@MappedViewOwnerPilot@@QAEXXZ',
+    [0x201611be, '?Attach@InterfacePointerOwner@@AAEXPAUIUnknown@@@Z',
+        9, 0x20161203, '?Release@InterfacePointerOwner@@AAEXXZ'],
+    [0x201611d5, '?Replace@PrivateHeapPointerOwner@@AAEXPAX@Z',
+        9, 0x20161030, '?Release@PrivateHeapPointerOwner@@AAEXXZ'],
+    [0x201611ec, '?Release@MappedViewOwner@@QAEXXZ',
         14, 0x200e1834, '__imp__UnmapViewOfFile@4', 'DIR32'],
-    [0x20161203, '?Release@InterfacePointerOwnerPilot@@AAEXXZ'],
-    [0x20161030, '?Release@PrivateHeapPointerOwnerPilot@@AAEXXZ',
-        13, 0x200f40a9, '_FreeOwnedPrivateHeapPointerPilot'],
-    [0x2015115f, '?Release@PrefixedBufferOwnerPilot@@AAEXXZ',
-        13, 0x20150c15, '_FreePrefixedBufferStoragePilot@4']
+    [0x20161203, '?Release@InterfacePointerOwner@@AAEXXZ'],
+    [0x20161030, '?Release@PrivateHeapPointerOwner@@AAEXXZ',
+        13, 0x200f40a9, '_FreeOwnedPrivateHeapPointer'],
+    [0x2015115f, '?Release@PrefixedBufferOwner@@AAEXXZ',
+        13, 0x20150c15, '_FreePrefixedBufferStorage@4']
 ];
 const heap = [
-    [0x200f40a9, '_FreeOwnedPrivateHeapPointerPilot', [
-        [14, 0x2020e050, '?g_privateHeapPilot@@3PAXA', 'DIR32'],
+    [0x200f40a9, '_FreeOwnedPrivateHeapPointer', [
+        [14, 0x2020e050, '?g_privateHeap@@3PAXA', 'DIR32'],
         [23, 0x200e19a0, '__imp__HeapFree@12', 'IAT', 'HeapFree']
     ]],
-    [0x20150c15, '_FreePrefixedBufferStoragePilot@4', [
-        [17, 0x2014e75f, '_FreeProcessHeapStoragePilot@4', 'REL32']
+    [0x20150c15, '_FreePrefixedBufferStorage@4', [
+        [17, 0x2014e75f, '_FreeProcessHeapStorage@4', 'REL32']
     ]],
-    [0x2014e744, '_AllocateProcessHeapStoragePilot@4', [
+    [0x2014e744, '_AllocateProcessHeapStorage@4', [
         [12, 0x200e1994, '__imp__GetProcessHeap@0', 'IAT', 'GetProcessHeap'],
         [19, 0x200e19a8, '__imp__HeapAlloc@12', 'IAT', 'HeapAlloc']
     ]],
-    [0x2014e75f, '_FreeProcessHeapStoragePilot@4', [
+    [0x2014e75f, '_FreeProcessHeapStorage@4', [
         [12, 0x200e1994, '__imp__GetProcessHeap@0', 'IAT', 'GetProcessHeap'],
         [19, 0x200e19a0, '__imp__HeapFree@12', 'IAT', 'HeapFree']
     ]]
 ];
 const adapters = [
-    [0x20161219, '?Replace@MappedViewOwnerPilot@@QAEXPBX@Z', [
-        [9, 0x201611ec, '?Release@MappedViewOwnerPilot@@QAEXXZ', 'REL32']
+    [0x20161219, '?Replace@MappedViewOwner@@QAEXPBX@Z', [
+        [9, 0x201611ec, '?Release@MappedViewOwner@@QAEXXZ', 'REL32']
     ]],
-    [0x20161230, '?TakeFrom@MappedViewOwnerPilot@@QAEPAV1@PAPBX@Z', [
-        [20, 0x20161219, '?Replace@MappedViewOwnerPilot@@QAEXPBX@Z', 'REL32']
+    [0x20161230, '?TakeFrom@MappedViewOwner@@QAEPAV1@PAPBX@Z', [
+        [20, 0x20161219, '?Replace@MappedViewOwner@@QAEXPBX@Z', 'REL32']
     ]],
-    [0x2016124f, '_ShareReferenceCounterPilot@8', [
+    [0x2016124f, '_ShareReferenceCounter@8', [
         [16, 0x200e19c4, '__imp__InterlockedIncrement@4', 'IAT', 'InterlockedIncrement']
     ]],
-    [0x20161047, '?Release@ProcessHeapPointerOwnerPilot@@AAEXXZ', [
-        [13, 0x2014e75f, '_FreeProcessHeapStoragePilot@4', 'REL32']
+    [0x20161047, '?Release@ProcessHeapPointerOwner@@AAEXXZ', [
+        [13, 0x2014e75f, '_FreeProcessHeapStorage@4', 'REL32']
     ]],
-    [0x2016105d, '?Release@CriticalSectionLeasePilot@@QAEXXZ', [
+    [0x2016105d, '?Release@CriticalSectionLease@@QAEXXZ', [
         [17, 0x200e1758, '__imp__LeaveCriticalSection@4', 'IAT', 'LeaveCriticalSection']
     ]],
-    [0x20161937, '_TransferInterfacePointerPilot@8', [
-        [12, 0x20161815, '?TakeFrom@InterfacePointerOwnerPilot@@QAEPAV1@PAPAUIUnknown@@@Z', 'REL32']
+    [0x20161937, '_TransferInterfacePointer@8', [
+        [12, 0x20161815, '?TakeFrom@InterfacePointerOwner@@QAEPAV1@PAPAUIUnknown@@@Z', 'REL32']
     ]],
-    [0x2016194d, '?Replace@ProcessHeapPointerOwnerPilot@@QAEXPAX@Z', [
-        [9, 0x20161047, '?Release@ProcessHeapPointerOwnerPilot@@AAEXXZ', 'REL32']
+    [0x2016194d, '?Replace@ProcessHeapPointerOwner@@QAEXPAX@Z', [
+        [9, 0x20161047, '?Release@ProcessHeapPointerOwner@@AAEXXZ', 'REL32']
     ]]
 ];
 const mappingOwners = [
-    [0x20160f45, '?Replace@FileMappingHandleOwnerPilot@@AAEXPAX@Z', [
-        [9, 0x20160f6d, '?Close@FileMappingHandleOwnerPilot@@AAEXXZ', 'REL32'],
-        [17, 0x20173c46, '_HandleValueRejectedPilot@4', 'REL32']
+    [0x20160f45, '?Replace@FileMappingHandleOwner@@AAEXPAX@Z', [
+        [9, 0x20160f6d, '?Close@FileMappingHandleOwner@@AAEXXZ', 'REL32'],
+        [17, 0x20173c46, '_HandleValueRejected@4', 'REL32']
     ]],
-    [0x20160f6d, '?Close@FileMappingHandleOwnerPilot@@AAEXXZ', [
-        [10, 0x20173c46, '_HandleValueRejectedPilot@4', 'REL32'],
+    [0x20160f6d, '?Close@FileMappingHandleOwner@@AAEXXZ', [
+        [10, 0x20173c46, '_HandleValueRejected@4', 'REL32'],
         [21, 0x200e176c, '__imp__CloseHandle@4', 'IAT', 'CloseHandle']
     ]],
-    [0x20161077, '?ReplaceAndReturn@FileMappingHandleOwnerPilot@@QAEPAV1@PAX@Z', [
-        [12, 0x20160f45, '?Replace@FileMappingHandleOwnerPilot@@AAEXPAX@Z', 'REL32']
+    [0x20161077, '?ReplaceAndReturn@FileMappingHandleOwner@@QAEPAV1@PAX@Z', [
+        [12, 0x20160f45, '?Replace@FileMappingHandleOwner@@AAEXPAX@Z', 'REL32']
     ]],
-    [0x20161669, '?ReplaceThroughOwner@FileMappingHandleOwnerPilot@@QAEPAV1@PAX@Z', [
-        [12, 0x20161077, '?ReplaceAndReturn@FileMappingHandleOwnerPilot@@QAEPAV1@PAX@Z', 'REL32']
+    [0x20161669, '?ReplaceThroughOwner@FileMappingHandleOwner@@QAEPAV1@PAX@Z', [
+        [12, 0x20161077, '?ReplaceAndReturn@FileMappingHandleOwner@@QAEPAV1@PAX@Z', 'REL32']
     ]],
-    [0x20161680, '?TakeFrom@FileMappingHandleOwnerPilot@@QAEPAV1@PAV1@@Z', [
-        [20, 0x20160f45, '?Replace@FileMappingHandleOwnerPilot@@AAEXPAX@Z', 'REL32']
+    [0x20161680, '?TakeFrom@FileMappingHandleOwner@@QAEPAV1@PAV1@@Z', [
+        [20, 0x20160f45, '?Replace@FileMappingHandleOwner@@AAEXPAX@Z', 'REL32']
     ]],
-    [0x20161964, '?TakeFrom@MappedFileOwnerPilot@@QAEPAV1@PAV1@@Z', [
-        [14, 0x20161230, '?TakeFrom@MappedViewOwnerPilot@@QAEPAV1@PAPBX@Z', 'REL32'],
-        [26, 0x20161680, '?TakeFrom@FileMappingHandleOwnerPilot@@QAEPAV1@PAV1@@Z', 'REL32']
+    [0x20161964, '?TakeFrom@MappedFileOwner@@QAEPAV1@PAV1@@Z', [
+        [14, 0x20161230, '?TakeFrom@MappedViewOwner@@QAEPAV1@PAPBX@Z', 'REL32'],
+        [26, 0x20161680, '?TakeFrom@FileMappingHandleOwner@@QAEPAV1@PAV1@@Z', 'REL32']
     ]],
-    [0x20161e65, '_TransferMappedFilePilot@8', [
-        [12, 0x20161964, '?TakeFrom@MappedFileOwnerPilot@@QAEPAV1@PAV1@@Z', 'REL32']
+    [0x20161e65, '_TransferMappedFile@8', [
+        [12, 0x20161964, '?TakeFrom@MappedFileOwner@@QAEPAV1@PAV1@@Z', 'REL32']
     ]]
 ];
 const leases = [
-    [0x20161785, '?AddActivity@ActivityCounterPilot@@QAEXXZ', [
+    [0x20161785, '?AddActivity@ActivityCounter@@QAEXXZ', [
         [13, 0x200e175c, '__imp__EnterCriticalSection@4', 'IAT', 'EnterCriticalSection', 0x3d8b],
         [35, 0x200e19c4, '__imp__InterlockedIncrement@4', 'IAT', 'InterlockedIncrement'],
         [49, 0x200e1718, '__imp__ResetEvent@4', 'IAT', 'ResetEvent'],
         [58, 0x200e1758, '__imp__LeaveCriticalSection@4', 'IAT', 'LeaveCriticalSection', 0x358b]
     ]],
-    [0x201617cd, '?RemoveActivity@ActivityCounterPilot@@QAEXXZ', [
+    [0x201617cd, '?RemoveActivity@ActivityCounter@@QAEXXZ', [
         [12, 0x200e175c, '__imp__EnterCriticalSection@4', 'IAT', 'EnterCriticalSection'],
         [19, 0x200e18a4, '__imp__InterlockedDecrement@4', 'IAT', 'InterlockedDecrement'],
         [32, 0x200e1764, '__imp__SetEvent@4', 'IAT', 'SetEvent'],
         [39, 0x200e1758, '__imp__LeaveCriticalSection@4', 'IAT', 'LeaveCriticalSection']
     ]],
-    [0x20161c75, '?Replace@CriticalSectionLeasePilot@@QAEXPAUCriticalSectionStoragePilot@@@Z', [
-        [9, 0x2016105d, '?Release@CriticalSectionLeasePilot@@QAEXXZ', 'REL32'],
-        [24, 0x2014eb01, '?EnterWhenIdle@CriticalSectionStoragePilot@@QAEXXZ', 'REL32']
+    [0x20161c75, '?Replace@CriticalSectionLease@@QAEXPAUCriticalSectionStorage@@@Z', [
+        [9, 0x2016105d, '?Release@CriticalSectionLease@@QAEXXZ', 'REL32'],
+        [24, 0x2014eb01, '?EnterWhenIdle@CriticalSectionStorage@@QAEXXZ', 'REL32']
     ]],
-    [0x20161c95, '?Release@ActivityLeasePilot@@AAEXXZ', [
-        [12, 0x201617cd, '?RemoveActivity@ActivityCounterPilot@@QAEXXZ', 'REL32']
+    [0x20161c95, '?Release@ActivityLease@@AAEXXZ', [
+        [12, 0x201617cd, '?RemoveActivity@ActivityCounter@@QAEXXZ', 'REL32']
     ]],
-    [0x20161caa, '?Replace@ActivityLeasePilot@@QAEXPAVActivityCounterPilot@@@Z', [
-        [9, 0x20161c95, '?Release@ActivityLeasePilot@@AAEXXZ', 'REL32'],
-        [24, 0x20161785, '?AddActivity@ActivityCounterPilot@@QAEXXZ', 'REL32']
+    [0x20161caa, '?Replace@ActivityLease@@QAEXPAVActivityCounter@@@Z', [
+        [9, 0x20161c95, '?Release@ActivityLease@@AAEXXZ', 'REL32'],
+        [24, 0x20161785, '?AddActivity@ActivityCounter@@QAEXXZ', 'REL32']
     ]],
-    [0x2014eb01, '?EnterWhenIdle@CriticalSectionStoragePilot@@QAEXXZ', [
+    [0x2014eb01, '?EnterWhenIdle@CriticalSectionStorage@@QAEXXZ', [
         [11, 0x200e175c, '__imp__EnterCriticalSection@4', 'IAT', 'EnterCriticalSection'],
         [29, 0x200e1874, '__imp__WaitForSingleObject@8', 'IAT', 'WaitForSingleObject']
     ]]
 ];
 const buffer = [
-    [0x20161bdd, '?ReplaceThroughOwner@PrivateHeapPointerOwnerPilot@@QAEPAV1@PAX@Z', [
-        [12, 0x20161834, '?ReplaceAndReturn@PrivateHeapPointerOwnerPilot@@QAEPAV1@PAX@Z', 'REL32']
+    [0x20161bdd, '?ReplaceThroughOwner@PrivateHeapPointerOwner@@QAEPAV1@PAX@Z', [
+        [12, 0x20161834, '?ReplaceAndReturn@PrivateHeapPointerOwner@@QAEPAV1@PAX@Z', 'REL32']
     ]],
-    [0x20161bf4, '?Reset@ProcessHeapBufferOwnerPilot@@QAEXXZ', [
-        [6, 0x20161047, '?Release@ProcessHeapPointerOwnerPilot@@AAEXXZ', 'REL32']
+    [0x20161bf4, '?Reset@ProcessHeapBufferOwner@@QAEXXZ', [
+        [6, 0x20161047, '?Release@ProcessHeapPointerOwner@@AAEXXZ', 'REL32']
     ]],
-    [0x20161c5e, '?ReplaceThroughOwner@PrefixedBufferOwnerPilot@@QAEPAV1@PAX@Z', [
-        [12, 0x20161862, '?ReplaceAndReturn@PrefixedBufferOwnerPilot@@QAEPAV1@PAX@Z', 'REL32']
+    [0x20161c5e, '?ReplaceThroughOwner@PrefixedBufferOwner@@QAEPAV1@PAX@Z', [
+        [12, 0x20161862, '?ReplaceAndReturn@PrefixedBufferOwner@@QAEPAV1@PAX@Z', 'REL32']
     ]],
-    [0x20161d26, '?ReplaceAndReturn@ProcessHeapPointerOwnerPilot@@QAEPAV1@PAX@Z', [
-        [12, 0x2016194d, '?Replace@ProcessHeapPointerOwnerPilot@@QAEXPAX@Z', 'REL32']
+    [0x20161d26, '?ReplaceAndReturn@ProcessHeapPointerOwner@@QAEPAV1@PAX@Z', [
+        [12, 0x2016194d, '?Replace@ProcessHeapPointerOwner@@QAEXPAX@Z', 'REL32']
     ]]
 ];
 const cleanup = [
-    [0x20162571, '?Close@MappedFileOwnerPilot@@QAEXXZ', [
-        [9, 0x20160f6d, '?Close@FileMappingHandleOwnerPilot@@AAEXXZ', 'REL32'],
-        [17, 0x201611ec, '?Release@MappedViewOwnerPilot@@QAEXXZ', 'REL32', null, 0xe9]
+    [0x20162571, '?Close@MappedFileOwner@@QAEXXZ', [
+        [9, 0x20160f6d, '?Close@FileMappingHandleOwner@@AAEXXZ', 'REL32'],
+        [17, 0x201611ec, '?Release@MappedViewOwner@@QAEXXZ', 'REL32', null, 0xe9]
     ]],
-    [0x20162fd5, '?ReleaseIfPresent@InterfacePointerOwnerPilot@@SGXPAV1@@Z', [
-        [13, 0x20161203, '?Release@InterfacePointerOwnerPilot@@AAEXXZ', 'REL32']
+    [0x20162fd5, '?ReleaseIfPresent@InterfacePointerOwner@@SGXPAV1@@Z', [
+        [13, 0x20161203, '?Release@InterfacePointerOwner@@AAEXXZ', 'REL32']
     ]],
-    [0x20163585, '?CloseIfPresent@MappedFileOwnerPilot@@SGXPAV1@@Z', [
-        [13, 0x20162571, '?Close@MappedFileOwnerPilot@@QAEXXZ', 'REL32']
+    [0x20163585, '?CloseIfPresent@MappedFileOwner@@SGXPAV1@@Z', [
+        [13, 0x20162571, '?Close@MappedFileOwner@@QAEXXZ', 'REL32']
     ]]
 ];
 const customDefinitions = {heap, adapters, mapping: mappingOwners, leases, buffer, cleanup};

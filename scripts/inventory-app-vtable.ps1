@@ -7,10 +7,10 @@ $a=Open-PE $original;$b=Open-PE "$BuildDirectory\fsx.exe";Load-Imports $a;Load-I
 $map=Get-Content "$BuildDirectory\fsx.map" -Raw
 $lifecycle=(& "$PSScriptRoot\compare-app-lifecycle.ps1" -BuildDirectory $BuildDirectory|Out-String)|ConvertFrom-Json
 $dispatch=$null
-if($map.Contains('?GetMessageMap@FSXAppPilot@@') -and $map.Contains('?Run@FSXAppPilot@@')){
+if($map.Contains('?GetMessageMap@FSXApp@@') -and $map.Contains('?Run@FSXApp@@')){
  $dispatch=(& "$PSScriptRoot\compare-app-dispatch.ps1" -BuildDirectory $BuildDirectory|Out-String)|ConvertFrom-Json
 }
-$v=[regex]::Match($map,'(?m)^\s*\S+\s+\?\?_7FSXAppPilot@@6B@\s+([0-9a-fA-F]{8})')
+$v=[regex]::Match($map,'(?m)^\s*\S+\s+\?\?_7FSXApp@@6B@\s+([0-9a-fA-F]{8})')
 if(!$v.Success){throw 'Rebuilt application vtable missing'}
 $vt=[Convert]::ToInt64($v.Groups[1].Value,16)
 function Import-Thunk($pe,[long]$target){$bytes=Bytes $pe $target 6;if($bytes[0] -eq 255 -and $bytes[1] -eq 37){return $pe.Imports[[long][BitConverter]::ToUInt32($bytes,2)]};return ''}

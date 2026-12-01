@@ -22,8 +22,8 @@ RTTI. MFC GetRuntimeClass/runtime-class facilities are separate from these C++
 RTTI records and are not disabled or reinterpreted by this audit.
 
 Baseline31 instead has local COL records at both reconstructed vtables, eight
-type names and linked RTTI symbols: type_info, CWinThread, CWinApp, FSXAppPilot,
-CObject, CCmdTarget, COleMessageFilter and FSXMessageFilterPilot. Pilot identifiers
+type names and linked RTTI symbols: type_info, CWinThread, CWinApp, FSXApp,
+CObject, CCmdTarget, COleMessageFilter and FSXMessageFilter. Reconstruction identifiers
 remain reconstructed names; no original class-name inference is made. Renaming
 them cannot remove the extra metadata. Disabling C++ RTTI is the evidence-based
 experiment; exact original flag/TU configuration remains unproven.

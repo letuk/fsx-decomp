@@ -28,7 +28,7 @@ param(
  [ValidateSet('Default','OriginalIncludes','CrtDirectIncludes','IatOrder')][string]$ImportSelection = 'Default',
  [ValidateSet('Default','AtlCacheInclude','AtlLibraryFirst','AtlObjectFirst','AtlObjectMfcNolib','AtlCookieObjectsFirst','AtlObjectCrtLibraryFirst','AtlObjectSplitMfcBss','AtlObjectSplitMfcBssTail')][string]$WritableDataSelection = 'Default',
  [ValidateSet('Auto','InstalledSP1','RTM')][string]$MfcSupportLibrary = 'Auto',
- [ValidateSet('ConsolePilot','MfcWindows')][string]$BuildProfile = 'MfcWindows',
+ [ValidateSet('ConsoleHarness','MfcWindows')][string]$BuildProfile = 'MfcWindows',
  [ValidateSet('NonGL','GL','SameTU')][string]$GetterCompilation = 'GL',
  [ValidateSet('GL','NonGL')][string]$ContextCompilation = 'GL',
  [ValidateSet('ShowErrorMessage','InitInstance','AppLifecycle','StaticInitialization')][string]$Target = 'ShowErrorMessage',
@@ -106,20 +106,20 @@ function Publish-Job($plan,[int]$index){
   [IO.File]::WriteAllText("$job\source\stdafx.h", "#include <windows.h>`r`n")
  }
  if($CallbackLinkage -eq 'External'){
-  $callbackFile="$job\source\startup_context_pilot.cpp"
+  $callbackFile="$job\source\startup_context.cpp"
   $callbackText=[IO.File]::ReadAllText($callbackFile)
-  $callbackNeedle='static MSG* WINAPI GetCurrentMessagePilot()'
+  $callbackNeedle='static MSG* WINAPI GetCurrentMessage()'
   if(([regex]::Matches($callbackText,[regex]::Escape($callbackNeedle))).Count -ne 1){throw 'Reviewed static callback definition changed'}
-  [IO.File]::WriteAllText($callbackFile,$callbackText.Replace($callbackNeedle,'MSG* WINAPI GetCurrentMessagePilot()'),[Text.UTF8Encoding]::new($false))
+  [IO.File]::WriteAllText($callbackFile,$callbackText.Replace($callbackNeedle,'MSG* WINAPI GetCurrentMessage()'),[Text.UTF8Encoding]::new($false))
  }
  [IO.File]::WriteAllText("$job\source\show_error_message.cpp",$plan.Source,[Text.UTF8Encoding]::new($false))
  if($FunctionOrder -ne 'Default'){
-  $order=@('?StringCchPrintfA@@YAJPADIPBDZZ','?StringCopyWorkerA@@YGJPADIPBD@Z','?GetMessageMap@FSXAppPilot@@MBEPBUAFX_MSGMAP@@XZ')
+  $order=@('?StringCchPrintfA@@YAJPADIPBDZZ','?StringCopyWorkerA@@YGJPADIPBD@Z','?GetMessageMap@FSXApp@@MBEPBUAFX_MSGMAP@@XZ')
   if($FunctionOrder -in 'ApplicationPrefix','ApplicationAll','MfcThunks','CrtStartupProbe'){
-   $order+=@('??0FSXAppPilot@@QAE@XZ','??_GFSXAppPilot@@UAEPAXI@Z','?ExitInstance@FSXAppPilot@@UAEHXZ','?CheckWindows51SP2OrLater@@YGHXZ','?CheckWindows52SP1OrLater@@YGHXZ','??_GFSXMessageFilterPilot@@UAEPAXI@Z','?OnMessagePending@FSXMessageFilterPilot@@UAEHPBUtagMSG@@@Z','?InitializeOleAndMessageFilterPilot@@YAHXZ','?InitInstance@FSXAppPilot@@UAEHXZ')
+   $order+=@('??0FSXApp@@QAE@XZ','??_GFSXApp@@UAEPAXI@Z','?ExitInstance@FSXApp@@UAEHXZ','?CheckWindows51SP2OrLater@@YGHXZ','?CheckWindows52SP1OrLater@@YGHXZ','??_GFSXMessageFilter@@UAEPAXI@Z','?OnMessagePending@FSXMessageFilter@@UAEHPBUtagMSG@@@Z','?InitializeOleAndMessageFilter@@YAHXZ','?InitInstance@FSXApp@@UAEHXZ')
   }
   if($FunctionOrder -in 'ApplicationAll','MfcThunks','CrtStartupProbe'){
-   $order+=@('?GetCurrentMessagePilot@@YGPAUtagMSG@@XZ','?Run@FSXAppPilot@@UAEHXZ','ShowErrorMessage@24','?Serialize@CObject@@UAEXAAVCArchive@@@Z','?Dump@CObject@@UBEXAAVCDumpContext@@@Z','?AssertValid@CObject@@UBEXXZ','??3CObject@@SGXPAX@Z','?_AtlGetThreadACPFake@ATL@@YGIXZ','?_AtlGetThreadACPReal@ATL@@YGIXZ','?_AtlGetThreadACPThunk@ATL@@YGIXZ')
+   $order+=@('?GetCurrentMessage@@YGPAUtagMSG@@XZ','?Run@FSXApp@@UAEHXZ','ShowErrorMessage@24','?Serialize@CObject@@UAEXAAVCArchive@@@Z','?Dump@CObject@@UBEXAAVCDumpContext@@@Z','?AssertValid@CObject@@UBEXXZ','??3CObject@@SGXPAX@Z','?_AtlGetThreadACPFake@ATL@@YGIXZ','?_AtlGetThreadACPReal@ATL@@YGIXZ','?_AtlGetThreadACPThunk@ATL@@YGIXZ')
   }
   if($FunctionOrder -in 'MfcThunks','CrtStartupProbe'){
    $thunkOrder=@(Get-Content "$PSScriptRoot\mfc-thunk-order.json" -Raw|ConvertFrom-Json)
@@ -159,17 +159,17 @@ function Publish-Job($plan,[int]$index){
  }
  if($Rtti -eq 'Disabled'){$buildCommand=$buildCommand.Replace('cl /nologo ', 'cl /nologo /GR- ')}
  if($GetterCompilation -in 'GL','NonGL'){
-  $needle='/Zi(?: /GL)? /c application_interface_pilot\.cpp'
+  $needle='/Zi(?: /GL)? /c application_interface\.cpp'
   if(([regex]::Matches($buildCommand,$needle)).Count -ne 1){throw 'Getter compile template changed'}
-  $replacement=if($GetterCompilation -eq 'GL'){'/Zi /GL /c application_interface_pilot.cpp'}else{'/Zi /c application_interface_pilot.cpp'}
+  $replacement=if($GetterCompilation -eq 'GL'){'/Zi /GL /c application_interface.cpp'}else{'/Zi /c application_interface.cpp'}
   $buildCommand=[regex]::Replace($buildCommand,$needle,$replacement)
  }elseif($GetterCompilation -eq 'SameTU'){
-  if(!(Get-Content "$job\source\startup_context_pilot.cpp" -Raw).Contains('#include "application_interface_pilot.cpp"')){throw 'SameTU proposal must include the getter definition'}
-  $buildCommand=[regex]::Replace($buildCommand,'(?m)^cl [^\r\n]* /c application_interface_pilot\.cpp\r?\n','')
-  $buildCommand=$buildCommand.Replace(' application_interface_pilot.obj','')
+  if(!(Get-Content "$job\source\startup_context.cpp" -Raw).Contains('#include "application_interface.cpp"')){throw 'SameTU proposal must include the getter definition'}
+  $buildCommand=[regex]::Replace($buildCommand,'(?m)^cl [^\r\n]* /c application_interface\.cpp\r?\n','')
+  $buildCommand=$buildCommand.Replace(' application_interface.obj','')
  }
  if($ContextCompilation -eq 'NonGL'){
-  $pattern='(?m)^(cl [^\r\n]*) /GL( [^\r\n]* /c startup_context_pilot\.cpp)'
+  $pattern='(?m)^(cl [^\r\n]*) /GL( [^\r\n]* /c startup_context\.cpp)'
   if(([regex]::Matches($buildCommand,$pattern)).Count -ne 1){throw 'Context GL compile template changed'}
   $buildCommand=[regex]::Replace($buildCommand,$pattern,'$1 /GL-$2')
  }
@@ -285,9 +285,9 @@ echo === CRT source evidence ===
 if exist "%VCINSTALLDIR%\crt\src\unhandld.cpp" type "%VCINSTALLDIR%\crt\src\unhandld.cpp"
 if exist "%VCINSTALLDIR%\crt\src\ehvecdtr.cpp" findstr /n /i "terminate unhandled pragma include" "%VCINSTALLDIR%\crt\src\ehvecdtr.cpp"
 echo === Compiled object directives ===
-dumpbin /DIRECTIVES startup_context_pilot.obj
+dumpbin /DIRECTIVES startup_context.obj
 echo === Diagnostic non-GL object, never linked ===
-cl /nologo /O2 /Oy- /hotpatch /GS /MD /Zi /GL- /EHsc /D_AFXDLL /c startup_context_pilot.cpp /Fodiagnostic-context.obj
+cl /nologo /O2 /Oy- /hotpatch /GS /MD /Zi /GL- /EHsc /D_AFXDLL /c startup_context.cpp /Fodiagnostic-context.obj
 if errorlevel 1 exit 6
 dumpbin /DIRECTIVES diagnostic-context.obj
 echo === CRT archive members ===
@@ -310,7 +310,7 @@ for %%L in (mfc80.lib mfcs80.lib atls.lib) do (
  if errorlevel 1 exit 6
 )
 findstr /s /n /i /c:"forceMFCManifest" "%VCINSTALLDIR%\atlmfc\include\*.h"
-cl /nologo /GR- /O2 /Oy- /hotpatch /GS /MD /Zi /GL- /EHsc /D_AFXDLL /c startup_context_pilot.cpp /Fodata-context-probe.obj
+cl /nologo /GR- /O2 /Oy- /hotpatch /GS /MD /Zi /GL- /EHsc /D_AFXDLL /c startup_context.cpp /Fodata-context-probe.obj
 if errorlevel 1 exit 6
 dumpbin /HEADERS /SYMBOLS data-context-probe.obj
 for /f "delims=" %%M in ('lib /nologo /list "\\vmware-host\Shared Folders\fsx-build\toolchains\vc80-rtm\msvcrt.lib" ^| findstr /i /c:"natstart.obj" /c:"gs_cookie.obj" /c:"gs_report.obj"') do (
@@ -346,7 +346,7 @@ echo === End writable data diagnostics ===
  if($AfxInitializeProbe){
   $compile='cl /nologo /GR- /W4 /O1 /Oy /GS /MD /Zi /GL- /EHsc /D_AFXDLL /c afx_initialize.cpp'
   $buildCommand=$buildCommand.Replace('link /nologo ',"$compile`r`nif errorlevel 1 exit 3`r`nlink /nologo /INCLUDE:?InitializeMfcModuleState@@YGHHK@Z ")
-  $buildCommand=$buildCommand.Replace(' application_interface_pilot.obj kernel32.lib',' application_interface_pilot.obj afx_initialize.obj kernel32.lib')
+  $buildCommand=$buildCommand.Replace(' application_interface.obj kernel32.lib',' application_interface.obj afx_initialize.obj kernel32.lib')
  }
  if($WritableDataSelection -eq 'AtlObjectMfcNolib'){
   $compileNolib=@(
@@ -444,9 +444,9 @@ try {
     $dataConstants=(& "$project\scripts\compare-data-constants.ps1" -BuildDirectory $output|Out-String)|ConvertFrom-Json
     $peImports=(& "$project\scripts\compare-pe-imports.ps1" -BuildDirectory $output -RequireImportContents|Out-String)|ConvertFrom-Json
    }elseif($Target -eq 'StaticInitialization'){throw 'StaticInitialization target requires the MfcWindows profile'}
-   $version=(& "$project\scripts\compare-version-pilot.ps1" -Pilot "$output\fsx.exe" -Map "$output\fsx.map"|Out-String)|ConvertFrom-Json
-   $copy=(& "$project\scripts\compare-copy-pilot.ps1" -Pilot "$output\fsx.exe" -Disassembly "$output\disassembly.txt"|Out-String)|ConvertFrom-Json
-   $format=(& "$project\scripts\compare-formatter-pilot.ps1" -Pilot "$output\fsx.exe" -Disassembly "$output\disassembly.txt"|Out-String)|ConvertFrom-Json
+   $version=(& "$project\scripts\compare-version-checks.ps1" -Rebuilt "$output\fsx.exe" -Map "$output\fsx.map"|Out-String)|ConvertFrom-Json
+   $copy=(& "$project\scripts\compare-string-copy.ps1" -Rebuilt "$output\fsx.exe" -Disassembly "$output\disassembly.txt"|Out-String)|ConvertFrom-Json
+   $format=(& "$project\scripts\compare-string-format.ps1" -Rebuilt "$output\fsx.exe" -Disassembly "$output\disassembly.txt"|Out-String)|ConvertFrom-Json
    $ole=(& "$project\scripts\compare-ole-filter.ps1" -BuildDirectory $output|Out-String)|ConvertFrom-Json
    $lifecycle=(& "$project\scripts\compare-app-lifecycle.ps1" -BuildDirectory $output|Out-String)|ConvertFrom-Json
    $dispatch=(& "$project\scripts\compare-app-dispatch.ps1" -BuildDirectory $output|Out-String)|ConvertFrom-Json

@@ -10,10 +10,10 @@ body at 206d9270 matches the pinned PE SHA256
 | 206d9310–206d9364 | Publishes the resource and sets reservation byte +0x14. Inserts the description key and a counted resource reference into the first pool index at holder +0x0c via 206d9ad0. |
 | 206d93b5–206d93f3 | Inserts a second reference under resource ID +8 in holder index +0x18 through 206dbe30, then releases the factory reference. |
 
-The pilot connects the allocation path to the existing pool lookup.
+The reconstruction connects the allocation path to the existing pool lookup.
 It publishes only after both insertions succeed. Its source interfaces
 require each successful insertion to retain one reference and the
-first insertion to return its node so the pilot can roll it back
+first insertion to return its node so the reconstruction can roll it back
 through 206d95f0 if the second fails. This rollback is a source
 decision. Texture creation and tree operations remain explicit boundaries.
 

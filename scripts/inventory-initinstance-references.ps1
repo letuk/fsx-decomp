@@ -11,7 +11,7 @@ $items=@(
  @('01001760','?CheckWindows51SP2OrLater@@YGHXZ'),
  @('01001800','?CheckWindows52SP1OrLater@@YGHXZ'),
  @('01002c44','_memset'),
- @('010018e0','?InitializeOleAndMessageFilterPilot@@YAHXZ'),
+ @('010018e0','?InitializeOleAndMessageFilter@@YAHXZ'),
  @('010020b0','?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ'),
  @('010020bc','?Attach@CWnd@@QAEHPAUHWND__@@@Z'),
  @('0100263d','@__security_check_cookie@4'),
@@ -25,7 +25,7 @@ $items=@(
  @('01001204','__imp___splitpath_s'),
  @('0100102c','__imp__CreateActCtxA@4'),
  @('01001030','__imp__ReleaseActCtx@4'),
- @('01004384','?pfnGetApplication@@3P6APAVApplicationPilot@@XZA')
+ @('01004384','?pfnGetApplication@@3P6APAVApplication@@XZA')
 )
 $rows=foreach($item in $items){
  $symbol=$item[1];$va=[Convert]::ToUInt32($item[0],16)

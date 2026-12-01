@@ -124,7 +124,7 @@ match with `node scripts/compare-fe-magnetic-variation.cjs <run-directory>`.
 `-Profile Precise` provides the floating-point control.
 [Magnetic variation](../../notes/re/fe.dll/fe-magnetic-variation.md).
 
-SimScheduler getter pilot. Run `./scripts/matching/start-simscheduler-pilot.ps1
+SimScheduler getter reconstruction. Run `./scripts/matching/start-simscheduler.ps1
 -RunId simscheduler-<unique-id>` with the XP worker ready. The controller
 uses the shared lock and verifies the complete COFF bodies at `0x20cc13c0`,
 `0x20cc1460`, `0x20cc1490`, `0x20cc14d0`, `0x20cc14e0`, `0x20cc1500`, `0x20cc1530`, `0x20cc1560`,
@@ -176,7 +176,7 @@ comparison with `node scripts/compare-simscheduler-native-context.cjs <run-direc
 See [object getter match](../../notes/re/simscheduler.dll/simscheduler-object-getter-match.md).
 
 To replay the linked SimScheduler group 0x10 dispatcher match, use
-`start-simscheduler-pilot.ps1 -RunId <unique-simscheduler-id> -DispatcherLtcg
+`start-simscheduler.ps1 -RunId <unique-simscheduler-id> -DispatcherLtcg
 -DispatcherVc8Rtm -FlightLoad PropagationCopy -FlightSave Import -TimeStateCopy`.
 The controller checks the shared RTM tool identities and the XP job runs
 them from its own directory. Omit `-DispatcherVc8Rtm` for the installed
@@ -188,7 +188,7 @@ SimScheduler run ID to build the class allocation probe for
 funclet and the checked pool-release targets. See
 [function coverage](../../notes/re/simscheduler.dll/simscheduler-function-coverage.md).
 
-GPS provider pilot. Run `./scripts/matching/start-gps-pilot.ps1 -RunId
+GPS provider reconstruction. Run `./scripts/matching/start-gps.ps1 -RunId
 gps-<unique-id>` from the project root with the XP worker ready.
 The controller stages the source through the shared queue under the
 controller lock, retains the receipt and artifacts in
@@ -199,28 +199,28 @@ the destructor unwind, legacy ESI, and lifecycle diagnostics. To replay the comp
 `node scripts/compare-gps-registration.cjs <run-directory>`.
 See [GPS provider registration](../../notes/re/gps.dll/gps-provider-registration.md).
 
-Factory bridge pilot: `start-api-window-pilot.ps1 -RunId <unique-api-id>
+Factory bridge reconstruction: `start-api-window.ps1 -RunId <unique-api-id>
 -FactoryObject` builds api-factory.obj/compiler PDB with the explicit RTTI-less
 fragment profile. Use the lifecycle COFF comparator on that run for getter72,
 observed table16 and prior gates. It does not link a complete DLL or certify a
 rebuilt export144. See api-factory-matching.md for the bounded two source trials.
 
-Registry dependency pilot: `start-api-window-pilot.ps1 -RunId <unique-api-id>
+Registry dependency reconstruction: `start-api-window.ps1 -RunId <unique-api-id>
 -RegistryObject` produces api-registry.obj/compiler PDB. Use
 `node scripts/inspect-api-registry-object.cjs <run>` for diagnostic-only reference
 and critical-path checks. This does not certify helper matches. Registry and
 lifecycle profiles are mutually exclusive; no object profile accepts WholeProgram.
 See api-callback-registry.md for actual source/visibility trials and stopping point.
 
-Lifecycle object pilot: `start-api-window-pilot.ps1 -RunId <unique-api-id>
+Lifecycle object reconstruction: `start-api-window.ps1 -RunId <unique-api-id>
 -LifecycleObject` compiles an unlinked native COFF object with actual unresolved
 dependencies. Canonical api-lifecycle.obj/compiler PDB stay under API-owned runs;
 use `node scripts/compare-api-lifecycle-object.cjs <run>` for scoped relocation
 verification. This is distinct from a linked DLL match. See api-lifecycle-matching.md.
 
-API.DLL pilot (2026-11-03): `start-api-window-pilot.ps1 -RunId <unique-id>` builds
-a module-owned run under vm-share/modules/api/runs with canonical api-pilot.dll,
-api-pilot.map and api-pilot.pdb. Original worker outputs live in worker-output/;
+API.DLL reconstruction (2026-11-03): `start-api-window.ps1 -RunId <unique-id>` builds
+a module-owned run under vm-share/modules/api/runs with canonical api-rebuilt.dll,
+api-rebuilt.map and api-rebuilt.pdb. Original worker outputs live in worker-output/;
 submitted source and job metadata in the same run directory.
 See vm-share/README.md for ownership.
 The controller continues to use the shared queue and lock. This builds
@@ -228,8 +228,8 @@ a separate no-entry DLL fragment using the same locked worker queue. Optional
 `-IncludeHeap` adds reviewed heap source; `-WholeProgram` is the retained failed
 GL/LTCG context control. Compare with `scripts/compare-api-window.ps1` using the
 run directory. The worker's fixed fsx.exe output name transports a /DLL PE and
-is copied to api-pilot.dll on the host; it must never replace either installation
-binary. See notes/re/api.dll/api-first-pilot.md for exact scopes and retained trials.
+is copied to api-rebuilt.dll on the host; it must never replace either installation
+binary. See notes/re/api.dll/api-first-body-match.md for exact scopes and retained trials.
 No worker restart/output-list edit or EXE baseline modification is required.
 
 The optional `-FactoryObject -SourcePass` profile stages the frozen broad
@@ -245,7 +245,7 @@ not a complete FSX initialization match.
 Default build profile is now MfcWindows: guest-build-mfc.cmd links the actual
 MFC WinMain startup with /SUBSYSTEM:WINDOWS, compiling only the application TU
 and getter-boundary TU. It does not compile the console main/synthetic helper
-callers. Use -BuildProfile ConsolePilot for the retained guest-build.cmd control.
+callers. Use -BuildProfile ConsoleHarness for the retained guest-build.cmd control.
 verify-startup-profile.ps1 checks the actual PE subsystem/entry, MFC wrapper/import
 and absence of console symbols. Baseline27-mfc-windows-startup is current; see
 notes/re/fsx.exe/mfc-startup-profile.md. Builds are compared, never executed as FSX.
@@ -328,7 +328,7 @@ InitInstance diagnostics now also emit initinstance-references.json and initinst
 
 Current linker default is /OPT:ICF after controlled source-identical builds retained all13 matches and recovered original address-sharing relationships across76 vtable slots. Use -LinkFolding NOICF for a staged control; default source/build command is not overwritten by that option. Requests retain mode and command hash; guest log prints the actual local build script. compare-vtable-aliases.ps1 gates ICF runs on sharing-pattern agreement. Golden/replay baseline is archive/26-icf-vtable-sharing-matches. Details and limitations: notes/re/fsx.exe/linker-folding.md.
 
-Getter definition now compiles /GL by default (GetterCompilation GL); explicit NonGL control and SameTU proposal mode remain. SameTU requires an include of application_interface_pilot.cpp in the staged application source. Current golden/replay baseline28-gl-getter-context. Tests and EXE inventory documented in notes/re/fsx.exe/getter-context-and-exe-inventory.md.
+Getter definition now compiles /GL by default (GetterCompilation GL); explicit NonGL control and SameTU proposal mode remain. SameTU requires an include of application_interface.cpp in the staged application source. Current golden/replay baseline28-gl-getter-context. Tests and EXE inventory documented in notes/re/fsx.exe/getter-context-and-exe-inventory.md.
 
 2026-11-02 static initialization follow-up: see static-initialization-matching.md.
 Original XCU table proves CWnd construction before application construction;
@@ -347,7 +347,7 @@ No API edits/tab navigation/candidate execution. Worker ready, no active run.
 Next: investigate extra XIY CRT initializer from library/exception context before
 blind flag changes; then remaining runtime ranges or API behavior.
 
-Current CRT library default: -CrtLibrary Auto selects pinned RTM msvcrt.lib for MfcWindows and InstalledSP1 for ConsolePilot. Explicit -CrtLibrary InstalledSP1 retains the prior control. Compiler/linker and installed MFC/headers remain SP1. RTM is read from the established guest fsx-build share's toolchains/vc80-rtm directory, after explicit MFC library precedence. Keep that library available. Hash and effective mode recorded in request.json; RTM C initializer table roles/order must pass the gate. Golden/replay30-rtm-crt-context. Optional -ToolchainDiagnostics emits installed SP1 CRT member headers/symbols/relocations and nonlinked diagnostic object directives. See notes/re/fsx.exe/crt-library-context.md; table equality is not full CRT-body equality.
+Current CRT library default: -CrtLibrary Auto selects pinned RTM msvcrt.lib for MfcWindows and InstalledSP1 for ConsoleHarness. Explicit -CrtLibrary InstalledSP1 retains the prior control. Compiler/linker and installed MFC/headers remain SP1. RTM is read from the established guest fsx-build share's toolchains/vc80-rtm directory, after explicit MFC library precedence. Keep that library available. Hash and effective mode recorded in request.json; RTM C initializer table roles/order must pass the gate. Golden/replay30-rtm-crt-context. Optional -ToolchainDiagnostics emits installed SP1 CRT member headers/symbols/relocations and nonlinked diagnostic object directives. See notes/re/fsx.exe/crt-library-context.md; table equality is not full CRT-body equality.
 
 MfcWindows builds now additionally gate the complete226-byte CRT pre_c_init body with27 target-validated fields and three dependency checks through scripts/compare-pre-c-init.ps1. comparison.json includes PreCInit; this is a separate CRT library identification, not a change to the18 reconstructed/helper/wrapper count. Baseline30 and application sources unchanged. See notes/re/fsx.exe/pre-c-init.md.
 
@@ -459,7 +459,7 @@ process. Source hashing includes the added diagnostic file. See notes/re/fsx.exe
 and scripts/compare-debug-gap-probe.ps1 for retained results and unresolved cause.
 
 Current FunctionOrder Auto resolves ApplicationPrefix for MfcWindows and Default
-for ConsolePilot. Explicit Default omits /ORDER; FirstThree retains the small
+for ConsoleHarness. Explicit Default omits /ORDER; FirstThree retains the small
 control. function-order-input.h is plain response data, not included C++: .h lets
 the unchanged worker return/hash the actual used file. Mandatory order gate rejects
 LNK4037/4044 and verifies MAP placements. Twelve entries have original relative
@@ -574,6 +574,6 @@ compiled source hashes but fails existing app-initializer mapping, despite
 reducing .data delta to8. It is rejected;41 and GL/GL remain selected.
 inspect-pdb-contributions.ps1 reads paired MSF7/DBI-v60 data with GUID/age and
 public-owner MAP checks. PdbFile can override the input for pair validation;
-a wrong-PDB control rejects. Known pilot globals missing from this table are
+a wrong-PDB control rejects. Known reconstruction globals missing from this table are
 not padding. No original PDB or inferred original section ownership. See
 notes/re/fsx.exe/data-contribution-alignment.md for actual41 gaps and limitations.

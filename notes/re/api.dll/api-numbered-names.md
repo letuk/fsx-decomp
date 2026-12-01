@@ -18,7 +18,7 @@ The two caller-buffer C exports have void decompiler signatures. The
 listings leave EAX intact after the call to `200fb1ab` and therefore
 supersede those signatures for the reconstructed return contract. Original
 formatter arguments are EDI output, EAX capacity and stack varargs. The
-pilot uses an ordinary variadic source interface. Statuses are zero,
+reconstruction uses an ordinary variadic source interface. Statuses are zero,
 0x80070057 for invalid capacity, and 0x8007007a for truncation. The prefix
 and formatting argument handling continues through the original CRT API.
 
@@ -53,7 +53,7 @@ The ledger grows to 5069 complete code bytes and 288 metadata bytes, with
 123 partial Initialize bytes tracked separately. The allocated helper emits
 211/313 native/original bytes. The two buffer wrappers emit 38/38 and
 42/42 but differ outside relocation fields. The original wrappers' custom
-formatter argument storage is still distinct from the pilot source
+formatter argument storage is still distinct from the reconstruction source
 interface. No additional size trials, linking or runtime test were done.
 The next nearby independent package is the dialog registry and message
 dispatch around `2013246b` and `20132546`.
@@ -70,7 +70,7 @@ The documented mismatch remains valid for the regular C++ source.
 Run from the project root:
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-numbered-name-abi-20261115-001 -FactoryObject -SourcePass -NumberedNameAbiProbe
+./scripts/matching/start-api-window.ps1 -RunId api-numbered-name-abi-20261115-001 -FactoryObject -SourcePass -NumberedNameAbiProbe
 node scripts/compare-api-numbered-name-abi.cjs vm-share/modules/api/runs/api-numbered-name-abi-20261115-001
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-numbered-name-abi-20261115-001
 ```
@@ -101,7 +101,7 @@ the four-byte operand at offset 0x34. Both PE import tables identify that
 operand as `msvcr80.dll!_vsnprintf`.
 
 The archived EXE experiment in `vm-share/modules/fsx/archive/08-four-matches` was
-rechecked with `scripts/compare-formatter-pilot.ps1`. It reproduces the
+rechecked with `scripts/compare-string-format.ps1`. It reproduces the
 same 92-byte body with one validated IAT mapping from the VC8 Platform SDK
 `StringCchPrintfA`, `_STRSAFE_USE_SECURE_CRT=0` and /GL plus /LTCG.
 This also reproduces the EDI/EAX calling convention from ordinary C++
@@ -129,7 +129,7 @@ and compiled source hash checks. Linked PE SHA256 is
 Replay:
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-numbered-name-sdk-ltcg-20261115-003 -NumberedNameSdkProbe -WholeProgram
+./scripts/matching/start-api-window.ps1 -RunId api-numbered-name-sdk-ltcg-20261115-003 -NumberedNameSdkProbe -WholeProgram
 node scripts/compare-api-numbered-name-sdk.cjs vm-share/modules/api/runs/api-numbered-name-sdk-ltcg-20261115-003
 ```
 
@@ -166,10 +166,10 @@ The copy helper's PE imports are _getmbcp, _ismbblead and lstrcpynA.
 Its C++ probe implementation models these branches and remains provisional.
 
 VC8 /GL and /LTCG automatically inline both
-`AllocatePrivateHeapMemoryPilot` and `AppendResolvedPathPilot`. The
+`AllocatePrivateHeapMemory` and `AppendResolvedPath`. The
 /GL- control retains both calls and emits 173 bytes. The first LTCG
 run, `api-allocated-name-ltcg-20261115-001`, emits 315 bytes and also
-changes the CopyResolvedPathPilot parameter convention despite noinline.
+changes the CopyResolvedPath parameter convention despite noinline.
 Run `api-allocated-name-ltcg-20261115-002` compiles the copy boundary
 with /GL- and restores the stack argument calls. The resulting wrapper
 is 314 bytes versus 313 in the original. The 60-byte range
@@ -190,7 +190,7 @@ both listings and marks 206 diagnostic. No runtime verification.
 Ghidra was read-only with save state unverified.
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-allocated-name-ltcg-20261115-003 -NumberedNameSdkProbe -AllocatedNameSdkProbe -WholeProgram
+./scripts/matching/start-api-window.ps1 -RunId api-allocated-name-ltcg-20261115-003 -NumberedNameSdkProbe -AllocatedNameSdkProbe -WholeProgram
 node scripts/compare-api-numbered-name-sdk.cjs vm-share/modules/api/runs/api-allocated-name-ltcg-20261115-003 vm-share/modules/api/runs/api-allocated-name-control-20261115-001
 ```
 
@@ -231,7 +231,7 @@ Both dashboard entries are diagnostic. Runtime testing remains open.
 Ghidra was read-only and save state unverified.
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-allocated-name-integrated-20261115-002 -NumberedNameSdkProbe -AllocatedNameSdkProbe -WholeProgram
+./scripts/matching/start-api-window.ps1 -RunId api-allocated-name-integrated-20261115-002 -NumberedNameSdkProbe -AllocatedNameSdkProbe -WholeProgram
 node scripts/compare-api-numbered-name-sdk.cjs vm-share/modules/api/runs/api-allocated-name-integrated-20261115-002 vm-share/modules/api/runs/api-allocated-name-control-20261115-001
 ```
 
@@ -298,7 +298,7 @@ The three existing linked matches and twenty COFF regressions passed.
 Ghidra was read-only, with save state unverified. The probe was not run.
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-multibyte-crt-20261115-003 -MultibyteCrtProbe
+./scripts/matching/start-api-window.ps1 -RunId api-multibyte-crt-20261115-003 -MultibyteCrtProbe
 node scripts/compare-api-multibyte-crt.cjs vm-share/modules/api/runs/api-multibyte-crt-20261115-003 artifacts/api.dll/api-copy-static-crt-comparison-replay.json
 ```
 
@@ -574,7 +574,7 @@ Replay using `-StringExportsProbe` and `-StringCopyVariant` with
 
 ### NUL exit sharing on SP1 (2026-11-15)
 
-Live verified in `api.dll:20137e17` (`CopyResolvedPathPilot` is
+Live verified in `api.dll:20137e17` (`CopyResolvedPath` is
 the reconstructed name). NUL in the trail-byte path flows from
 `20137e85` to the final zero store at `20137e89`. NUL in the
 single-byte loop path branches from `20137e9d` to the same exit.
@@ -667,7 +667,7 @@ Replay with `-StringExportsProbe -StringCopyVariant SharedZeroReturn`.
 ### Combined capacity and NUL exits on SP1 (2026-11-15)
 
 Live verified in `api.dll:20137e17` (reconstructed
-`CopyResolvedPathPilot`). All three probes below retain the shared
+`CopyResolvedPath`). All three probes below retain the shared
 zero-capacity return and put the destination in EDI and source in ESI
 as in the original. The complete 42-byte entry and single-byte path
 through RET 0x0c now match after mapping the verified _getmbcp and
@@ -703,7 +703,7 @@ Replay with `-StringExportsProbe` and `-StringCopyVariant`
 ### Trail pointer timing and capacity parameter on SP1 (2026-11-15)
 
 Live verified in `api.dll:20137e17` (reconstructed
-`CopyResolvedPathPilot`), the original starts the multibyte count
+`CopyResolvedPath`), the original starts the multibyte count
 with SUB EBX,1 at `20137e49`. The 175-byte delayed-advance control
 uses ADD EBX,-1 at rebuilt `200e1033`.
 

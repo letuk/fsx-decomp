@@ -134,7 +134,7 @@ The application and filter first vtable slots retain imported runtime-class
 getters: MFC80.DLL!#3333 maps to CWinApp::GetRuntimeClass; #3169 maps to
 CCmdTarget::GetRuntimeClass. Original and rebuilt import identities agree.
 Thus these observed dispatch paths use inherited MFC runtime-class facilities;
-no custom metadata structure is inferred from reconstructed pilot names. This
+no custom metadata structure is inferred from reconstructed reconstruction names. This
 is separate from C++ RTTI disabled in the preceding experiment and does not
 inventory runtime-class records residing inside MFC80.DLL.
 

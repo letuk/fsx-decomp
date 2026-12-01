@@ -74,7 +74,7 @@ verify(rebuilt, relocations);
 const mutated = Buffer.from(rebuilt);
 mutated[32] = 0x14;
 assert.throws(() => verify(mutated, relocations));
-assert.throws(() => verify(rebuilt, [relocations[0], {...relocations[1], symbol: '_FormatBoundedTextPilot'}]));
+assert.throws(() => verify(rebuilt, [relocations[0], {...relocations[1], symbol: '_FormatBoundedText'}]));
 
 const report = {
     module: 'api.dll', entry: entry.toString(16), ordinal, symbol, bodyBytes: size,

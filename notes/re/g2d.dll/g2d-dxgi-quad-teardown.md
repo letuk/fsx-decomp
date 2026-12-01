@@ -11,7 +11,7 @@ listings and 287 bytes match the pinned PE SHA256
 | 2067ec80 | Quad table 2066f51c slot +4 targets the standalone deleting wrapper. Calls 2067e7e0 and frees the receiver only when stack flag bit zero is set. |
 | 2067e7e0 | Installs table 2066850c, releases the nonnull GPU buffer at +0x38 via COM slot +8, installs base table 20668de0 and destroys the name at +8. The payload pointers receive no frees. |
 
-The pilot routes replacement of the window shared-state holder through
+The reconstruction routes replacement of the window shared-state holder through
 the local deleting wrapper at reference count zero. The original uses
 virtual dispatch there. The inline constant uses the destructor alone.
 The standalone deleting wrapper has a compiled source entry and its

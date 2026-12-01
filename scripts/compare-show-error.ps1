@@ -1,9 +1,9 @@
 param([string]$BuildDirectory="$PSScriptRoot\..\vm-share\modules\fsx\archive\41-rtm-mfc-support")
 $ErrorActionPreference='Stop'
 $original="$PSScriptRoot\..\original\fsx.exe"
-$pilot=Join-Path $BuildDirectory 'fsx.exe'
+$rebuilt=Join-Path $BuildDirectory 'fsx.exe'
 . "$PSScriptRoot\lib\pe-image.ps1"
-$pilotImageBase=(Open-PE $pilot).Base
+$rebuiltImageBase=(Open-PE $rebuilt).Base
 $mapText=Get-Content (Join-Path $BuildDirectory 'fsx.map') -Raw
 $listing=Get-Content (Join-Path $BuildDirectory 'disassembly.txt') -Raw
 function Read-Bytes([string]$Path,[uint32]$Rva,[int]$Length){
@@ -31,7 +31,7 @@ if(!$returns.Count -or [Convert]::ToUInt32($returns[-1].Groups[1].Value,16)+3 -n
     throw 'Rebuilt callback does not end at the expected 437-byte boundary'
 }
 $a=Read-Bytes $original 0x1d30 437
-$b=Read-Bytes $pilot ($entry-$pilotImageBase) 437
+$b=Read-Bytes $rebuilt ($entry-$rebuiltImageBase) 437
 $n=[byte[]]$b.Clone()
 # Offset, original target, reference kind, rebuilt target symbol.
 $fields=@(
@@ -42,7 +42,7 @@ $fields=@(
     @(0xb7,0x01001600,'copy',''),
     @(0xc3,0x01001384,'string',''),
     @(0xd4,0x01001590,'relative','?StringCchPrintfA@@YAJPADIPBDZZ'),
-    @(0xe4,0x01004384,'absolute','?pfnGetApplication@@3P6APAVApplicationPilot@@XZA'),
+    @(0xe4,0x01004384,'absolute','?pfnGetApplication@@3P6APAVApplication@@XZA'),
     @(0x103,0x0100121c,'absolute','__imp__GetLastActivePopup@4'),
     @(0x139,0x010020b0,'relative','?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ'),
     @(0x159,0x01001220,'absolute','__imp__MessageBoxIndirectA@4'),
@@ -64,7 +64,7 @@ foreach($field in $fields){
     if($kind -eq 'string'){
         $expected=[Text.Encoding]::ASCII.GetBytes("Error ID = %d`r`n%s"+[char]0)
         $sa=Read-Bytes $original ($at-0x01000000) $expected.Length
-        $sb=Read-Bytes $pilot ($bt-$pilotImageBase) $expected.Length
+        $sb=Read-Bytes $rebuilt ($bt-$rebuiltImageBase) $expected.Length
         if([Convert]::ToBase64String($sa) -ne [Convert]::ToBase64String($expected) -or [Convert]::ToBase64String($sb) -ne [Convert]::ToBase64String($expected)){throw 'Fallback string mismatch'}
     }else{
         if($kind -eq 'copy'){
@@ -72,7 +72,7 @@ foreach($field in $fields){
             if(-not $m.Success){throw 'Copy target missing'}
             $expectedTarget=[Convert]::ToUInt32($m.Groups[1].Value,16)
         }else{$expectedTarget=Symbol $field[3]}
-        if($bt -ne $expectedTarget){throw "Pilot target mismatch at $o"}
+        if($bt -ne $expectedTarget){throw "Rebuilt target mismatch at $o"}
     }
     $validated += [pscustomobject]@{Offset=$o;OriginalTarget=('{0:x8}' -f $at);RebuiltTarget=('{0:x8}' -f $bt);Kind=$kind;Symbol=$field[3]}
     [Array]::Copy($a,$o,$n,$o,4)
@@ -80,8 +80,8 @@ foreach($field in $fields){
 $remaining=@(for($i=0;$i -lt 437;$i++){if($a[$i] -ne $n[$i]){$i}})
 [pscustomobject]@{
     OriginalSHA256=(Get-FileHash $original -Algorithm SHA256).Hash
-    PilotSHA256=(Get-FileHash $pilot -Algorithm SHA256).Hash
-    OriginalVA='01001d30';PilotVA=('{0:X8}' -f $entry);Length=437
+    RebuiltSHA256=(Get-FileHash $rebuilt -Algorithm SHA256).Hash
+    OriginalVA='01001d30';RebuiltVA=('{0:X8}' -f $entry);Length=437
     VerifiedAddressFields=$fields.Count;RemainingDifferingOffsets=$remaining
     Fields=$validated;RawDifferingBytes=@(for($i=0;$i -lt 437;$i++){if($a[$i] -ne $b[$i]){$i}}).Count
     AddressNormalizedExactMatch=($remaining.Count -eq 0)

@@ -22,10 +22,10 @@ export, imports, seed, protected descriptors and shutdown entry.
 
 ## Source and verification
 
-src/api-pilot/addon_trust.cpp connects both XML paths to the decision
+src/api/addon_trust.cpp connects both XML paths to the decision
 body, DLL launch-marker key resolution and trust clearing. The
-profile read reuses ReadSelectedConfigurationIntPilot. Reset and
-writes reuse WriteConfigurationIntPilot and the existing default
+profile read reuses ReadSelectedConfigurationInt. Reset and
+writes reuse WriteConfigurationInt and the existing default
 profile storage. The source uses the existing resolver and resource
 allocator. The ordinary hash models a complete 20-byte digest and
 keeps the observed GetLastError gate. The protected key path and

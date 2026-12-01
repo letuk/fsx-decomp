@@ -6,7 +6,7 @@ const { parseNativeCoff } = require('./lib/coff.cjs');
 const { readPE32Imports } = require('./lib/pe-imports.cjs');
 
 const run = process.argv[2];
-assert(run, 'Pass a SimScheduler pilot run directory');
+assert(run, 'Pass a SimScheduler reconstruction run directory');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const pe = fs.readFileSync(path.join(__dirname, '../original/simscheduler.dll'));
 const originalSHA256 = sha(pe);

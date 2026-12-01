@@ -25,7 +25,7 @@ preparation effects are outside this G2D package.
 
 ## Source and verification
 
-src/g2d-pilot/controller_transition.cpp contains the four source
+src/g2d/controller_transition.cpp contains the four source
 targets and shared initialization, completion and finalization
 logic. It uses compile-time checks for the backend field offsets,
 keeps the G2D and API sources separate, and retains the original

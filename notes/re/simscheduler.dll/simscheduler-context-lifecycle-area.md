@@ -396,7 +396,7 @@ its current save state was not verified.
 Reproduce the combined build from the project root with a fresh run ID:
 
 ```powershell
-./scripts/matching/start-simscheduler-pilot.ps1 -RunId simscheduler-constructor-<unique-id> -ContextConstructorLtcg Frame -BorrowedContextStorage -EarlyContextName -ContextContainerInit
+./scripts/matching/start-simscheduler.ps1 -RunId simscheduler-constructor-<unique-id> -ContextConstructorLtcg Frame -BorrowedContextStorage -EarlyContextName -ContextContainerInit
 ```
 
 - [Live Ghidra constructor, factory and cleanup listings](../../../artifacts/simscheduler.dll/context-constructor-ownership-ghidra.json)
@@ -492,7 +492,7 @@ The internal caller run supersedes the inlined entry as the displayed
 diagnostic. Instructions still differ in the ranges beginning at
 `0x20cc27ce` and `0x20cc2857` (33 and 16 bytes, respectively).
 The reconstructed `SchedulerContext::SchedulerContext` is the linked
-comparison entry. The standard pilot still exposes its existing
+comparison entry. The standard reconstruction still exposes its existing
 `ConstructSchedulerContext` wrapper. The direct export, scalar state,
 and fast FP variants are retained as build snapshots. The comparison
 scope is linked code and verified targets, with no runtime execution.
@@ -501,7 +501,7 @@ Ghidra was read-only and the current save state was not verified.
 Reproduce with a fresh run ID:
 
 ```powershell
-./scripts/matching/start-simscheduler-pilot.ps1 -RunId simscheduler-constructor-<unique-id> -ContextConstructorLtcg Frame -BorrowedContextStorage -EarlyContextName -ContextContainerInit -InternalContextConstructor
+./scripts/matching/start-simscheduler.ps1 -RunId simscheduler-constructor-<unique-id> -ContextConstructorLtcg Frame -BorrowedContextStorage -EarlyContextName -ContextContainerInit -InternalContextConstructor
 ```
 
 - [Live Ghidra constructor and factory](../../../artifacts/simscheduler.dll/context-internal-constructor-ghidra.json)

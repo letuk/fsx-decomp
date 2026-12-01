@@ -46,7 +46,7 @@ stride, sort-order pointer and record-array pointer at relative offsets
 embeds a key index at +4. An 8-byte key record contains two borrowed pointers.
 Teardown at `201435c1` frees each section's two arrays, then the outer index
 arrays, path and shared contents. This refines the prior allocation-only
-field names in the pilot.
+field names in the reconstruction.
 
 ## Five-entry cache and query callers
 
@@ -56,7 +56,7 @@ is case-sensitive and null denotes an empty request string for this check.
 Null selects the default configuration path at `2020d248`. A nonnull path
 is resolved twice with the same selector if the first call succeeds. The
 first failure still falls through to the cache with a potentially unwritten
-stack buffer. The pilot carries this failure output as unspecified.
+stack buffer. The reconstruction carries this failure output as unspecified.
 
 The five parser slots at `2020deec` compare resolved paths with
 `_mbsicmp`. A hit moves its entry to the front. A miss uses the first

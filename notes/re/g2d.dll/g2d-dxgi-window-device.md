@@ -15,7 +15,7 @@ import reads confirmed the two Interlocked functions.
 | 20692610, 20692660 | The holder assignments increment the source count and decrement the old count, then call the old object's slot zero with 1 when its count reaches zero. Reference count offsets are +4 for the first helper and +0x2c for the second. |
 | 20691100 | ESI supplies an eight-word mode destination and the stack supplies the window. Queries output +0x100 through COM slot +0x1c. A negative HRESULT returns -1. Success writes desktop width and height from rectangle differences, sets format 0x1c, clears four words and leaves destination word zero intact. Returns zero. This supersedes the decompiler's void signature. |
 
-The source bodies in src/g2d-pilot/dxgi_window_device.h are called by
+The source bodies in src/g2d/dxgi_window_device.h are called by
 the DXGI initializer. They use explicit source signatures for the
 original register interfaces. Resource creation, mode lookup at
 20697080 and final import binding remain boundaries.

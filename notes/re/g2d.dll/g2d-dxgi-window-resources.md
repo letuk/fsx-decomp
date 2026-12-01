@@ -14,7 +14,7 @@ instructions. IAT 20661450 resolves to api.dll ordinal 231.
 | 2067e8d0 | Clears +0x84 through +0xa0, borrows entries 0, 1 and 3 from the device shader catalogue and stores them at +0x10, +0x14 and +0x18. Initializes the quad constant via 2068d460 using the device at window +0x104, then binds it to entry 1 via 2067fad0. Propagates a failed constant initialization, returns -1 on failed binding, and sets byte +0xc on success. |
 | 206d8de5, 206d7541, 2067e6a4 | Each replacement retains the new holder before releasing the old one. Reaching zero invokes slot zero on the old holder with deletion argument 1. The two shader-related initialization calls happen after the new holder is published. Failure therefore leaves it in the destination slot. |
 
-src/g2d-pilot/dxgi_window_resources.h connects the three factory paths
+src/g2d/dxgi_window_resources.h connects the three factory paths
 to the existing reference-count helper. It reconstructs both window
 holder shells and keeps catalogue construction, shader initialization,
 constant buffer internals and registry cleanup as explicit boundaries.

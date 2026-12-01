@@ -19,7 +19,7 @@ The retained Ghidra decompilation reports void for both initialization
 targets. The original EAX epilogues and the controller's result checks
 supersede that interpretation.
 
-src/g2d-pilot/window_initialization.h connects both backend loops to
+src/g2d/window_initialization.h connects both backend loops to
 the reconstructed status, capability and initialization flow. The
 source uses explicit interfaces for device and swap-chain prerequisites,
 driver queries, mode enumeration and DXGI scoring. The D3D9 source

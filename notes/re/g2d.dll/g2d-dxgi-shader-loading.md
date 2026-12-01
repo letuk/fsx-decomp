@@ -12,7 +12,7 @@ The caller FUN_206d7940 branches on the returned EAX at both call sites.
 | 20680710 | Called with the collection address in EAX and separate key/value arguments on the stack. Copies a string and four DWORDs after the key in a 0x48-byte entry. The source retains a call boundary for the collection implementation and uses a source-level signature. |
 | 2066f790, 2066f7c0, 2066f7f0 | PE table entries at +4 point to 206800b0, 20680100 and 20680150. Entries at +0x2c point to 206d6200, 206d62c0 and 206d6380, which construct the prefixes vs, gs and ps. The next package starts at the +4 targets. |
 
-The source connects both routines in src/g2d-pilot/dxgi_shader_loading.h.
+The source connects both routines in src/g2d/dxgi_shader_loading.h.
 It uses a temporary vector for the macro array instead of the original
 api.dll ordinal 106/108 allocation pair and scope-bound release for the
 two temporary D3D interfaces. The profile table, final D3DX bindings

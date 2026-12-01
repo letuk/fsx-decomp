@@ -42,7 +42,7 @@ actions. Placement into the final CRT startup order remains a linker task.
 
 The getter unwind actions201ed460/201ed414 clear guard bit0. Constructor
 action201ed43d and destructor action201ed3c0 dispatch the registry unlink
-path. Scoped C++ cleanup now describes those actions. The fixed pilot
+path. Scoped C++ cleanup now describes those actions. The fixed reconstruction
 compiler profile emits no corresponding getter or owner unwind handlers.
 Original exception behavior therefore remains outside the verified build.
 

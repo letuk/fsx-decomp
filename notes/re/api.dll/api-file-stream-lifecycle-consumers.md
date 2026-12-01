@@ -31,7 +31,7 @@ Original PE and live verified:
   This proves a decrement/zero-test in this shutdown path. A full reference
   ownership model for the count remains open.
 
-The pilot defines zero-initialized stream-cache head and lock storage, an
+The reconstruction defines zero-initialized stream-cache head and lock storage, an
 explicit registration body and a lock callback. The existing Shutdown
 wrapper now calls a source body that reproduces the common continuation and
 heap tail. The earlier window-dependent prefix and three subsystem calls

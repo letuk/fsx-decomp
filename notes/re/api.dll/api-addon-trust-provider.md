@@ -25,7 +25,7 @@ offset against the VC8 SDK headers.
 
 ## Source and verification
 
-src/api-pilot/addon_trust_provider.cpp implements binding, verification,
+src/api/addon_trust_provider.cpp implements binding, verification,
 classification, callback registration and release. Ordinal 305 uses
 these bodies, and the ordinary trust-key hash now shares the context
 owned by provider shutdown. Group-6 registration reuses the existing
@@ -50,7 +50,7 @@ Suggested Ghidra names, unapplied. At 20123536, param_2 →
 applyPolicyFlags and param_3 → interactive, based on the policy
 save/restore and UI/slot selection. At 20123694, local_c →
 signerClass based on the four return values. The observed controller
-DWORD +0x4c currently appears as closeField4c in the pilot.
+DWORD +0x4c currently appears as closeField4c in the reconstruction.
 modalDepth is provisional pending the complete target and caller review.
 
 Next package starts at the main-window modal entry/exit pair

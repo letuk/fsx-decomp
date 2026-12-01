@@ -1,5 +1,5 @@
 param([Parameter(Mandatory)][string]$BuildDirectory,
-      [Parameter(Mandatory)][ValidateSet('ConsolePilot','MfcWindows')][string]$BuildProfile,
+      [Parameter(Mandatory)][ValidateSet('ConsoleHarness','MfcWindows')][string]$BuildProfile,
       [uint32]$ExpectedImageBase=0,
       [ValidateSet('Any','Default','Original')][string]$ExpectedStackMode='Any')
 $ErrorActionPreference='Stop'
@@ -31,7 +31,7 @@ if($BuildProfile -eq 'MfcWindows'){
   (($map -match ($winMainPattern+'writable-appmodul\.obj\s*$')) -and
    (Test-Path -LiteralPath $appmodul) -and
    (Get-FileHash -LiteralPath $appmodul).Hash -ceq 'FFE820D4AEACDCD7DE4566C32F46AF0ECCA5045EB58E03DF03D188671B16FAC7')) 'WinMain is not supplied by the expected MFC startup object'
- Require ($map -notmatch '(?m)^\s*\S+\s+(_main|\?CopyErrorText_Pilot[^\s]*|\?RunFormatterPilot[^\s]*|\?g_pilot[^\s]*)\s+') 'Synthetic console/helper symbol still linked'
+ Require ($map -notmatch '(?m)^\s*\S+\s+(_main|\?CopyErrorText[^\s]*|\?RunFormatter[^\s]*|\?g_(windows5[12]Result|copyStatus|formatStatus|formatMessage)[^\s]*)\s+') 'Synthetic console/helper symbol still linked'
 }else{
  Require ($new.Subsystem -eq 3) 'Expected console subsystem'
  Require ($new.Entry -eq (Symbol '_mainCRTStartup')) 'Unexpected console CRT entry point'

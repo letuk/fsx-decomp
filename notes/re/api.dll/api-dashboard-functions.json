@@ -1,7 +1,7 @@
 [
   {
     "entry": "20162571",
-    "name": "MappedFileOwnerPilot::Close",
+    "name": "MappedFileOwner::Close",
     "ghidraName": "FUN_20162571",
     "group": "Mapped file and interface cleanup",
     "description": "Closes the mapping handle, then releases the mapped view.",
@@ -49,9 +49,9 @@
     ],
     "bytes": 21,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 414,
-      "symbol": "MappedFileOwnerPilot::Close"
+      "symbol": "MappedFileOwner::Close"
     },
     "comparison": {
       "status": "Normalized",
@@ -59,7 +59,7 @@
       "scope": "Complete 21-byte x86 COFF body. Direct branch targets verified. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-cleanup-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-cleanup-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Close@MappedFileOwnerPilot@@QAEXXZ",
+      "symbol": "?Close@MappedFileOwner@@QAEXXZ",
       "leftHex": "8bff568bf18d4e04e8efe9ffff8bce5ee966ecffff",
       "rightHex": "8bff568bf18d4e04e8000000008bce5ee900000000",
       "mappedOffsets": [
@@ -70,7 +70,7 @@
   },
   {
     "entry": "20162fd5",
-    "name": "InterfacePointerOwnerPilot::ReleaseIfPresent",
+    "name": "InterfacePointerOwner::ReleaseIfPresent",
     "ghidraName": "FUN_20162fd5",
     "group": "Mapped file and interface cleanup",
     "description": "Releases the held interface reference when the passed owner is nonnull.",
@@ -123,9 +123,9 @@
     ],
     "bytes": 21,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 421,
-      "symbol": "InterfacePointerOwnerPilot::ReleaseIfPresent"
+      "symbol": "InterfacePointerOwner::ReleaseIfPresent"
     },
     "comparison": {
       "status": "Normalized",
@@ -133,7 +133,7 @@
       "scope": "Complete 21-byte x86 COFF body. Direct branch targets verified. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-cleanup-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-cleanup-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?ReleaseIfPresent@InterfacePointerOwnerPilot@@SGXPAV1@@Z",
+      "symbol": "?ReleaseIfPresent@InterfacePointerOwner@@SGXPAV1@@Z",
       "leftHex": "8bff558bec8b4d0885c97405e81de2ffff5dc20400",
       "rightHex": "8bff558bec8b4d0885c97405e8000000005dc20400",
       "mappedOffsets": [
@@ -143,7 +143,7 @@
   },
   {
     "entry": "20163585",
-    "name": "MappedFileOwnerPilot::CloseIfPresent",
+    "name": "MappedFileOwner::CloseIfPresent",
     "ghidraName": "FUN_20163585",
     "group": "Mapped file and interface cleanup",
     "description": "Closes the mapped file when the passed owner is nonnull.",
@@ -196,9 +196,9 @@
     ],
     "bytes": 21,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 428,
-      "symbol": "MappedFileOwnerPilot::CloseIfPresent"
+      "symbol": "MappedFileOwner::CloseIfPresent"
     },
     "comparison": {
       "status": "Normalized",
@@ -206,7 +206,7 @@
       "scope": "Complete 21-byte x86 COFF body. Direct branch targets verified. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-cleanup-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-cleanup-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?CloseIfPresent@MappedFileOwnerPilot@@SGXPAV1@@Z",
+      "symbol": "?CloseIfPresent@MappedFileOwner@@SGXPAV1@@Z",
       "leftHex": "8bff558bec8b4d0885c97405e8dbefffff5dc20400",
       "rightHex": "8bff558bec8b4d0885c97405e8000000005dc20400",
       "mappedOffsets": [
@@ -216,7 +216,7 @@
   },
   {
     "entry": "20161bdd",
-    "name": "PrivateHeapPointerOwnerPilot::ReplaceThroughOwner",
+    "name": "PrivateHeapPointerOwner::ReplaceThroughOwner",
     "ghidraName": "FUN_20161bdd",
     "group": "Buffer owner forwarding and reset",
     "description": "Forwards the replacement to the private-heap owner and returns the receiver.",
@@ -279,9 +279,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 375,
-      "symbol": "PrivateHeapPointerOwnerPilot::ReplaceThroughOwner"
+      "symbol": "PrivateHeapPointerOwner::ReplaceThroughOwner"
     },
     "comparison": {
       "status": "Normalized",
@@ -289,7 +289,7 @@
       "scope": "Complete 23-byte x86 COFF body with a validated direct call. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-buffer-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-buffer-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?ReplaceThroughOwner@PrivateHeapPointerOwnerPilot@@QAEPAV1@PAX@Z",
+      "symbol": "?ReplaceThroughOwner@PrivateHeapPointerOwner@@QAEPAV1@PAX@Z",
       "leftHex": "8bff558bec56ff75088bf1e847fcffff8bc65e5dc20400",
       "rightHex": "8bff558bec56ff75088bf1e8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -299,7 +299,7 @@
   },
   {
     "entry": "20161bf4",
-    "name": "ProcessHeapBufferOwnerPilot::Reset",
+    "name": "ProcessHeapBufferOwner::Reset",
     "ghidraName": "FUN_20161bf4",
     "group": "Buffer owner forwarding and reset",
     "description": "Releases the process-heap pointer and clears DWORD state at offsets 8 and 4.",
@@ -347,9 +347,9 @@
     ],
     "bytes": 20,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 392,
-      "symbol": "ProcessHeapBufferOwnerPilot::Reset"
+      "symbol": "ProcessHeapBufferOwner::Reset"
     },
     "comparison": {
       "status": "Normalized",
@@ -357,7 +357,7 @@
       "scope": "Complete 20-byte x86 COFF body with a validated direct call. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-buffer-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-buffer-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Reset@ProcessHeapBufferOwnerPilot@@QAEXXZ",
+      "symbol": "?Reset@ProcessHeapBufferOwner@@QAEXXZ",
       "leftHex": "8bff568bf1e849f4ffff83660800836604005ec3",
       "rightHex": "8bff568bf1e80000000083660800836604005ec3",
       "mappedOffsets": [
@@ -367,7 +367,7 @@
   },
   {
     "entry": "20161c5e",
-    "name": "PrefixedBufferOwnerPilot::ReplaceThroughOwner",
+    "name": "PrefixedBufferOwner::ReplaceThroughOwner",
     "ghidraName": "FUN_20161c5e",
     "group": "Buffer owner forwarding and reset",
     "description": "Forwards the replacement to the prefixed-buffer owner and returns the receiver.",
@@ -430,9 +430,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 400,
-      "symbol": "PrefixedBufferOwnerPilot::ReplaceThroughOwner"
+      "symbol": "PrefixedBufferOwner::ReplaceThroughOwner"
     },
     "comparison": {
       "status": "Normalized",
@@ -440,7 +440,7 @@
       "scope": "Complete 23-byte x86 COFF body with a validated direct call. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-buffer-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-buffer-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?ReplaceThroughOwner@PrefixedBufferOwnerPilot@@QAEPAV1@PAX@Z",
+      "symbol": "?ReplaceThroughOwner@PrefixedBufferOwner@@QAEPAV1@PAX@Z",
       "leftHex": "8bff558bec56ff75088bf1e8f4fbffff8bc65e5dc20400",
       "rightHex": "8bff558bec56ff75088bf1e8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -450,7 +450,7 @@
   },
   {
     "entry": "20161d26",
-    "name": "ProcessHeapPointerOwnerPilot::ReplaceAndReturn",
+    "name": "ProcessHeapPointerOwner::ReplaceAndReturn",
     "ghidraName": "FUN_20161d26",
     "group": "Buffer owner forwarding and reset",
     "description": "Updates the process-heap owner and returns the receiver.",
@@ -513,9 +513,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 407,
-      "symbol": "ProcessHeapPointerOwnerPilot::ReplaceAndReturn"
+      "symbol": "ProcessHeapPointerOwner::ReplaceAndReturn"
     },
     "comparison": {
       "status": "Normalized",
@@ -523,7 +523,7 @@
       "scope": "Complete 23-byte x86 COFF body with a validated direct call. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-buffer-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-buffer-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?ReplaceAndReturn@ProcessHeapPointerOwnerPilot@@QAEPAV1@PAX@Z",
+      "symbol": "?ReplaceAndReturn@ProcessHeapPointerOwner@@QAEPAV1@PAX@Z",
       "leftHex": "8bff558bec56ff75088bf1e817fcffff8bc65e5dc20400",
       "rightHex": "8bff558bec56ff75088bf1e8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -533,7 +533,7 @@
   },
   {
     "entry": "20161785",
-    "name": "ActivityCounterPilot::AddActivity",
+    "name": "ActivityCounter::AddActivity",
     "ghidraName": "FUN_20161785",
     "group": "Activity and lock leases",
     "description": "Locks both sections and resets the idle event on the first active user.",
@@ -701,9 +701,9 @@
     ],
     "bytes": 72,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 328,
-      "symbol": "ActivityCounterPilot::AddActivity"
+      "symbol": "ActivityCounter::AddActivity"
     },
     "comparison": {
       "status": "Normalized",
@@ -711,7 +711,7 @@
       "scope": "Complete 72-byte x86 COFF body with 4 validated reference fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-leases-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-leases-20261124-005/worker-output/disassembly.txt",
-      "symbol": "?AddActivity@ActivityCounterPilot@@QAEXXZ",
+      "symbol": "?AddActivity@ActivityCounter@@QAEXXZ",
       "leftHex": "8bff558bec5153568bf1578b3d5c170e208d5e0853ffd78d4620508945fcffd756ff15c4190e2083f8017509ff7604ff1518170e20ff75fc8b3558170e20ffd653ffd65f5e5bc9c3",
       "rightHex": "8bff558bec5153568bf1578b3d000000008d5e0853ffd78d4620508945fcffd756ff150000000083f8017509ff7604ff1500000000ff75fc8b3500000000ffd653ffd65f5e5bc9c3",
       "mappedOffsets": [
@@ -724,7 +724,7 @@
   },
   {
     "entry": "201617cd",
-    "name": "ActivityCounterPilot::RemoveActivity",
+    "name": "ActivityCounter::RemoveActivity",
     "ghidraName": "FUN_201617cd",
     "group": "Activity and lock leases",
     "description": "Decrements under the counter lock and signals the idle event when the count reaches zero.",
@@ -822,9 +822,9 @@
     ],
     "bytes": 46,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 339,
-      "symbol": "ActivityCounterPilot::RemoveActivity"
+      "symbol": "ActivityCounter::RemoveActivity"
     },
     "comparison": {
       "status": "Normalized",
@@ -832,7 +832,7 @@
       "scope": "Complete 46-byte x86 COFF body with 4 validated reference fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-leases-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-leases-20261124-005/worker-output/disassembly.txt",
-      "symbol": "?RemoveActivity@ActivityCounterPilot@@QAEXXZ",
+      "symbol": "?RemoveActivity@ActivityCounter@@QAEXXZ",
       "leftHex": "8bff56578bf18d7e2057ff155c170e2056ff15a4180e2085c07509ff7604ff1564170e2057ff1558170e205f5ec3",
       "rightHex": "8bff56578bf18d7e2057ff150000000056ff150000000085c07509ff7604ff150000000057ff15000000005f5ec3",
       "mappedOffsets": [
@@ -845,7 +845,7 @@
   },
   {
     "entry": "20161c75",
-    "name": "CriticalSectionLeasePilot::Replace",
+    "name": "CriticalSectionLease::Replace",
     "ghidraName": "FUN_20161c75",
     "group": "Activity and lock leases",
     "description": "Releases the old section and acquires the replacement when present.",
@@ -923,9 +923,9 @@
     ],
     "bytes": 32,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 309,
-      "symbol": "CriticalSectionLeasePilot::Replace"
+      "symbol": "CriticalSectionLease::Replace"
     },
     "comparison": {
       "status": "Normalized",
@@ -933,7 +933,7 @@
       "scope": "Complete 32-byte x86 COFF body with 2 validated reference fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-leases-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-leases-20261124-005/worker-output/disassembly.txt",
-      "symbol": "?Replace@CriticalSectionLeasePilot@@QAEXPAUCriticalSectionStoragePilot@@@Z",
+      "symbol": "?Replace@CriticalSectionLease@@QAEXPAUCriticalSectionStorage@@@Z",
       "leftHex": "8bff558bec568bf1e8dbf3ffff8b4d0885c9890e5e7405e870cefeff5dc20400",
       "rightHex": "8bff558bec568bf1e8000000008b4d0885c9890e5e7405e8000000005dc20400",
       "mappedOffsets": [
@@ -944,7 +944,7 @@
   },
   {
     "entry": "20161c95",
-    "name": "ActivityLeasePilot::Release",
+    "name": "ActivityLease::Release",
     "ghidraName": "FUN_20161c95",
     "group": "Activity and lock leases",
     "description": "Removes the activity and clears its counter pointer.",
@@ -1002,9 +1002,9 @@
     ],
     "bytes": 21,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 357,
-      "symbol": "ActivityLeasePilot::Release"
+      "symbol": "ActivityLease::Release"
     },
     "comparison": {
       "status": "Normalized",
@@ -1012,7 +1012,7 @@
       "scope": "Complete 21-byte x86 COFF body with 1 validated reference field. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-leases-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-leases-20261124-005/worker-output/disassembly.txt",
-      "symbol": "?Release@ActivityLeasePilot@@AAEXXZ",
+      "symbol": "?Release@ActivityLease@@AAEXXZ",
       "leftHex": "8bff568bf18b0e85c97408e828fbffff8326005ec3",
       "rightHex": "8bff568bf18b0e85c97408e8000000008326005ec3",
       "mappedOffsets": [
@@ -1022,7 +1022,7 @@
   },
   {
     "entry": "20161caa",
-    "name": "ActivityLeasePilot::Replace",
+    "name": "ActivityLease::Replace",
     "ghidraName": "FUN_20161caa",
     "group": "Activity and lock leases",
     "description": "Releases the current activity and registers on the replacement counter.",
@@ -1100,9 +1100,9 @@
     ],
     "bytes": 32,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 366,
-      "symbol": "ActivityLeasePilot::Replace"
+      "symbol": "ActivityLease::Replace"
     },
     "comparison": {
       "status": "Normalized",
@@ -1110,7 +1110,7 @@
       "scope": "Complete 32-byte x86 COFF body with 2 validated reference fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-leases-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-leases-20261124-005/worker-output/disassembly.txt",
-      "symbol": "?Replace@ActivityLeasePilot@@QAEXPAVActivityCounterPilot@@@Z",
+      "symbol": "?Replace@ActivityLease@@QAEXPAVActivityCounter@@@Z",
       "leftHex": "8bff558bec568bf1e8deffffff8b4d0885c9890e5e7405e8bffaffff5dc20400",
       "rightHex": "8bff558bec568bf1e8000000008b4d0885c9890e5e7405e8000000005dc20400",
       "mappedOffsets": [
@@ -1121,7 +1121,7 @@
   },
   {
     "entry": "2014eb01",
-    "name": "CriticalSectionStoragePilot::EnterWhenIdle",
+    "name": "CriticalSectionStorage::EnterWhenIdle",
     "ghidraName": "FUN_2014eb01",
     "group": "Activity and lock leases",
     "description": "Enters the critical section then waits for the idle event if the active count is positive.",
@@ -1204,9 +1204,9 @@
     ],
     "bytes": 35,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 298,
-      "symbol": "CriticalSectionStoragePilot::EnterWhenIdle"
+      "symbol": "CriticalSectionStorage::EnterWhenIdle"
     },
     "comparison": {
       "status": "Different",
@@ -1214,7 +1214,7 @@
       "scope": "35-byte native x86 COFF diagnostic. Both import fields verified. Four register-selection bytes still differ. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-leases-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-leases-20261124-005/worker-output/disassembly.txt",
-      "symbol": "?EnterWhenIdle@CriticalSectionStoragePilot@@QAEXXZ",
+      "symbol": "?EnterWhenIdle@CriticalSectionStorage@@QAEXXZ",
       "leftHex": "8bff568bf18d460850ff155c170e208b0685c07e0c8b76046aff56ff1574180e205ec3",
       "rightHex": "8bff568bf18d460850ff15000000008b0e85c97e0c8b56046aff52ff15000000005ec3",
       "mappedOffsets": [
@@ -1225,7 +1225,7 @@
   },
   {
     "entry": "20160f45",
-    "name": "FileMappingHandleOwnerPilot::Replace",
+    "name": "FileMappingHandleOwner::Replace",
     "ghidraName": "FUN_20160f45",
     "group": "Pointer owner updates",
     "description": "Closes the current handle, then applies the original predicate before storing the replacement.",
@@ -1318,9 +1318,9 @@
     ],
     "bytes": 40,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 241,
-      "symbol": "FileMappingHandleOwnerPilot::Replace"
+      "symbol": "FileMappingHandleOwner::Replace"
     },
     "comparison": {
       "status": "Normalized",
@@ -1328,7 +1328,7 @@
       "scope": "Complete 40-byte x86 COFF body with 2 validated reference fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-mapping-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-mapping-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Replace@FileMappingHandleOwnerPilot@@AAEXPAX@Z",
+      "symbol": "?Replace@FileMappingHandleOwner@@AAEXPAX@Z",
       "leftHex": "8bff558bec568bf1e81b000000ff7508e8ec2c010084c0740583c8ffeb038b450889065e5dc20400",
       "rightHex": "8bff558bec568bf1e800000000ff7508e80000000084c0740583c8ffeb038b450889065e5dc20400",
       "mappedOffsets": [
@@ -1339,7 +1339,7 @@
   },
   {
     "entry": "20160f6d",
-    "name": "FileMappingHandleOwnerPilot::Close",
+    "name": "FileMappingHandleOwner::Close",
     "ghidraName": "FUN_20160f6d",
     "group": "Pointer owner updates",
     "description": "Checks the current handle, conditionally calls CloseHandle and stores INVALID_HANDLE_VALUE.",
@@ -1422,9 +1422,9 @@
     ],
     "bytes": 31,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 231,
-      "symbol": "FileMappingHandleOwnerPilot::Close"
+      "symbol": "FileMappingHandleOwner::Close"
     },
     "comparison": {
       "status": "Normalized",
@@ -1432,7 +1432,7 @@
       "scope": "Complete 31-byte x86 COFF body with 2 validated reference fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-mapping-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-mapping-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Close@FileMappingHandleOwnerPilot@@AAEXXZ",
+      "symbol": "?Close@FileMappingHandleOwner@@AAEXXZ",
       "leftHex": "8bff56578bf18b3e57e8cb2c010084c0750a57ff156c170e20830eff5f5ec3",
       "rightHex": "8bff56578bf18b3e57e80000000084c0750a57ff1500000000830eff5f5ec3",
       "mappedOffsets": [
@@ -1443,7 +1443,7 @@
   },
   {
     "entry": "20161077",
-    "name": "FileMappingHandleOwnerPilot::ReplaceAndReturn",
+    "name": "FileMappingHandleOwner::ReplaceAndReturn",
     "ghidraName": "FUN_20161077",
     "group": "Pointer owner updates",
     "description": "Calls the handle replacement and returns the receiver.",
@@ -1506,9 +1506,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 248,
-      "symbol": "FileMappingHandleOwnerPilot::ReplaceAndReturn"
+      "symbol": "FileMappingHandleOwner::ReplaceAndReturn"
     },
     "comparison": {
       "status": "Normalized",
@@ -1516,7 +1516,7 @@
       "scope": "Complete 23-byte x86 COFF body with 1 validated reference field. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-mapping-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-mapping-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?ReplaceAndReturn@FileMappingHandleOwnerPilot@@QAEPAV1@PAX@Z",
+      "symbol": "?ReplaceAndReturn@FileMappingHandleOwner@@QAEPAV1@PAX@Z",
       "leftHex": "8bff558bec56ff75088bf1e8befeffff8bc65e5dc20400",
       "rightHex": "8bff558bec56ff75088bf1e8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -1526,7 +1526,7 @@
   },
   {
     "entry": "20161669",
-    "name": "FileMappingHandleOwnerPilot::ReplaceThroughOwner",
+    "name": "FileMappingHandleOwner::ReplaceThroughOwner",
     "ghidraName": "FUN_20161669",
     "group": "Pointer owner updates",
     "description": "Forwards replacement to the handle owner and returns the receiver.",
@@ -1589,9 +1589,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 255,
-      "symbol": "FileMappingHandleOwnerPilot::ReplaceThroughOwner"
+      "symbol": "FileMappingHandleOwner::ReplaceThroughOwner"
     },
     "comparison": {
       "status": "Normalized",
@@ -1599,7 +1599,7 @@
       "scope": "Complete 23-byte x86 COFF body with 1 validated reference field. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-mapping-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-mapping-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?ReplaceThroughOwner@FileMappingHandleOwnerPilot@@QAEPAV1@PAX@Z",
+      "symbol": "?ReplaceThroughOwner@FileMappingHandleOwner@@QAEPAV1@PAX@Z",
       "leftHex": "8bff558bec56ff75088bf1e8fef9ffff8bc65e5dc20400",
       "rightHex": "8bff558bec56ff75088bf1e8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -1609,7 +1609,7 @@
   },
   {
     "entry": "20161680",
-    "name": "FileMappingHandleOwnerPilot::TakeFrom",
+    "name": "FileMappingHandleOwner::TakeFrom",
     "ghidraName": "FUN_20161680",
     "group": "Pointer owner updates",
     "description": "Sets the source handle to INVALID_HANDLE_VALUE and transfers its old value.",
@@ -1692,9 +1692,9 @@
     ],
     "bytes": 31,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 262,
-      "symbol": "FileMappingHandleOwnerPilot::TakeFrom"
+      "symbol": "FileMappingHandleOwner::TakeFrom"
     },
     "comparison": {
       "status": "Normalized",
@@ -1702,7 +1702,7 @@
       "scope": "Complete 31-byte x86 COFF body with 1 validated reference field. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-mapping-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-mapping-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?TakeFrom@FileMappingHandleOwnerPilot@@QAEPAV1@PAV1@@Z",
+      "symbol": "?TakeFrom@FileMappingHandleOwner@@QAEPAV1@PAV1@@Z",
       "leftHex": "8bff558bec8b4508568bf18b088308ff518bcee8adf8ffff8bc65e5dc20400",
       "rightHex": "8bff558bec8b4508568bf18b088308ff518bcee8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -1712,7 +1712,7 @@
   },
   {
     "entry": "20161964",
-    "name": "MappedFileOwnerPilot::TakeFrom",
+    "name": "MappedFileOwner::TakeFrom",
     "ghidraName": "FUN_20161964",
     "group": "Pointer owner updates",
     "description": "Transfers the mapped view first and then its associated handle.",
@@ -1810,9 +1810,9 @@
     ],
     "bytes": 38,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 282,
-      "symbol": "MappedFileOwnerPilot::TakeFrom"
+      "symbol": "MappedFileOwner::TakeFrom"
     },
     "comparison": {
       "status": "Normalized",
@@ -1820,7 +1820,7 @@
       "scope": "Complete 38-byte x86 COFF body with 2 validated reference fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-mapping-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-mapping-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?TakeFrom@MappedFileOwnerPilot@@QAEPAV1@PAV1@@Z",
+      "symbol": "?TakeFrom@MappedFileOwner@@QAEPAV1@PAV1@@Z",
       "leftHex": "8bff558bec56578b7d08578bf1e8baf8ffff83c704578d4e04e8fefcffff5f8bc65e5dc20400",
       "rightHex": "8bff558bec56578b7d08578bf1e80000000083c704578d4e04e8000000005f8bc65e5dc20400",
       "mappedOffsets": [
@@ -1831,7 +1831,7 @@
   },
   {
     "entry": "20161e65",
-    "name": "TransferMappedFilePilot",
+    "name": "TransferMappedFile",
     "ghidraName": "FUN_20161e65",
     "group": "Pointer owner updates",
     "description": "Calls the paired transfer and returns S_OK.",
@@ -1884,9 +1884,9 @@
     ],
     "bytes": 22,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 290,
-      "symbol": "TransferMappedFilePilot"
+      "symbol": "TransferMappedFile"
     },
     "comparison": {
       "status": "Normalized",
@@ -1894,7 +1894,7 @@
       "scope": "Complete 22-byte x86 COFF body with 1 validated reference field. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-mapping-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-mapping-20261124-001/worker-output/disassembly.txt",
-      "symbol": "_TransferMappedFilePilot@8",
+      "symbol": "_TransferMappedFile@8",
       "leftHex": "8bff558becff750c8b4d08e8effaffff33c05dc20800",
       "rightHex": "8bff558becff750c8b4d08e80000000033c05dc20800",
       "mappedOffsets": [
@@ -1904,7 +1904,7 @@
   },
   {
     "entry": "20161219",
-    "name": "MappedViewOwnerPilot::Replace",
+    "name": "MappedViewOwner::Replace",
     "ghidraName": "FUN_20161219",
     "group": "Pointer owner updates",
     "description": "Unmaps the old view and stores the replacement.",
@@ -1967,9 +1967,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 135,
-      "symbol": "MappedViewOwnerPilot::Replace"
+      "symbol": "MappedViewOwner::Replace"
     },
     "comparison": {
       "status": "Normalized",
@@ -1977,7 +1977,7 @@
       "scope": "Complete 23-byte x86 COFF body with one validated REL32 to 0x201611ec. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-adapters-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-adapters-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Replace@MappedViewOwnerPilot@@QAEXPBX@Z",
+      "symbol": "?Replace@MappedViewOwner@@QAEXPBX@Z",
       "leftHex": "8bff558bec568bf1e8c6ffffff8b450889065e5dc20400",
       "rightHex": "8bff558bec568bf1e8000000008b450889065e5dc20400",
       "mappedOffsets": [
@@ -1987,7 +1987,7 @@
   },
   {
     "entry": "20161230",
-    "name": "MappedViewOwnerPilot::TakeFrom",
+    "name": "MappedViewOwner::TakeFrom",
     "ghidraName": "FUN_20161230",
     "group": "Pointer owner updates",
     "description": "Clears the source view slot and transfers the pointer to the receiver.",
@@ -2070,9 +2070,9 @@
     ],
     "bytes": 31,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 142,
-      "symbol": "MappedViewOwnerPilot::TakeFrom"
+      "symbol": "MappedViewOwner::TakeFrom"
     },
     "comparison": {
       "status": "Normalized",
@@ -2080,7 +2080,7 @@
       "scope": "Complete 31-byte x86 COFF body with one validated REL32 to 0x20161219. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-adapters-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-adapters-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?TakeFrom@MappedViewOwnerPilot@@QAEPAV1@PAPBX@Z",
+      "symbol": "?TakeFrom@MappedViewOwner@@QAEPAV1@PAPBX@Z",
       "leftHex": "8bff558bec8b4508568bf18b08832000518bcee8d1ffffff8bc65e5dc20400",
       "rightHex": "8bff558bec8b4508568bf18b08832000518bcee8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -2090,7 +2090,7 @@
   },
   {
     "entry": "2016124f",
-    "name": "ShareReferenceCounterPilot",
+    "name": "ShareReferenceCounter",
     "ghidraName": "FUN_2016124f",
     "group": "Pointer owner updates",
     "description": "Stores the counter pointer and increments the counter atomically.",
@@ -2148,9 +2148,9 @@
     ],
     "bytes": 24,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 151,
-      "symbol": "ShareReferenceCounterPilot"
+      "symbol": "ShareReferenceCounter"
     },
     "comparison": {
       "status": "Normalized",
@@ -2158,7 +2158,7 @@
       "scope": "Complete 24-byte x86 COFF body with one validated DIR32 to kernel32.dll!InterlockedIncrement. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-adapters-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-adapters-20261124-001/worker-output/disassembly.txt",
-      "symbol": "_ShareReferenceCounterPilot@8",
+      "symbol": "_ShareReferenceCounter@8",
       "leftHex": "8bff558bec8b45088b4d0c508901ff15c4190e205dc20800",
       "rightHex": "8bff558bec8b45088b4d0c508901ff15000000005dc20800",
       "mappedOffsets": [
@@ -2168,7 +2168,7 @@
   },
   {
     "entry": "20161047",
-    "name": "ProcessHeapPointerOwnerPilot::Release",
+    "name": "ProcessHeapPointerOwner::Release",
     "ghidraName": "FUN_20161047",
     "group": "Pointer owner updates",
     "description": "Frees the current process-heap pointer and clears the slot.",
@@ -2231,9 +2231,9 @@
     ],
     "bytes": 22,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 169,
-      "symbol": "ProcessHeapPointerOwnerPilot::Release"
+      "symbol": "ProcessHeapPointerOwner::Release"
     },
     "comparison": {
       "status": "Normalized",
@@ -2241,7 +2241,7 @@
       "scope": "Complete 22-byte x86 COFF body with one validated REL32 to 0x2014e75f. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-adapters-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-adapters-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Release@ProcessHeapPointerOwnerPilot@@AAEXXZ",
+      "symbol": "?Release@ProcessHeapPointerOwner@@AAEXXZ",
       "leftHex": "8bff568bf18b0685c0740950e807d7feff8326005ec3",
       "rightHex": "8bff568bf18b0685c0740950e8000000008326005ec3",
       "mappedOffsets": [
@@ -2251,7 +2251,7 @@
   },
   {
     "entry": "2016105d",
-    "name": "CriticalSectionLeasePilot::Release",
+    "name": "CriticalSectionLease::Release",
     "ghidraName": "FUN_2016105d",
     "group": "Pointer owner updates",
     "description": "Leaves the critical section at offset 8 and clears the stored record pointer.",
@@ -2319,9 +2319,9 @@
     ],
     "bytes": 26,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 202,
-      "symbol": "CriticalSectionLeasePilot::Release"
+      "symbol": "CriticalSectionLease::Release"
     },
     "comparison": {
       "status": "Normalized",
@@ -2329,7 +2329,7 @@
       "scope": "Complete 26-byte x86 COFF body with one validated DIR32 to kernel32.dll!LeaveCriticalSection. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-adapters-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-adapters-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Release@CriticalSectionLeasePilot@@QAEXXZ",
+      "symbol": "?Release@CriticalSectionLease@@QAEXXZ",
       "leftHex": "8bff568bf18b0685c0740d83c00850ff1558170e208326005ec3",
       "rightHex": "8bff568bf18b0685c0740d83c00850ff15000000008326005ec3",
       "mappedOffsets": [
@@ -2339,7 +2339,7 @@
   },
   {
     "entry": "20161937",
-    "name": "TransferInterfacePointerPilot",
+    "name": "TransferInterfacePointer",
     "ghidraName": "FUN_20161937",
     "group": "Pointer owner updates",
     "description": "Transfers the interface pointer into its owner and returns S_OK.",
@@ -2392,9 +2392,9 @@
     ],
     "bytes": 22,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 211,
-      "symbol": "TransferInterfacePointerPilot"
+      "symbol": "TransferInterfacePointer"
     },
     "comparison": {
       "status": "Normalized",
@@ -2402,7 +2402,7 @@
       "scope": "Complete 22-byte x86 COFF body with one validated REL32 to 0x20161815. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-adapters-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-adapters-20261124-001/worker-output/disassembly.txt",
-      "symbol": "_TransferInterfacePointerPilot@8",
+      "symbol": "_TransferInterfacePointer@8",
       "leftHex": "8bff558becff750c8b4d08e8cefeffff33c05dc20800",
       "rightHex": "8bff558becff750c8b4d08e80000000033c05dc20800",
       "mappedOffsets": [
@@ -2412,7 +2412,7 @@
   },
   {
     "entry": "2016194d",
-    "name": "ProcessHeapPointerOwnerPilot::Replace",
+    "name": "ProcessHeapPointerOwner::Replace",
     "ghidraName": "FUN_2016194d",
     "group": "Pointer owner updates",
     "description": "Releases the old process-heap pointer and stores the replacement.",
@@ -2475,9 +2475,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 178,
-      "symbol": "ProcessHeapPointerOwnerPilot::Replace"
+      "symbol": "ProcessHeapPointerOwner::Replace"
     },
     "comparison": {
       "status": "Normalized",
@@ -2485,7 +2485,7 @@
       "scope": "Complete 23-byte x86 COFF body with one validated REL32 to 0x20161047. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-adapters-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-adapters-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Replace@ProcessHeapPointerOwnerPilot@@QAEXPAX@Z",
+      "symbol": "?Replace@ProcessHeapPointerOwner@@QAEXPAX@Z",
       "leftHex": "8bff558bec568bf1e8edf6ffff8b450889065e5dc20400",
       "rightHex": "8bff558bec568bf1e8000000008b450889065e5dc20400",
       "mappedOffsets": [
@@ -2495,7 +2495,7 @@
   },
   {
     "entry": "200f40a9",
-    "name": "FreeOwnedPrivateHeapPointerPilot",
+    "name": "FreeOwnedPrivateHeapPointer",
     "ghidraName": "FUN_200f40a9",
     "group": "Heap storage",
     "description": "Frees a nonnull allocation using the private heap and flags zero.",
@@ -2568,9 +2568,9 @@
     ],
     "bytes": 29,
     "source": {
-      "file": "src/api-pilot/heap_release.cpp",
+      "file": "src/api/heap_release.cpp",
       "line": 4,
-      "symbol": "FreeOwnedPrivateHeapPointerPilot"
+      "symbol": "FreeOwnedPrivateHeapPointer"
     },
     "comparison": {
       "status": "Normalized",
@@ -2578,7 +2578,7 @@
       "scope": "Complete 29-byte x86 COFF body with 2 verified relocation fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-heap-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-heap-20261124-002/worker-output/disassembly.txt",
-      "symbol": "_FreeOwnedPrivateHeapPointerPilot",
+      "symbol": "_FreeOwnedPrivateHeapPointer",
       "leftHex": "8bff558bec8b450885c0740f50a150e020206a0050ff15a0190e205dc3",
       "rightHex": "8bff558bec8b450885c0740f50a1000000006a0050ff15000000005dc3",
       "mappedOffsets": [
@@ -2589,7 +2589,7 @@
   },
   {
     "entry": "20150c15",
-    "name": "FreePrefixedBufferStoragePilot",
+    "name": "FreePrefixedBufferStorage",
     "ghidraName": "FUN_20150c15",
     "group": "Heap storage",
     "description": "Moves back four bytes to the allocation base, frees it and returns S_OK.",
@@ -2657,9 +2657,9 @@
     ],
     "bytes": 27,
     "source": {
-      "file": "src/api-pilot/heap_release.cpp",
+      "file": "src/api/heap_release.cpp",
       "line": 24,
-      "symbol": "FreePrefixedBufferStoragePilot"
+      "symbol": "FreePrefixedBufferStorage"
     },
     "comparison": {
       "status": "Normalized",
@@ -2667,7 +2667,7 @@
       "scope": "Complete 27-byte x86 COFF body with 1 verified relocation field. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-heap-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-heap-20261124-002/worker-output/disassembly.txt",
-      "symbol": "_FreePrefixedBufferStoragePilot@4",
+      "symbol": "_FreePrefixedBufferStorage@4",
       "leftHex": "8bff558bec8b450885c0740983c0fc50e835dbffff33c05dc20400",
       "rightHex": "8bff558bec8b450885c0740983c0fc50e80000000033c05dc20400",
       "mappedOffsets": [
@@ -2677,7 +2677,7 @@
   },
   {
     "entry": "2014e744",
-    "name": "AllocateProcessHeapStoragePilot",
+    "name": "AllocateProcessHeapStorage",
     "ghidraName": "FUN_2014e744",
     "group": "Heap storage",
     "description": "Allocates storage on the process heap with flags zero.",
@@ -2735,9 +2735,9 @@
     ],
     "bytes": 27,
     "source": {
-      "file": "src/api-pilot/heap_release.cpp",
+      "file": "src/api/heap_release.cpp",
       "line": 12,
-      "symbol": "AllocateProcessHeapStoragePilot"
+      "symbol": "AllocateProcessHeapStorage"
     },
     "comparison": {
       "status": "Normalized",
@@ -2745,7 +2745,7 @@
       "scope": "Complete 27-byte x86 COFF body with 2 verified relocation fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-heap-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-heap-20261124-002/worker-output/disassembly.txt",
-      "symbol": "_AllocateProcessHeapStoragePilot@4",
+      "symbol": "_AllocateProcessHeapStorage@4",
       "leftHex": "8bff558becff75086a00ff1594190e2050ff15a8190e205dc20400",
       "rightHex": "8bff558becff75086a00ff150000000050ff15000000005dc20400",
       "mappedOffsets": [
@@ -2756,7 +2756,7 @@
   },
   {
     "entry": "2014e75f",
-    "name": "FreeProcessHeapStoragePilot",
+    "name": "FreeProcessHeapStorage",
     "ghidraName": "FUN_2014e75f",
     "group": "Heap storage",
     "description": "Frees storage on the process heap with flags zero.",
@@ -2814,9 +2814,9 @@
     ],
     "bytes": 27,
     "source": {
-      "file": "src/api-pilot/heap_release.cpp",
+      "file": "src/api/heap_release.cpp",
       "line": 18,
-      "symbol": "FreeProcessHeapStoragePilot"
+      "symbol": "FreeProcessHeapStorage"
     },
     "comparison": {
       "status": "Normalized",
@@ -2824,7 +2824,7 @@
       "scope": "Complete 27-byte x86 COFF body with 2 verified relocation fields. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-heap-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-heap-20261124-002/worker-output/disassembly.txt",
-      "symbol": "_FreeProcessHeapStoragePilot@4",
+      "symbol": "_FreeProcessHeapStorage@4",
       "leftHex": "8bff558becff75086a00ff1594190e2050ff15a0190e205dc20400",
       "rightHex": "8bff558becff75086a00ff150000000050ff15000000005dc20400",
       "mappedOffsets": [
@@ -2835,7 +2835,7 @@
   },
   {
     "entry": "201611be",
-    "name": "InterfacePointerOwnerPilot::Attach",
+    "name": "InterfacePointerOwner::Attach",
     "ghidraName": "FUN_201611be",
     "group": "Pointer owner updates",
     "description": "Releases the current interface and stores the replacement pointer.",
@@ -2898,9 +2898,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 85,
-      "symbol": "InterfacePointerOwnerPilot::Attach"
+      "symbol": "InterfacePointerOwner::Attach"
     },
     "comparison": {
       "status": "Normalized",
@@ -2908,7 +2908,7 @@
       "scope": "Complete 23-byte x86 COFF body with one validated REL32 to 0x20161203. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-release-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-release-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Attach@InterfacePointerOwnerPilot@@AAEXPAUIUnknown@@@Z",
+      "symbol": "?Attach@InterfacePointerOwner@@AAEXPAUIUnknown@@@Z",
       "leftHex": "8bff558bec568bf1e8380000008b450889065e5dc20400",
       "rightHex": "8bff558bec568bf1e8000000008b450889065e5dc20400",
       "mappedOffsets": [
@@ -2918,7 +2918,7 @@
   },
   {
     "entry": "201611d5",
-    "name": "PrivateHeapPointerOwnerPilot::Replace",
+    "name": "PrivateHeapPointerOwner::Replace",
     "ghidraName": "FUN_201611d5",
     "group": "Pointer owner updates",
     "description": "Releases the prior private-heap allocation and stores the replacement pointer.",
@@ -2981,9 +2981,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 92,
-      "symbol": "PrivateHeapPointerOwnerPilot::Replace"
+      "symbol": "PrivateHeapPointerOwner::Replace"
     },
     "comparison": {
       "status": "Normalized",
@@ -2991,7 +2991,7 @@
       "scope": "Complete 23-byte x86 COFF body with one validated REL32 to 0x20161030. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-release-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-release-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Replace@PrivateHeapPointerOwnerPilot@@AAEXPAX@Z",
+      "symbol": "?Replace@PrivateHeapPointerOwner@@AAEXPAX@Z",
       "leftHex": "8bff558bec568bf1e84efeffff8b450889065e5dc20400",
       "rightHex": "8bff558bec568bf1e8000000008b450889065e5dc20400",
       "mappedOffsets": [
@@ -3001,7 +3001,7 @@
   },
   {
     "entry": "201611ec",
-    "name": "MappedViewOwnerPilot::Release",
+    "name": "MappedViewOwner::Release",
     "ghidraName": "FUN_201611ec",
     "group": "Pointer owner updates",
     "description": "Unmaps the nonnull view and clears its slot.",
@@ -3064,9 +3064,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 99,
-      "symbol": "MappedViewOwnerPilot::Release"
+      "symbol": "MappedViewOwner::Release"
     },
     "comparison": {
       "status": "Normalized",
@@ -3074,7 +3074,7 @@
       "scope": "Complete 23-byte x86 COFF body with one validated DIR32 to kernel32.dll!UnmapViewOfFile. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-release-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-release-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Release@MappedViewOwnerPilot@@QAEXXZ",
+      "symbol": "?Release@MappedViewOwner@@QAEXXZ",
       "leftHex": "8bff568bf18b0685c0740a50ff1534180e208326005ec3",
       "rightHex": "8bff568bf18b0685c0740a50ff15000000008326005ec3",
       "mappedOffsets": [
@@ -3084,7 +3084,7 @@
   },
   {
     "entry": "20161203",
-    "name": "InterfacePointerOwnerPilot::Release",
+    "name": "InterfacePointerOwner::Release",
     "ghidraName": "FUN_20161203",
     "group": "Pointer owner updates",
     "description": "Calls the interface Release slot and clears the stored pointer.",
@@ -3152,9 +3152,9 @@
     ],
     "bytes": 22,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 108,
-      "symbol": "InterfacePointerOwnerPilot::Release"
+      "symbol": "InterfacePointerOwner::Release"
     },
     "comparison": {
       "status": "Exact",
@@ -3162,7 +3162,7 @@
       "scope": "Complete 22-byte x86 COFF body with zero relocations. The interface call uses the original receiver and virtual slot displacement. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-release-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-release-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Release@InterfacePointerOwnerPilot@@AAEXXZ",
+      "symbol": "?Release@InterfacePointerOwner@@AAEXXZ",
       "leftHex": "8bff568bf18b0685c074098b0850ff51088326005ec3",
       "rightHex": "8bff568bf18b0685c074098b0850ff51088326005ec3",
       "mappedOffsets": []
@@ -3170,7 +3170,7 @@
   },
   {
     "entry": "20161030",
-    "name": "PrivateHeapPointerOwnerPilot::Release",
+    "name": "PrivateHeapPointerOwner::Release",
     "ghidraName": "FUN_20161030",
     "group": "Pointer owner updates",
     "description": "Frees the nonnull private-heap pointer and clears the slot.",
@@ -3238,9 +3238,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 117,
-      "symbol": "PrivateHeapPointerOwnerPilot::Release"
+      "symbol": "PrivateHeapPointerOwner::Release"
     },
     "comparison": {
       "status": "Normalized",
@@ -3248,7 +3248,7 @@
       "scope": "Complete 23-byte x86 COFF body with one validated REL32 to 0x200f40a9. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-release-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-release-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Release@PrivateHeapPointerOwnerPilot@@AAEXXZ",
+      "symbol": "?Release@PrivateHeapPointerOwner@@AAEXXZ",
       "leftHex": "8bff568bf18b0685c0740a50e86830f9ff832600595ec3",
       "rightHex": "8bff568bf18b0685c0740a50e800000000832600595ec3",
       "mappedOffsets": [
@@ -3258,7 +3258,7 @@
   },
   {
     "entry": "2015115f",
-    "name": "PrefixedBufferOwnerPilot::Release",
+    "name": "PrefixedBufferOwner::Release",
     "ghidraName": "FUN_2015115f",
     "group": "Pointer owner updates",
     "description": "Releases the nonnull prefixed buffer and clears the slot.",
@@ -3321,9 +3321,9 @@
     ],
     "bytes": 22,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 126,
-      "symbol": "PrefixedBufferOwnerPilot::Release"
+      "symbol": "PrefixedBufferOwner::Release"
     },
     "comparison": {
       "status": "Normalized",
@@ -3331,7 +3331,7 @@
       "scope": "Complete 22-byte x86 COFF body with one validated REL32 to 0x20150c15. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-release-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-release-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Release@PrefixedBufferOwnerPilot@@AAEXXZ",
+      "symbol": "?Release@PrefixedBufferOwner@@AAEXXZ",
       "leftHex": "8bff568bf18b0685c0740950e8a5faffff8326005ec3",
       "rightHex": "8bff568bf18b0685c0740950e8000000008326005ec3",
       "mappedOffsets": [
@@ -3341,7 +3341,7 @@
   },
   {
     "entry": "20161815",
-    "name": "InterfacePointerOwnerPilot::TakeFrom",
+    "name": "InterfacePointerOwner::TakeFrom",
     "ghidraName": "FUN_20161815",
     "group": "Pointer owner updates",
     "description": "Takes the pointer from the source slot and clears that slot before attaching it.",
@@ -3424,9 +3424,9 @@
     ],
     "bytes": 31,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 55,
-      "symbol": "InterfacePointerOwnerPilot::TakeFrom"
+      "symbol": "InterfacePointerOwner::TakeFrom"
     },
     "comparison": {
       "status": "Normalized",
@@ -3434,7 +3434,7 @@
       "scope": "Complete 31-byte x86 COFF body with one validated REL32 to 0x201611be. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-updates-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-updates-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?TakeFrom@InterfacePointerOwnerPilot@@QAEPAV1@PAPAUIUnknown@@@Z",
+      "symbol": "?TakeFrom@InterfacePointerOwner@@QAEPAV1@PAPAUIUnknown@@@Z",
       "leftHex": "8bff558bec8b4508568bf18b08832000518bcee891f9ffff8bc65e5dc20400",
       "rightHex": "8bff558bec8b4508568bf18b08832000518bcee8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -3444,7 +3444,7 @@
   },
   {
     "entry": "20161834",
-    "name": "PrivateHeapPointerOwnerPilot::ReplaceAndReturn",
+    "name": "PrivateHeapPointerOwner::ReplaceAndReturn",
     "ghidraName": "FUN_20161834",
     "group": "Pointer owner updates",
     "description": "Replaces the private-heap pointer and returns the receiver.",
@@ -3507,9 +3507,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 64,
-      "symbol": "PrivateHeapPointerOwnerPilot::ReplaceAndReturn"
+      "symbol": "PrivateHeapPointerOwner::ReplaceAndReturn"
     },
     "comparison": {
       "status": "Normalized",
@@ -3517,7 +3517,7 @@
       "scope": "Complete 23-byte x86 COFF body with one validated REL32 to 0x201611d5. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-updates-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-updates-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?ReplaceAndReturn@PrivateHeapPointerOwnerPilot@@QAEPAV1@PAX@Z",
+      "symbol": "?ReplaceAndReturn@PrivateHeapPointerOwner@@QAEPAV1@PAX@Z",
       "leftHex": "8bff558bec56ff75088bf1e891f9ffff8bc65e5dc20400",
       "rightHex": "8bff558bec56ff75088bf1e8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -3527,7 +3527,7 @@
   },
   {
     "entry": "2016184b",
-    "name": "PrefixedBufferOwnerPilot::Replace",
+    "name": "PrefixedBufferOwner::Replace",
     "ghidraName": "FUN_2016184b",
     "group": "Pointer owner updates",
     "description": "Releases the previous buffer before storing its replacement.",
@@ -3590,9 +3590,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 71,
-      "symbol": "PrefixedBufferOwnerPilot::Replace"
+      "symbol": "PrefixedBufferOwner::Replace"
     },
     "comparison": {
       "status": "Normalized",
@@ -3600,7 +3600,7 @@
       "scope": "Complete 23-byte x86 COFF body with one validated REL32 to 0x2015115f. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-updates-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-updates-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?Replace@PrefixedBufferOwnerPilot@@QAEXPAX@Z",
+      "symbol": "?Replace@PrefixedBufferOwner@@QAEXPAX@Z",
       "leftHex": "8bff558bec568bf1e807f9feff8b450889065e5dc20400",
       "rightHex": "8bff558bec568bf1e8000000008b450889065e5dc20400",
       "mappedOffsets": [
@@ -3610,7 +3610,7 @@
   },
   {
     "entry": "20161862",
-    "name": "PrefixedBufferOwnerPilot::ReplaceAndReturn",
+    "name": "PrefixedBufferOwner::ReplaceAndReturn",
     "ghidraName": "FUN_20161862",
     "group": "Pointer owner updates",
     "description": "Calls the buffer replacement method and returns the receiver.",
@@ -3673,9 +3673,9 @@
     ],
     "bytes": 23,
     "source": {
-      "file": "src/api-pilot/pointer_owner_updates.cpp",
+      "file": "src/api/pointer_owner_updates.cpp",
       "line": 78,
-      "symbol": "PrefixedBufferOwnerPilot::ReplaceAndReturn"
+      "symbol": "PrefixedBufferOwner::ReplaceAndReturn"
     },
     "comparison": {
       "status": "Normalized",
@@ -3683,7 +3683,7 @@
       "scope": "Complete 23-byte x86 COFF body with one validated REL32 to 0x2016184b. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/pointer-owner-updates-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-pointer-owner-updates-20261124-001/worker-output/disassembly.txt",
-      "symbol": "?ReplaceAndReturn@PrefixedBufferOwnerPilot@@QAEPAV1@PAX@Z",
+      "symbol": "?ReplaceAndReturn@PrefixedBufferOwner@@QAEPAV1@PAX@Z",
       "leftHex": "8bff558bec56ff75088bf1e8d9ffffff8bc65e5dc20400",
       "rightHex": "8bff558bec56ff75088bf1e8000000008bc65e5dc20400",
       "mappedOffsets": [
@@ -3781,7 +3781,7 @@
     ],
     "bytes": 30,
     "source": {
-      "file": "src/api-pilot/construction_default_copies.cpp",
+      "file": "src/api/construction_default_copies.cpp",
       "line": 35,
       "symbol": "CopyConstructionDefaults_20161267"
     },
@@ -3889,7 +3889,7 @@
     ],
     "bytes": 30,
     "source": {
-      "file": "src/api-pilot/construction_default_copies.cpp",
+      "file": "src/api/construction_default_copies.cpp",
       "line": 41,
       "symbol": "CopyConstructionDefaults_20161285"
     },
@@ -3997,7 +3997,7 @@
     ],
     "bytes": 30,
     "source": {
-      "file": "src/api-pilot/construction_default_copies.cpp",
+      "file": "src/api/construction_default_copies.cpp",
       "line": 47,
       "symbol": "CopyConstructionDefaults_201612a3"
     },
@@ -4105,7 +4105,7 @@
     ],
     "bytes": 30,
     "source": {
-      "file": "src/api-pilot/construction_default_copies.cpp",
+      "file": "src/api/construction_default_copies.cpp",
       "line": 53,
       "symbol": "CopyConstructionDefaults_201612c1"
     },
@@ -4213,7 +4213,7 @@
     ],
     "bytes": 30,
     "source": {
-      "file": "src/api-pilot/construction_default_copies.cpp",
+      "file": "src/api/construction_default_copies.cpp",
       "line": 59,
       "symbol": "CopyConstructionDefaults_201612df"
     },
@@ -4321,7 +4321,7 @@
     ],
     "bytes": 30,
     "source": {
-      "file": "src/api-pilot/construction_default_copies.cpp",
+      "file": "src/api/construction_default_copies.cpp",
       "line": 65,
       "symbol": "CopyConstructionDefaults_201612fd"
     },
@@ -4429,7 +4429,7 @@
     ],
     "bytes": 30,
     "source": {
-      "file": "src/api-pilot/construction_default_copies.cpp",
+      "file": "src/api/construction_default_copies.cpp",
       "line": 71,
       "symbol": "CopyConstructionDefaults_2016131b"
     },
@@ -4537,7 +4537,7 @@
     ],
     "bytes": 30,
     "source": {
-      "file": "src/api-pilot/construction_default_copies.cpp",
+      "file": "src/api/construction_default_copies.cpp",
       "line": 77,
       "symbol": "CopyConstructionDefaults_20161339"
     },
@@ -4557,7 +4557,7 @@
   },
   {
     "entry": "2016198a",
-    "name": "ConstructionRecordPilot<CopyConstructionDefaults_20161267>::ConstructionRecordPilot",
+    "name": "ConstructionRecord<CopyConstructionDefaults_20161267>::ConstructionRecord",
     "ghidraName": "FUN_2016198a",
     "group": "Construction records",
     "description": "Copies the defaults for this record and initializes the first receiver word to 1.",
@@ -4605,9 +4605,9 @@
     ],
     "bytes": 20,
     "source": {
-      "file": "src/api-pilot/construction_records.cpp",
+      "file": "src/api/construction_records.cpp",
       "line": 26,
-      "symbol": "ConstructionRecordPilot<CopyConstructionDefaults_20161267>::ConstructionRecordPilot"
+      "symbol": "ConstructionRecord<CopyConstructionDefaults_20161267>::ConstructionRecord"
     },
     "comparison": {
       "status": "Normalized",
@@ -4615,7 +4615,7 @@
       "scope": "Complete 20-byte native x86 COFF constructor. The single REL32 references the individually verified copy routine at 0x20161267. Callee source, linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/construction-records-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-construction-records-20261124-001/worker-output/disassembly.txt",
-      "symbol": "??0?$ConstructionRecordPilot@$1?CopyConstructionDefaults_20161267@@YIXPAX@Z@@QAE@XZ",
+      "symbol": "??0?$ConstructionRecord@$1?CopyConstructionDefaults_20161267@@YIXPAX@Z@@QAE@XZ",
       "leftHex": "8bff568bf1e8d3f8ffffc706010000008bc65ec3",
       "rightHex": "8bff568bf1e800000000c706010000008bc65ec3",
       "mappedOffsets": [
@@ -4625,7 +4625,7 @@
   },
   {
     "entry": "2016199e",
-    "name": "ConstructionRecordPilot<CopyConstructionDefaults_20161285>::ConstructionRecordPilot",
+    "name": "ConstructionRecord<CopyConstructionDefaults_20161285>::ConstructionRecord",
     "ghidraName": "FUN_2016199e",
     "group": "Construction records",
     "description": "Copies the defaults for this record and initializes the first receiver word to 1.",
@@ -4673,9 +4673,9 @@
     ],
     "bytes": 20,
     "source": {
-      "file": "src/api-pilot/construction_records.cpp",
+      "file": "src/api/construction_records.cpp",
       "line": 26,
-      "symbol": "ConstructionRecordPilot<CopyConstructionDefaults_20161285>::ConstructionRecordPilot"
+      "symbol": "ConstructionRecord<CopyConstructionDefaults_20161285>::ConstructionRecord"
     },
     "comparison": {
       "status": "Normalized",
@@ -4683,7 +4683,7 @@
       "scope": "Complete 20-byte native x86 COFF constructor. The single REL32 references the individually verified copy routine at 0x20161285. Callee source, linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/construction-records-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-construction-records-20261124-001/worker-output/disassembly.txt",
-      "symbol": "??0?$ConstructionRecordPilot@$1?CopyConstructionDefaults_20161285@@YIXPAX@Z@@QAE@XZ",
+      "symbol": "??0?$ConstructionRecord@$1?CopyConstructionDefaults_20161285@@YIXPAX@Z@@QAE@XZ",
       "leftHex": "8bff568bf1e8ddf8ffffc706010000008bc65ec3",
       "rightHex": "8bff568bf1e800000000c706010000008bc65ec3",
       "mappedOffsets": [
@@ -4693,7 +4693,7 @@
   },
   {
     "entry": "201619b2",
-    "name": "ConstructionRecordPilot<CopyConstructionDefaults_201612a3>::ConstructionRecordPilot",
+    "name": "ConstructionRecord<CopyConstructionDefaults_201612a3>::ConstructionRecord",
     "ghidraName": "FUN_201619b2",
     "group": "Construction records",
     "description": "Copies the defaults for this record and initializes the first receiver word to 1.",
@@ -4741,9 +4741,9 @@
     ],
     "bytes": 20,
     "source": {
-      "file": "src/api-pilot/construction_records.cpp",
+      "file": "src/api/construction_records.cpp",
       "line": 26,
-      "symbol": "ConstructionRecordPilot<CopyConstructionDefaults_201612a3>::ConstructionRecordPilot"
+      "symbol": "ConstructionRecord<CopyConstructionDefaults_201612a3>::ConstructionRecord"
     },
     "comparison": {
       "status": "Normalized",
@@ -4751,7 +4751,7 @@
       "scope": "Complete 20-byte native x86 COFF constructor. The single REL32 references the individually verified copy routine at 0x201612a3. Callee source, linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/construction-records-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-construction-records-20261124-001/worker-output/disassembly.txt",
-      "symbol": "??0?$ConstructionRecordPilot@$1?CopyConstructionDefaults_201612a3@@YIXPAX@Z@@QAE@XZ",
+      "symbol": "??0?$ConstructionRecord@$1?CopyConstructionDefaults_201612a3@@YIXPAX@Z@@QAE@XZ",
       "leftHex": "8bff568bf1e8e7f8ffffc706010000008bc65ec3",
       "rightHex": "8bff568bf1e800000000c706010000008bc65ec3",
       "mappedOffsets": [
@@ -4761,7 +4761,7 @@
   },
   {
     "entry": "201619c6",
-    "name": "ConstructionRecordPilot<CopyConstructionDefaults_201612c1>::ConstructionRecordPilot",
+    "name": "ConstructionRecord<CopyConstructionDefaults_201612c1>::ConstructionRecord",
     "ghidraName": "FUN_201619c6",
     "group": "Construction records",
     "description": "Copies the defaults for this record and initializes the first receiver word to 1.",
@@ -4809,9 +4809,9 @@
     ],
     "bytes": 20,
     "source": {
-      "file": "src/api-pilot/construction_records.cpp",
+      "file": "src/api/construction_records.cpp",
       "line": 26,
-      "symbol": "ConstructionRecordPilot<CopyConstructionDefaults_201612c1>::ConstructionRecordPilot"
+      "symbol": "ConstructionRecord<CopyConstructionDefaults_201612c1>::ConstructionRecord"
     },
     "comparison": {
       "status": "Normalized",
@@ -4819,7 +4819,7 @@
       "scope": "Complete 20-byte native x86 COFF constructor. The single REL32 references the individually verified copy routine at 0x201612c1. Callee source, linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/construction-records-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-construction-records-20261124-001/worker-output/disassembly.txt",
-      "symbol": "??0?$ConstructionRecordPilot@$1?CopyConstructionDefaults_201612c1@@YIXPAX@Z@@QAE@XZ",
+      "symbol": "??0?$ConstructionRecord@$1?CopyConstructionDefaults_201612c1@@YIXPAX@Z@@QAE@XZ",
       "leftHex": "8bff568bf1e8f1f8ffffc706010000008bc65ec3",
       "rightHex": "8bff568bf1e800000000c706010000008bc65ec3",
       "mappedOffsets": [
@@ -4829,7 +4829,7 @@
   },
   {
     "entry": "201619da",
-    "name": "ConstructionRecordPilot<CopyConstructionDefaults_201612df>::ConstructionRecordPilot",
+    "name": "ConstructionRecord<CopyConstructionDefaults_201612df>::ConstructionRecord",
     "ghidraName": "FUN_201619da",
     "group": "Construction records",
     "description": "Copies the defaults for this record and initializes the first receiver word to 1.",
@@ -4877,9 +4877,9 @@
     ],
     "bytes": 20,
     "source": {
-      "file": "src/api-pilot/construction_records.cpp",
+      "file": "src/api/construction_records.cpp",
       "line": 26,
-      "symbol": "ConstructionRecordPilot<CopyConstructionDefaults_201612df>::ConstructionRecordPilot"
+      "symbol": "ConstructionRecord<CopyConstructionDefaults_201612df>::ConstructionRecord"
     },
     "comparison": {
       "status": "Normalized",
@@ -4887,7 +4887,7 @@
       "scope": "Complete 20-byte native x86 COFF constructor. The single REL32 references the individually verified copy routine at 0x201612df. Callee source, linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/construction-records-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-construction-records-20261124-001/worker-output/disassembly.txt",
-      "symbol": "??0?$ConstructionRecordPilot@$1?CopyConstructionDefaults_201612df@@YIXPAX@Z@@QAE@XZ",
+      "symbol": "??0?$ConstructionRecord@$1?CopyConstructionDefaults_201612df@@YIXPAX@Z@@QAE@XZ",
       "leftHex": "8bff568bf1e8fbf8ffffc706010000008bc65ec3",
       "rightHex": "8bff568bf1e800000000c706010000008bc65ec3",
       "mappedOffsets": [
@@ -4897,7 +4897,7 @@
   },
   {
     "entry": "201619ee",
-    "name": "ConstructionRecordPilot<CopyConstructionDefaults_201612fd>::ConstructionRecordPilot",
+    "name": "ConstructionRecord<CopyConstructionDefaults_201612fd>::ConstructionRecord",
     "ghidraName": "FUN_201619ee",
     "group": "Construction records",
     "description": "Copies the defaults for this record and initializes the first receiver word to 1.",
@@ -4945,9 +4945,9 @@
     ],
     "bytes": 20,
     "source": {
-      "file": "src/api-pilot/construction_records.cpp",
+      "file": "src/api/construction_records.cpp",
       "line": 26,
-      "symbol": "ConstructionRecordPilot<CopyConstructionDefaults_201612fd>::ConstructionRecordPilot"
+      "symbol": "ConstructionRecord<CopyConstructionDefaults_201612fd>::ConstructionRecord"
     },
     "comparison": {
       "status": "Normalized",
@@ -4955,7 +4955,7 @@
       "scope": "Complete 20-byte native x86 COFF constructor. The single REL32 references the individually verified copy routine at 0x201612fd. Callee source, linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/construction-records-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-construction-records-20261124-001/worker-output/disassembly.txt",
-      "symbol": "??0?$ConstructionRecordPilot@$1?CopyConstructionDefaults_201612fd@@YIXPAX@Z@@QAE@XZ",
+      "symbol": "??0?$ConstructionRecord@$1?CopyConstructionDefaults_201612fd@@YIXPAX@Z@@QAE@XZ",
       "leftHex": "8bff568bf1e805f9ffffc706010000008bc65ec3",
       "rightHex": "8bff568bf1e800000000c706010000008bc65ec3",
       "mappedOffsets": [
@@ -4965,7 +4965,7 @@
   },
   {
     "entry": "20161a02",
-    "name": "ConstructionRecordPilot<CopyConstructionDefaults_2016131b>::ConstructionRecordPilot",
+    "name": "ConstructionRecord<CopyConstructionDefaults_2016131b>::ConstructionRecord",
     "ghidraName": "FUN_20161a02",
     "group": "Construction records",
     "description": "Copies the defaults for this record and initializes the first receiver word to 1.",
@@ -5013,9 +5013,9 @@
     ],
     "bytes": 20,
     "source": {
-      "file": "src/api-pilot/construction_records.cpp",
+      "file": "src/api/construction_records.cpp",
       "line": 26,
-      "symbol": "ConstructionRecordPilot<CopyConstructionDefaults_2016131b>::ConstructionRecordPilot"
+      "symbol": "ConstructionRecord<CopyConstructionDefaults_2016131b>::ConstructionRecord"
     },
     "comparison": {
       "status": "Normalized",
@@ -5023,7 +5023,7 @@
       "scope": "Complete 20-byte native x86 COFF constructor. The single REL32 references the individually verified copy routine at 0x2016131b. Callee source, linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/construction-records-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-construction-records-20261124-001/worker-output/disassembly.txt",
-      "symbol": "??0?$ConstructionRecordPilot@$1?CopyConstructionDefaults_2016131b@@YIXPAX@Z@@QAE@XZ",
+      "symbol": "??0?$ConstructionRecord@$1?CopyConstructionDefaults_2016131b@@YIXPAX@Z@@QAE@XZ",
       "leftHex": "8bff568bf1e80ff9ffffc706010000008bc65ec3",
       "rightHex": "8bff568bf1e800000000c706010000008bc65ec3",
       "mappedOffsets": [
@@ -5033,7 +5033,7 @@
   },
   {
     "entry": "20161a16",
-    "name": "ConstructionRecordPilot<CopyConstructionDefaults_20161339>::ConstructionRecordPilot",
+    "name": "ConstructionRecord<CopyConstructionDefaults_20161339>::ConstructionRecord",
     "ghidraName": "FUN_20161a16",
     "group": "Construction records",
     "description": "Copies the defaults for this record and initializes the first receiver word to 1.",
@@ -5081,9 +5081,9 @@
     ],
     "bytes": 20,
     "source": {
-      "file": "src/api-pilot/construction_records.cpp",
+      "file": "src/api/construction_records.cpp",
       "line": 26,
-      "symbol": "ConstructionRecordPilot<CopyConstructionDefaults_20161339>::ConstructionRecordPilot"
+      "symbol": "ConstructionRecord<CopyConstructionDefaults_20161339>::ConstructionRecord"
     },
     "comparison": {
       "status": "Normalized",
@@ -5091,7 +5091,7 @@
       "scope": "Complete 20-byte native x86 COFF constructor. The single REL32 references the individually verified copy routine at 0x20161339. Callee source, linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/construction-records-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-construction-records-20261124-001/worker-output/disassembly.txt",
-      "symbol": "??0?$ConstructionRecordPilot@$1?CopyConstructionDefaults_20161339@@YIXPAX@Z@@QAE@XZ",
+      "symbol": "??0?$ConstructionRecord@$1?CopyConstructionDefaults_20161339@@YIXPAX@Z@@QAE@XZ",
       "leftHex": "8bff568bf1e819f9ffffc706010000008bc65ec3",
       "rightHex": "8bff568bf1e800000000c706010000008bc65ec3",
       "mappedOffsets": [
@@ -5101,7 +5101,7 @@
   },
   {
     "entry": "201513ba",
-    "name": "CheckNonnegativeLongPilot",
+    "name": "CheckNonnegativeLong",
     "ghidraName": "FUN_201513ba",
     "group": "Checked arithmetic",
     "description": "Returns an arithmetic overflow HRESULT for a negative signed 32-bit value.",
@@ -5154,7 +5154,7 @@
       ]
     ],
     "source": {
-      "symbol": "CheckNonnegativeLongPilot"
+      "symbol": "CheckNonnegativeLong"
     },
     "comparison": {
       "status": "Exact",
@@ -5162,7 +5162,7 @@
       "scope": "Complete 21-byte native VC8 RTM x86 COFF function body equals the original PE range, with zero relocations. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/check-nonnegative-20261124/comparison.json",
       "listing": "vm-share/modules/api/runs/api-check-nonnegative-20261124-001/worker-output/disassembly.txt",
-      "symbol": "_CheckNonnegativeLongPilot@8",
+      "symbol": "_CheckNonnegativeLong@8",
       "leftHex": "8bff558bec33c03945087d05b8160207805dc20800",
       "rightHex": "8bff558bec33c03945087d05b8160207805dc20800",
       "mappedOffsets": []
@@ -5170,7 +5170,7 @@
   },
   {
     "entry": "20153784",
-    "name": "CompareUnsigned32Pilot",
+    "name": "CompareUnsigned32",
     "ghidraName": "FUN_20153784",
     "group": "Checked arithmetic",
     "description": "Orders two unsigned 32-bit values and returns -1, 0 or 1.",
@@ -5258,7 +5258,7 @@
       ]
     ],
     "source": {
-      "symbol": "CompareUnsigned32Pilot"
+      "symbol": "CompareUnsigned32"
     },
     "comparison": {
       "status": "Different",
@@ -5266,7 +5266,7 @@
       "scope": "33-byte native COFF diagnostic. Ten byte offsets differ in comparison order and register allocation, with zero relocations. The LTCG DLL fragment reproduces the same differences.",
       "evidence": "artifacts/api.dll/compare-unsigned32-20261119/comparison.json",
       "listing": "vm-share/modules/api/runs/api-compare-unsigned32-20261119-006/worker-output/disassembly.txt",
-      "symbol": "_CompareUnsigned32Pilot@8",
+      "symbol": "_CompareUnsigned32@8",
       "leftHex": "8bff558bec8b450c8b008b4d088b093bc81bd2f7da3bc11bc0f7d82bc25dc20800",
       "rightHex": "8bff558bec8b450c8b088b55088b123bca1bc0f7d83bd11bc9f7d92bc15dc20800",
       "mappedOffsets": []
@@ -5274,7 +5274,7 @@
   },
   {
     "entry": "201711d2",
-    "name": "ForwardUnsigned64SubtractionPilot",
+    "name": "ForwardUnsigned64Subtraction",
     "ghidraName": "FUN_201711d2",
     "group": "Checked arithmetic",
     "description": "Forwards the two 64-bit operands and output pointer to the checked subtraction.",
@@ -5337,7 +5337,7 @@
       ]
     ],
     "source": {
-      "symbol": "ForwardUnsigned64SubtractionPilot"
+      "symbol": "ForwardUnsigned64Subtraction"
     },
     "comparison": {
       "status": "Normalized",
@@ -5345,7 +5345,7 @@
       "scope": "Complete 29-byte x86 COFF function body matches after verifying the single REL32 call target at 0x20171131. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/checked-subtract64-forwarder-20261119/comparison.json",
       "listing": "vm-share/modules/api/runs/api-checked-subtract64-forwarder-20261119-001/worker-output/disassembly.txt",
-      "symbol": "_ForwardUnsigned64SubtractionPilot@20",
+      "symbol": "_ForwardUnsigned64Subtraction@20",
       "leftHex": "8bff558becff7518ff7514ff7510ff750cff7508e846ffffff5dc21400",
       "rightHex": "8bff558becff7518ff7514ff7510ff750cff7508e8000000005dc21400",
       "mappedOffsets": [
@@ -5355,7 +5355,7 @@
   },
   {
     "entry": "20171131",
-    "name": "SubtractUnsigned64CheckedPilot",
+    "name": "SubtractUnsigned64Checked",
     "ghidraName": "FUN_20171131",
     "group": "Checked arithmetic",
     "description": "Subtracts two unsigned 64-bit operands and stores the difference only on success.",
@@ -5463,7 +5463,7 @@
       ]
     ],
     "source": {
-      "symbol": "SubtractUnsigned64CheckedPilot"
+      "symbol": "SubtractUnsigned64Checked"
     },
     "comparison": {
       "status": "Exact",
@@ -5471,7 +5471,7 @@
       "scope": "Complete 50-byte x86 COFF function body matches the original PE with zero relocations. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/checked-subtract64-20261119/comparison.json",
       "listing": "vm-share/modules/api/runs/api-checked-subtract64-20261119-001/worker-output/disassembly.txt",
-      "symbol": "_SubtractUnsigned64CheckedPilot@20",
+      "symbol": "_SubtractUnsigned64Checked@20",
       "leftHex": "8bff558bec8b45082b45108b4d0c1b4d143b4d0c771372053b4508770c8b55188902894a0433c0eb05b8160207805dc21400",
       "rightHex": "8bff558bec8b45082b45108b4d0c1b4d143b4d0c771372053b4508770c8b55188902894a0433c0eb05b8160207805dc21400",
       "mappedOffsets": []
@@ -5479,7 +5479,7 @@
   },
   {
     "entry": "2015347a",
-    "name": "SubtractUnsignedCheckedPilot",
+    "name": "SubtractUnsignedChecked",
     "ghidraName": "FUN_2015347a",
     "group": "Checked arithmetic",
     "description": "Subtracts two unsigned 32-bit operands and stores the difference only on success.",
@@ -5557,7 +5557,7 @@
       ]
     ],
     "source": {
-      "symbol": "SubtractUnsignedCheckedPilot"
+      "symbol": "SubtractUnsignedChecked"
     },
     "comparison": {
       "status": "Exact",
@@ -5565,7 +5565,7 @@
       "scope": "Complete 34-byte x86 COFF function body matches the original PE with zero relocations. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/checked-subtract-20261119/comparison.json",
       "listing": "vm-share/modules/api/runs/api-checked-subtract-20261119-001/worker-output/disassembly.txt",
-      "symbol": "_SubtractUnsignedCheckedPilot@12",
+      "symbol": "_SubtractUnsignedChecked@12",
       "leftHex": "8bff558bec8b45082b450c3b450877098b4d10890133c0eb05b8160207805dc20c00",
       "rightHex": "8bff558bec8b45082b450c3b450877098b4d10890133c0eb05b8160207805dc20c00",
       "mappedOffsets": []
@@ -5573,7 +5573,7 @@
   },
   {
     "entry": "2014e674",
-    "name": "AddUnsignedCheckedPilot",
+    "name": "AddUnsignedChecked",
     "ghidraName": "FUN_2014e674",
     "group": "Checked arithmetic",
     "description": "Adds two unsigned 32-bit operands and stores the sum only on success.",
@@ -5656,7 +5656,7 @@
       ]
     ],
     "source": {
-      "symbol": "AddUnsignedCheckedPilot"
+      "symbol": "AddUnsignedChecked"
     },
     "comparison": {
       "status": "Exact",
@@ -5664,7 +5664,7 @@
       "scope": "Complete 35-byte x86 COFF function body matches the original PE with zero relocations. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/checked-add-20261119/comparison.json",
       "listing": "vm-share/modules/api/runs/api-checked-add-20261119-001/worker-output/disassembly.txt",
-      "symbol": "_AddUnsignedCheckedPilot@12",
+      "symbol": "_AddUnsignedChecked@12",
       "leftHex": "8bff558bec8b4d088b450c03c13bc172098b4d10890133c0eb05b8160207805dc20c00",
       "rightHex": "8bff558bec8b4d088b450c03c13bc172098b4d10890133c0eb05b8160207805dc20c00",
       "mappedOffsets": []
@@ -5672,7 +5672,7 @@
   },
   {
     "entry": "20137fd2",
-    "name": "CompareStringsPilot",
+    "name": "CompareStrings",
     "ghidraName": "FUN_20137fd2",
     "group": "String exports",
     "description": "Compares two null-terminated strings as unsigned bytes and returns -1, 0 or 1.",
@@ -5800,7 +5800,7 @@
       ]
     ],
     "source": {
-      "symbol": "CompareStringsPilot",
+      "symbol": "CompareStrings",
       "file": "src/api-experiments/string_compare_probe.cpp",
       "line": 4
     },
@@ -5810,7 +5810,7 @@
       "scope": "Native /O2 COFF and the linked LTCG fragment contain five extra bytes for loop alignment. Complete match remains open.",
       "evidence": "artifacts/api.dll/string-compare-20261119/comparison.json",
       "listing": "vm-share/modules/api/runs/api-string-compare-20261119-001/worker-output/disassembly.txt",
-      "symbol": "_CompareStringsPilot@8",
+      "symbol": "_CompareStrings@8",
       "leftHex": "8bff558bec8b550c8b4d088a013a02751c84c074128a41013a4201751083c10283c20284c075e433c05dc208001bc083d8ff5dc20800",
       "rightHex": "8bff558bec8b550c8b4d08eb038d49008a013a02751c84c074128a41013a4201751083c10283c20284c075e433c05dc208001bc083d8ff5dc20800",
       "mappedOffsets": []
@@ -5818,7 +5818,7 @@
   },
   {
     "entry": "2013bdcc",
-    "name": "GetCallbackArrayRecordPilot",
+    "name": "GetCallbackArrayRecord",
     "ghidraName": "FUN_2013bdcc",
     "group": "Callback array",
     "description": "Returns the record at the requested index or NULL when the index is outside the record count.",
@@ -5901,7 +5901,7 @@
       ]
     ],
     "source": {
-      "symbol": "GetCallbackArrayRecordPilot"
+      "symbol": "GetCallbackArrayRecord"
     },
     "comparison": {
       "status": "Exact",
@@ -5909,7 +5909,7 @@
       "scope": "Complete 34-byte x86 COFF function body for original ordinal 172, with zero relocations. Linked DLL and runtime unverified.",
       "evidence": "artifacts/api.dll/callback-array-record-20261119/comparison.json",
       "listing": "vm-share/modules/api/runs/api-callback-array-record-20261119-001/worker-output/disassembly.txt",
-      "symbol": "_GetCallbackArrayRecordPilot@8",
+      "symbol": "_GetCallbackArrayRecord@8",
       "leftHex": "8bff558bec8b550c8b4d083b11720633c05dc208008b410c0fafc20341185dc20800",
       "rightHex": "8bff558bec8b550c8b4d083b11720633c05dc208008b410c0fafc20341185dc20800",
       "mappedOffsets": []
@@ -6466,7 +6466,7 @@
   },
   {
     "entry": "2013241b",
-    "name": "FormatNumberedNamePilot",
+    "name": "FormatNumberedName",
     "group": "Numbered names",
     "bytes": 38,
     "asm": [
@@ -6647,7 +6647,7 @@
   },
   {
     "entry": "20132441",
-    "name": "FormatDoubleNumberedNamePilot",
+    "name": "FormatDoubleNumberedName",
     "group": "Numbered names",
     "bytes": 42,
     "asm": [
@@ -6848,7 +6848,7 @@
   },
   {
     "entry": "201322e2",
-    "name": "AllocateNumberedNamePilot",
+    "name": "AllocateNumberedName",
     "group": "Numbered names",
     "bytes": 313,
     "asm": [
@@ -7705,7 +7705,7 @@
         [
           "200e112c",
           "8b0d34330e20",
-          "mov         ecx,dword ptr [?g_heapInitializedPilot@@3HA]"
+          "mov         ecx,dword ptr [?g_heapInitialized@@3HA]"
         ],
         [
           "200e1132",
@@ -7730,12 +7730,12 @@
         [
           "200e113c",
           "e87f010000",
-          "call        ?InitializeHeapManagerPilot@@YAHXZ"
+          "call        ?InitializeHeapManager@@YAHXZ"
         ],
         [
           "200e1141",
           "8b1530330e20",
-          "mov         edx,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         edx,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e1147",
@@ -7785,7 +7785,7 @@
         [
           "200e115a",
           "a130330e20",
-          "mov         eax,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         eax,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e115f",
@@ -7825,7 +7825,7 @@
         [
           "200e116b",
           "a13c330e20",
-          "mov         eax,dword ptr [?g_errorResourceInstancePilot@@3PAUHINSTANCE__@@A]"
+          "mov         eax,dword ptr [?g_errorResourceInstance@@3PAUHINSTANCE__@@A]"
         ],
         [
           "200e1170",
@@ -7855,7 +7855,7 @@
         [
           "200e1180",
           "6840330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e1185",
@@ -7885,7 +7885,7 @@
         [
           "200e1192",
           "6840330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e1197",
@@ -7940,7 +7940,7 @@
         [
           "200e11b4",
           "e857020000",
-          "call        _CopyResolvedPathPilot@12"
+          "call        _CopyResolvedPath@12"
         ],
         [
           "200e11b9",
@@ -8045,7 +8045,7 @@
         [
           "200e11e0",
           "e82b020000",
-          "call        _CopyResolvedPathPilot@12"
+          "call        _CopyResolvedPath@12"
         ],
         [
           "200e11e5",
@@ -8098,7 +8098,7 @@
   },
   {
     "entry": "20137e17",
-    "name": "CopyResolvedPathPilot",
+    "name": "CopyResolvedPath",
     "group": "Numbered names",
     "bytes": 169,
     "asm": [
@@ -8880,7 +8880,7 @@
   },
   {
     "entry": "20137ec0",
-    "name": "AppendResolvedPathPilot",
+    "name": "AppendResolvedPath",
     "group": "Numbered names",
     "bytes": 62,
     "asm": [
@@ -9174,7 +9174,7 @@
         [
           "200e10d2",
           "e829ffffff",
-          "call        _CopyResolvedPathPilot@12"
+          "call        _CopyResolvedPath@12"
         ],
         [
           "200e10d7",
@@ -9201,7 +9201,7 @@
   },
   {
     "entry": "20137efe",
-    "name": "DuplicateHeapStringPilot",
+    "name": "DuplicateHeapString",
     "group": "Numbered names",
     "bytes": 178,
     "asm": [
@@ -9663,7 +9663,7 @@
         [
           "200e1224",
           "a134330e20",
-          "mov         eax,dword ptr [?g_heapInitializedPilot@@3HA]"
+          "mov         eax,dword ptr [?g_heapInitialized@@3HA]"
         ],
         [
           "200e1229",
@@ -9678,12 +9678,12 @@
         [
           "200e122d",
           "e88e000000",
-          "call        ?InitializeHeapManagerPilot@@YAHXZ"
+          "call        ?InitializeHeapManager@@YAHXZ"
         ],
         [
           "200e1232",
           "8b0d30330e20",
-          "mov         ecx,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         ecx,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e1238",
@@ -9728,7 +9728,7 @@
         [
           "200e124a",
           "8b1530330e20",
-          "mov         edx,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         edx,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e1250",
@@ -9768,7 +9768,7 @@
         [
           "200e125b",
           "a13c330e20",
-          "mov         eax,dword ptr [?g_errorResourceInstancePilot@@3PAUHINSTANCE__@@A]"
+          "mov         eax,dword ptr [?g_errorResourceInstance@@3PAUHINSTANCE__@@A]"
         ],
         [
           "200e1260",
@@ -9798,7 +9798,7 @@
         [
           "200e1270",
           "6840330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e1275",
@@ -9828,7 +9828,7 @@
         [
           "200e1282",
           "6840330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e1287",
@@ -9915,7 +9915,7 @@
   },
   {
     "entry": "20135dd9",
-    "name": "AllocatePrivateHeapMemoryPilot",
+    "name": "AllocatePrivateHeapMemory",
     "group": "Private heap",
     "bytes": 174,
     "asm": [
@@ -10295,7 +10295,7 @@
         [
           "200e1365",
           "a134330e20",
-          "mov         eax,dword ptr [?g_heapInitializedPilot@@3HA]"
+          "mov         eax,dword ptr [?g_heapInitialized@@3HA]"
         ],
         [
           "200e136a",
@@ -10310,7 +10310,7 @@
         [
           "200e136e",
           "e84dffffff",
-          "call        ?InitializeHeapManagerPilot@@YAHXZ"
+          "call        ?InitializeHeapManager@@YAHXZ"
         ],
         [
           "200e1373",
@@ -10355,7 +10355,7 @@
         [
           "200e1385",
           "8b0d30330e20",
-          "mov         ecx,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         ecx,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e138b",
@@ -10445,7 +10445,7 @@
         [
           "200e13af",
           "a130330e20",
-          "mov         eax,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         eax,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e13b4",
@@ -10490,7 +10490,7 @@
         [
           "200e13c2",
           "a13c330e20",
-          "mov         eax,dword ptr [?g_errorResourceInstancePilot@@3PAUHINSTANCE__@@A]"
+          "mov         eax,dword ptr [?g_errorResourceInstance@@3PAUHINSTANCE__@@A]"
         ],
         [
           "200e13c7",
@@ -10520,7 +10520,7 @@
         [
           "200e13d7",
           "6840330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e13dc",
@@ -10550,7 +10550,7 @@
         [
           "200e13e9",
           "6840330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e13ee",
@@ -10617,7 +10617,7 @@
   },
   {
     "entry": "2013623e",
-    "name": "InitializeHeapManagerPilot",
+    "name": "InitializeHeapManager",
     "group": "Private heap",
     "bytes": 144,
     "asm": [
@@ -10908,7 +10908,7 @@
         [
           "200e12c5",
           "a134330e20",
-          "mov         eax,dword ptr [?g_heapInitializedPilot@@3HA]"
+          "mov         eax,dword ptr [?g_heapInitialized@@3HA]"
         ],
         [
           "200e12ca",
@@ -10983,7 +10983,7 @@
         [
           "200e12ee",
           "a330330e20",
-          "mov         dword ptr [?g_privateHeapPilot@@3PAXA],eax"
+          "mov         dword ptr [?g_privateHeap@@3PAXA],eax"
         ],
         [
           "200e12f3",
@@ -11083,12 +11083,12 @@
         [
           "200e1331",
           "010538330e20",
-          "add         dword ptr [?g_heapInitCallCountPilot@@3HA],eax"
+          "add         dword ptr [?g_heapInitCallCount@@3HA],eax"
         ],
         [
           "200e1337",
           "a334330e20",
-          "mov         dword ptr [?g_heapInitializedPilot@@3HA],eax"
+          "mov         dword ptr [?g_heapInitialized@@3HA],eax"
         ],
         [
           "200e133c",
@@ -11118,7 +11118,7 @@
         [
           "200e1343",
           "830538330e2001",
-          "add         dword ptr [?g_heapInitCallCountPilot@@3HA],1"
+          "add         dword ptr [?g_heapInitCallCount@@3HA],1"
         ],
         [
           "200e134a",
@@ -11145,7 +11145,7 @@
   },
   {
     "entry": "20135e98",
-    "name": "ReallocatePrivateHeapMemoryBoundaryPilot",
+    "name": "ReallocatePrivateHeapMemoryBoundary",
     "group": "Private heap",
     "bytes": 185,
     "asm": [
@@ -11566,7 +11566,7 @@
         [
           "200e14a5",
           "a134330e20",
-          "mov         eax,dword ptr [?g_heapInitializedPilot@@3HA]"
+          "mov         eax,dword ptr [?g_heapInitialized@@3HA]"
         ],
         [
           "200e14aa",
@@ -11581,7 +11581,7 @@
         [
           "200e14ae",
           "e80dfeffff",
-          "call        ?InitializeHeapManagerPilot@@YAHXZ"
+          "call        ?InitializeHeapManager@@YAHXZ"
         ],
         [
           "200e14b3",
@@ -11646,7 +11646,7 @@
         [
           "200e14c8",
           "e883feffff",
-          "call        ?AllocatePrivateHeapMemoryPilot@@YGHHKPAPAXH@Z"
+          "call        ?AllocatePrivateHeapMemory@@YGHHKPAPAXH@Z"
         ],
         [
           "200e14cd",
@@ -11671,7 +11671,7 @@
         [
           "200e14d3",
           "a130330e20",
-          "mov         eax,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         eax,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e14d8",
@@ -11771,7 +11771,7 @@
         [
           "200e14ff",
           "8b0d30330e20",
-          "mov         ecx,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         ecx,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e1505",
@@ -11816,7 +11816,7 @@
         [
           "200e1517",
           "8b153c330e20",
-          "mov         edx,dword ptr [?g_errorResourceInstancePilot@@3PAUHINSTANCE__@@A]"
+          "mov         edx,dword ptr [?g_errorResourceInstance@@3PAUHINSTANCE__@@A]"
         ],
         [
           "200e151d",
@@ -11826,7 +11826,7 @@
         [
           "200e1522",
           "6840330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e1527",
@@ -11856,7 +11856,7 @@
         [
           "200e1533",
           "6840330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e1538",
@@ -11928,7 +11928,7 @@
   },
   {
     "entry": "200f6451",
-    "name": "RegisterCallbackListOwnerBoundaryPilot",
+    "name": "RegisterCallbackListOwnerBoundary",
     "group": "Callback registry",
     "bytes": 318,
     "asm": [
@@ -12509,7 +12509,7 @@
         [
           "200e12d9",
           "a1e0330e20",
-          "mov         eax,dword ptr [?g_heapInitializedPilot@@3HA]"
+          "mov         eax,dword ptr [?g_heapInitialized@@3HA]"
         ],
         [
           "200e12de",
@@ -12524,12 +12524,12 @@
         [
           "200e12e2",
           "e879010000",
-          "call        ?InitializeHeapManagerPilot@@YAHXZ"
+          "call        ?InitializeHeapManager@@YAHXZ"
         ],
         [
           "200e12e7",
           "8b0ddc330e20",
-          "mov         ecx,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         ecx,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e12ed",
@@ -12579,7 +12579,7 @@
         [
           "200e1304",
           "8b15dc330e20",
-          "mov         edx,dword ptr [?g_privateHeapPilot@@3PAXA]"
+          "mov         edx,dword ptr [?g_privateHeap@@3PAXA]"
         ],
         [
           "200e130a",
@@ -12619,7 +12619,7 @@
         [
           "200e131a",
           "a1e8330e20",
-          "mov         eax,dword ptr [?g_errorResourceInstancePilot@@3PAUHINSTANCE__@@A]"
+          "mov         eax,dword ptr [?g_errorResourceInstance@@3PAUHINSTANCE__@@A]"
         ],
         [
           "200e131f",
@@ -12649,7 +12649,7 @@
         [
           "200e132f",
           "68f0330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e1334",
@@ -12679,7 +12679,7 @@
         [
           "200e1341",
           "68f0330e20",
-          "push        offset ?g_heapErrorTextPilot@@3PADA"
+          "push        offset ?g_heapErrorText@@3PADA"
         ],
         [
           "200e1346",
@@ -12804,7 +12804,7 @@
         [
           "200e1395",
           "e8a6020000",
-          "call        ?ReallocatePrivateHeapMemoryBoundaryPilot@@YGHHKPAPAX@Z"
+          "call        ?ReallocatePrivateHeapMemoryBoundary@@YGHHKPAPAX@Z"
         ],
         [
           "200e139a",
@@ -13110,7 +13110,7 @@
         [
           "200e141a",
           "e8a1feffff",
-          "call        ?RegisterCallbackListOwnerBoundaryPilot@@YGHPAPAUCallbackListDataBoundaryPilot@@P6AXKK@ZHKK@Z"
+          "call        ?RegisterCallbackListOwnerBoundary@@YGHPAPAUCallbackListDataBoundary@@P6AXKK@ZHKK@Z"
         ],
         [
           "200e141f",
@@ -13301,7 +13301,7 @@
         [
           "200e144e",
           "e86dfeffff",
-          "call        ?RegisterCallbackListOwnerBoundaryPilot@@YGHPAPAUCallbackListDataBoundaryPilot@@P6AXKK@ZHKK@Z"
+          "call        ?RegisterCallbackListOwnerBoundary@@YGHPAPAUCallbackListDataBoundary@@P6AXKK@ZHKK@Z"
         ],
         [
           "200e1453",

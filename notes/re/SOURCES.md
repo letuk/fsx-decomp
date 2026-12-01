@@ -1176,7 +1176,7 @@ checked. Header DLL regression retains existing21-byte gate. Scoped Ghidra scrip
 pre-edit GZF, separate VTable/target readbacks and saved revision in
 api-lifecycle-matching.md. Earlier char* retained-state statements superseded.
 
-## API first body pilot / EH and lifetime (2026-11-03)
+## API first body reconstruction / EH and lifetime (2026-11-03)
 
 Actual VS2005 SP1 .762 worker DLL builds and byte/MAP/global checks in
 compare-api-window.ps1 establish a complete21-byte normalized body match;
@@ -1519,7 +1519,7 @@ installation, resource rebuild, Ghidra change or candidate runtime execution.
 
 Actual41 PDB/EXE GUID+age pairing, MSF7/DBI-v60 records and20 public-owner MAP
 cross-checks. Wrong-PDB rejection and genuine41/native pairs; contribution table
-omits three known pilot globals, explicitly not classified as padding. LLVM MSF/
+omits three known reconstruction globals, explicitly not classified as padding. LLVM MSF/
 DBI/RawTypes primary references define the reader; Microsoft OPT/LTCG docs only
 background, not evidence of the16-byte cause. Actual same-source native-TU XP
 trial changes two GL compile settings, reduces size delta to8 but fails existing

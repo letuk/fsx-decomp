@@ -7,9 +7,9 @@ assert.equal(hash(p),'9cd195aeada1505f8ca73c6419ab0f03a8e7e7fc08550b754a4cc4030c
 const imports=readPE32Imports(p),pe=p.readUInt32LE(60),opt=pe+24,base=p.readUInt32LE(opt+28),table=opt+p.readUInt16LE(pe+20);
 function bytes(va,n){for(let j=0;j<p.readUInt16LE(pe+6);j++){const s=table+j*40,r=p.readUInt32LE(s+12),size=p.readUInt32LE(s+16);if(va-base>=r&&va-base+n<=r+size)return p.subarray(p.readUInt32LE(s+20)+va-base-r,p.readUInt32LE(s+20)+va-base-r+n);}throw Error('Unmapped');}
 const c=parseNativeCoff(ob),specs=[
- {entry:0x20124356,symbol:'_ReadCabFileMethodPilot@16',size:57,offset:35,target:0x200e18d0,import:'ReadFile',external:'__imp__ReadFile@20'},
- {entry:0x201243c8,symbol:'_SeekCabFileMethodPilot@20',size:64,offset:24,target:0x200e16c8,import:'SetFilePointer',external:'__imp__SetFilePointer@16'},
- {entry:0x20126fc0,symbol:'_SeekCabWrappedMethodPilot@20',size:92}
+ {entry:0x20124356,symbol:'_ReadCabFileMethod@16',size:57,offset:35,target:0x200e18d0,import:'ReadFile',external:'__imp__ReadFile@20'},
+ {entry:0x201243c8,symbol:'_SeekCabFileMethod@20',size:64,offset:24,target:0x200e16c8,import:'SetFilePointer',external:'__imp__SetFilePointer@16'},
+ {entry:0x20126fc0,symbol:'_SeekCabWrappedMethod@20',size:92}
 ];
 const fixed=JSON.parse(fs.readFileSync('scripts/matching/api-source-pass-accepted.json'));
 const rows=specs.map(spec=>{

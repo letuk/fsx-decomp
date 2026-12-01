@@ -36,12 +36,12 @@ for (const [address, name] of [[0x200e1c1c, 'CreateRectRgn'], [0x200e1bb4, 'SetR
 
 const object = fs.readFileSync(run + '/api-factory.obj');
 const coff = parseNativeCoff(object);
-const definition = coff.unique('_AddClipWindowUpdateRectanglePilot@8');
+const definition = coff.unique('_AddClipWindowUpdateRectangle@8');
 const section = coff.sections[definition.section - 1];
 assert.equal(definition.value, 0);
 assert.equal(section.size, size);
 assert(section.flags & 0x20);
-const global = '?g_sharedClipRegionFirstPilot@@3PAUHRGN__@@A';
+const global = '?g_sharedClipRegionFirst@@3PAUHRGN__@@A';
 const storage = coff.unique(global);
 const storageSection = coff.sections[storage.section - 1];
 assert(storageSection.flags & 0x80);

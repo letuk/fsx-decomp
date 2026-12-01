@@ -25,10 +25,10 @@ function originalBytes(address, size) {
 const object = fs.readFileSync(run + '/api-factory.obj');
 const coff = parseNativeCoff(object);
 const target = 0x20130b6b;
-const targetSymbol = '_WriteConfigurationIntPilot@12';
+const targetSymbol = '_WriteConfigurationInt@12';
 const definitions = [
-    {entry: 0x20130cdf, ordinal: 201, symbol: '_WriteConfigurationWordPilot@12'},
-    {entry: 0x20130cfa, ordinal: 203, symbol: '_WriteConfigurationBytePilot@12'}
+    {entry: 0x20130cdf, ordinal: 201, symbol: '_WriteConfigurationWord@12'},
+    {entry: 0x20130cfa, ordinal: 203, symbol: '_WriteConfigurationByte@12'}
 ];
 const exportDirectory = originalBytes(base + pe.readUInt32LE(header + 120), 40);
 const ordinalBase = exportDirectory.readUInt32LE(16);

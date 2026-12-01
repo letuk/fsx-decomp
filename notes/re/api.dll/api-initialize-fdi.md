@@ -29,7 +29,7 @@ or forced-register source is introduced to conceal that mismatch.
 
 ## Four complete FDI adapter matches
 
-Source:src/api-pilot/fdi_stream_callbacks.cpp, compiled through lifecycle.cpp.
+Source:src/api/fdi_stream_callbacks.cpp, compiled through lifecycle.cpp.
 Installed VC8 SDK objidl.h provides IStream method declarations. The observed
 VTable slots+c/+10/+8/+14 match Read/Write/Release/Seek ABI. This is an
 IStream-ABI-compatible handle model; concrete class and COM IID are not proven.
@@ -62,7 +62,7 @@ Stopped this question after the corrected successful second attempt.
 
 ## Initialize source and precise residual
 
-Source:src/api-pilot/initialize_boundary.cpp. Uses actual installed fdi.h macros
+Source:src/api/initialize_boundary.cpp. Uses actual installed fdi.h macros
 for allocator/free/open callback declarations and FDICreate's9-argument contract.
 Six startup-state stores, FDI context/error globals, seven callback identities,
 SEH invocation and conditional registry call are represented with real unresolved

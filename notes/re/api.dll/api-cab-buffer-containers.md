@@ -15,7 +15,7 @@ made no Ghidra edits.
 | `20114798`, `20127fa8`, `2011cbcc`, `20127f43` | Append and insertion clamp the resize request. Insertion shifts the suffix. Original callers proceed after resize failure. The source retains that behavior. |
 | `20118423`, `2011448e` | Typed resize models the 8-byte and 4-byte variants. A positive request uses step rounding or flag-4 doubling. Allocation failure leaves existing storage in place. |
 | `201274a6`, `20127513` | Initialize spin count 100, growth step 5, flags 4 and limit INT_MAX. Teardown drains both collections under the cache lock, then performs the owned-storage fallback and deletes the lock. |
-| `200f2d4c` → `20127d78` | Original table points to a deleting destructor with ECX self and a stack flag. The pilot table represents the same operation with an explicit stack self parameter. |
+| `200f2d4c` → `20127d78` | Original table points to a deleting destructor with ECX self and a stack flag. The reconstruction table represents the same operation with an explicit stack self parameter. |
 | `201ee724` → `201eeeed` | Startup body initializes the cache and registers its cleanup with `_atexit` at `20148c1f`. The original cleanup loads ECX with the singleton and jumps to `20127513`. |
 
 Allocation and return at `20127642` and `2012772b` now use these typed
@@ -53,7 +53,7 @@ remains provisional due to the unwritten path. These are suggestions.
 
 Run `api-cab-buffer-containers-20261109-003` retains the native object
 SHA256 `4E0186F3B211249EA9B94B062E1A243228CE46B5058AA415A9D6DF332C6F4683`.
-The first run failed because the pilot SDK headers hid the spin-count
+The first run failed because the reconstruction SDK headers hid the spin-count
 declaration. The second built with the original import declaration, and the
 third corrected negative resize input handling after checking EBX in the
 original listing. No build varied compiler flags or layout.

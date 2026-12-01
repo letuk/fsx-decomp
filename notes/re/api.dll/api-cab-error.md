@@ -40,7 +40,7 @@ It retains the effective guest command, source snapshot and hashes, worker
 receipt and log, native object, listing and regression results.
 
 ```powershell
-./scripts/matching/start-api-window-pilot.ps1 -RunId api-cab-error-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
+./scripts/matching/start-api-window.ps1 -RunId api-cab-error-UNIQUE-ID -FactoryObject -SourcePass -Vc8Rtm
 node scripts/compare-api-cab-error.cjs vm-share/modules/api/runs/api-cab-error-UNIQUE-ID
 ./scripts/matching/test-api-source-pass.ps1 -BuildDirectory vm-share/modules/api/runs/api-cab-error-UNIQUE-ID
 ```

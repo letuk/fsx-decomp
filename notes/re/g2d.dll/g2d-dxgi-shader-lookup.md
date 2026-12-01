@@ -11,7 +11,7 @@ size getter and table entry match 420 bytes from the pinned PE SHA256
 | 2066f51c, 2067e570 | Quad constant table slot zero reads receiver +0x2c and rounds the value up to a multiple of 16. The observed 0x14-byte payload therefore requests 0x20 bytes for the size check. |
 | 2067e8d0, call at 2067e993 | After constant initialization, looks up GsQuadCb on geometry shader catalogue entry 1. Failure returns -1 before setting the holder's initialized byte. Cross-references show 17 other call sites for 2067fad0. |
 
-The pilot's window shared-state path now calls the reconstructed lookup
+The reconstruction's window shared-state path now calls the reconstructed lookup
 and size check. The source borrows the value for this immediate read
 instead of copying the string and numeric fields into a temporary.
 The other original call sites are outside the reconstructed window path.

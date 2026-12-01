@@ -30,15 +30,15 @@ assert.equal(originalBytes(0x200e1ec4, 4).readUInt32LE(), 0x201ee73a);
 
 const object = fs.readFileSync(run + '/api-factory.obj');
 const coff = parseNativeCoff(object);
-const lock = '_g_fileStreamCacheLockPilot';
-const cleanup = '_DeleteFileStreamCacheLockPilot';
+const lock = '_g_fileStreamCacheLock';
+const cleanup = '_DeleteFileStreamCacheLock';
 const lockStorage = coff.unique(lock);
 assert(lockStorage.section > 0);
 const storageSection = coff.sections[lockStorage.section - 1];
 assert(storageSection.flags & 0x80);
 assert(lockStorage.value + 24 <= storageSection.size);
 const bodies = [
-    {entry: 0x201ee73a, size: 25, symbol: '_RegisterFileStreamCachePilot', fields: [
+    {entry: 0x201ee73a, size: 25, symbol: '_RegisterFileStreamCache', fields: [
         {offset: 3, type: 6, name: lock, target: 0x2020e284},
         {offset: 9, type: 6, name: '__imp__InitializeCriticalSectionAndSpinCount@8', target: 0x200e1760},
         {offset: 14, type: 6, name: cleanup, target: 0x201eef1c},

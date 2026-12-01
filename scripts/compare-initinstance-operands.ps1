@@ -22,8 +22,8 @@ $old=Open-PE "$project\original\fsx.exe";$new=Open-PE "$BuildDirectory\fsx.exe"
 $targets=@{}
 foreach($ref in $refs){$targets[[long][Convert]::ToUInt32($ref.OriginalTarget,16)]=[long][Convert]::ToUInt32($ref.RebuiltTarget,16)}
 $targets[0x01004004L]=[long](Symbol '___security_cookie')
-$targets[0x01004388L]=[long](Symbol '?g_mainWindowPilot@@3VCWnd@@A')
-$targets[0x01004400L]=[long](Symbol '?g_fsxAppPilot@@3VFSXAppPilot@@A')+0x20
+$targets[0x01004388L]=[long](Symbol '?g_mainWindow@@3VCWnd@@A')
+$targets[0x01004400L]=[long](Symbol '?g_fsxApp@@3VFSXApp@@A')+0x20
 $strings=@{0x01001304L='language.dll';0x01001314L='D3DX9_34.DLL';0x01001324L='D3DXCheckVersion';0x01001338L='msxml4.manifest';0x01001348L='API.DLL';0x01001350L='GetApplication';0x01001360L='Unable to install message filter';0x010014c8L=''}
 function Sizes($blocks,[long]$end){
  $all=@($blocks.Instructions|Sort-Object {[Convert]::ToUInt32($_.address,16)});$sizes=@{}

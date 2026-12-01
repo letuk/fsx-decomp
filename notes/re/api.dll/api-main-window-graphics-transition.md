@@ -34,7 +34,7 @@ the observed pair of calls.
 
 ## Source and verification
 
-src/api-pilot/main_window_graphics_transition.cpp connects both messages
+src/api/main_window_graphics_transition.cpp connects both messages
 to the FS98MAIN procedure and reuses modal enter/leave, cursor override
 and clip reordering. The source uses a standard vector for the restored
 HWNDs, keeps the WINDOW snapshot boundary, and models the observed

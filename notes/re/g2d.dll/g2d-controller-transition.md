@@ -27,8 +27,8 @@ that API shutdown path. The API owns the message dispatch.
 
 ## Source and verification
 
-src/g2d-pilot/controller_transition.cpp is compiled on its own as
-a G2D COFF unit. API source stays in src/api-pilot. The new code models
+src/g2d/controller_transition.cpp is compiled on its own as
+a G2D COFF unit. API source stays in src/api. The new code models
 the shared targets, reentry guard, window passes, and fatal report.
 The observed controller prefix uses compile-time offset checks.
 The source uses std::vector for snapshots and replacement HWNDs, a

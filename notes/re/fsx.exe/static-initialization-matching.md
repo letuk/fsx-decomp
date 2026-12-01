@@ -24,8 +24,8 @@ Original CRT startup at 0x01002363 calls _initterm with the range
 |0x0100124c|0|null end sentinel|
 
 Baseline28 already generated matching wrapper bodies, but its XCU entries had
-application before window. Canonical source now declares g_mainWindowPilot before
-g_fsxAppPilot, producing the original order through ordinary C++ global objects.
+application before window. Canonical source now declares g_mainWindow before
+g_fsxApp, producing the original order through ordinary C++ global objects.
 Wrapper addresses alone did not establish this order. The application destructor
 is registered after the window destructor; their relative atexit order is therefore
 application before window. This is a static registration finding, not an executed
@@ -91,7 +91,7 @@ binary merely to hide this difference.
 
 The new gate runs on every MfcWindows build. Explicit target example:
 `./scripts/matching/start-search.ps1 -RunId <unique-id> -Target StaticInitialization -MaxCandidates 1`.
-ConsolePilot remains a separate control profile and cannot claim this target.
+ConsoleHarness remains a separate control profile and cannot claim this target.
 
 Golden baseline: vm-share/modules/fsx/archive/29-static-initialization-matches.
 Final EXE SHA256:

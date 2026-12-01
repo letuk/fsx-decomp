@@ -17,7 +17,7 @@ evidence, sizes, naming suggestions and latest run. This supersedes the prior
 
 Checkpoint recorded 2026-11-07 after an interrupted session. Original api.dll
 SHA256 9CD195AEADA1505F8CA73C6419AB0F03A8E7E7FC08550B754A4CC4030C370003.
-Addresses are original VAs; pilot names and observed types are reconstructed.
+Addresses are original VAs; reconstruction names and observed types are reconstructed.
 
 Live-verified analysis: 20121083 (733 bytes) adds/removes fonts using dynamically
 resolved AddFontResourceExA/RemoveFontResourceExA with private flag 0x10, falling
@@ -30,7 +30,7 @@ register arguments; its storage format is not yet identified.
 Observed state332 contains handle at0, WIN32_FIND_DATAA at4, suffix selector at
 0x144, and flags at0x148. Record300 contains name260, selector at0x104, size
 low/high, writable, and two six-WORD timestamps at0x114/0x120. These are minimum
-observed records, not original class names. SDK assertions validate pilot layouts.
+observed records, not original class names. SDK assertions validate reconstruction layouts.
 
 Close source matches all92 bytes with four mapped references and three rejecting
 controls. Final run: vm-share/modules/api/runs/api-font-resources-20261103-001;

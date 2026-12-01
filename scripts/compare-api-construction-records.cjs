@@ -58,7 +58,7 @@ const rows = defaultWordCounts.map((words, index) => {
 
     const dependency = 'CopyConstructionDefaults_' + targetAddress;
     const symbols = ['YIXPAX', 'YIPAXPAX'].map(signature =>
-        '??0?$ConstructionRecordPilot@$1?' + dependency + '@@' + signature + '@Z@@QAE@XZ'
+        '??0?$ConstructionRecord@$1?' + dependency + '@@' + signature + '@Z@@QAE@XZ'
     ).filter(candidate => coff.byName.has(candidate));
     assert.equal(symbols.length, 1, 'Expected one constructor with a known copy signature');
     const [symbol] = symbols;

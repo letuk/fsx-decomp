@@ -12,7 +12,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const entry = 0x2013bdcc;
 const length = 34;
 const ordinal = 172;
-const symbol = '_GetCallbackArrayRecordPilot@8';
+const symbol = '_GetCallbackArrayRecord@8';
 const evidence = 'artifacts/api.dll/callback-array-record-20261119/ghidra-2013bdcc.json';
 const live = JSON.parse(fs.readFileSync(path.join(root, evidence), 'utf8'));
 assert.equal(live.program, 'api.dll');

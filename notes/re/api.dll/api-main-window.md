@@ -126,7 +126,7 @@ the session module as part of module shutdown.
 ## Main window module shutdown
 
 2026-11-11. The source now implements `2012260f`, called by
-`ShutdownApplicationBodyPilot` before the stream cleanup. The
+`ShutdownApplicationBody` before the stream cleanup. The
 original unhooks `2020d018`, then unregisters FS98MAIN,
 FS98CHILD, FS98SHADOW and FS98DLG3D in that order. FS98FLOAT is
 absent from this sequence. It calls API service cleanup
@@ -153,7 +153,7 @@ was unchanged.
 ## FS98CHILD source:100-byte near match, not accepted
 
 2026-11-11 profile follow-up. The source entry
-`ReadMainWindowStartupProfilePilot` covers `20122332` through the
+`ReadMainWindowStartupProfile` covers `20122332` through the
 transition at `20122412`. The pinned inventory verifies 208
 instruction bytes in this phase. The original IAT identifies
 IsDebuggerPresent and GetPrivateProfileIntA at `200e16b0` and
@@ -182,7 +182,7 @@ remain open. Ghidra was unchanged. The next phase at `20122412`
 starts the monitor geometry and retry loop.
 
 2026-11-11 class registration follow-up. The source entry
-`RegisterStartupWindowClassesPilot` models the class phase at
+`RegisterStartupWindowClasses` models the class phase at
 `201220fc` through the transition at `20122332`. It calls
 FS98MAIN, FS98CHILD, FS98FLOAT, FS98SHADOW and FS98DLG3D in order.
 The first failure stops registration. FS98MAIN reports 0xf002

@@ -14,16 +14,16 @@ and have an empty base-relocation directory.
 
 | Reconstructed function | Getter references in original and rebuilt | Complete linked body |
 | --- | --- | --- |
-| `FSXAppPilot::ExitInstance` at `01001720` | `0100173e` load | 58/58 exact |
-| `FSXAppPilot::InitInstance` at `010019e0` | `01001c03` store, `01001c08` compare, `01001c43` and `01001c82` indirect calls | 769/769 exact |
-| `FSXAppPilot::Run` at `01001d00` | `01001d05` indirect call | 35/35 exact |
+| `FSXApp::ExitInstance` at `01001720` | `0100173e` load | 58/58 exact |
+| `FSXApp::InitInstance` at `010019e0` | `01001c03` store, `01001c08` compare, `01001c43` and `01001c82` indirect calls | 769/769 exact |
+| `FSXApp::Run` at `01001d00` | `01001d05` indirect call | 35/35 exact |
 | `ShowErrorMessage` at `01001d30` | `01001e13` load | 436/437 exact. Original `0F 8C` (JL), rebuilt `0F 88` (JS) at `01001e0d`. Both branch to `01001eca`. |
 
 **Build evidence.** With the prior ATL-first link, import-selection response
 file, PDB path, version resource and BinPlace recipe retained, VC8 RTM
 compiled the installed MFC `nolib.cpp` separately with `/GL /MD /D_AFXDLL`.
 Its local `stdafx.h` includes `windows.h`. LINK received `mfc_nolib.obj`
-immediately after `application_interface_pilot.obj` and used the existing
+immediately after `application_interface.obj` and used the existing
 RTM libraries under `/LTCG /OPT:REF /OPT:ICF`. The MAP places
 `__afxForceSTDAFX` at `01004020`, the MFC application-state flag at
 `0100437c`, `__afxForceEXCLUDE` at `01004380` and the getter at `01004384`.
@@ -192,7 +192,7 @@ Baseline41 PDB SHA256:
 ECD32C7E270B43B05D6DA079E171710E6862D61B8DF4454826EB7076332BE708.
 Its20 reported public writable-data owners match actual MAP owners (including
 the six common allocations owned by the linker), confirming stored module-index
-interpretation. The three pilot getter/window/app symbols have no contribution
+interpretation. The three reconstruction getter/window/app symbols have no contribution
 entry in this PDB table. Their known allocations remain established by the
 existing source/MAP/body ledger; they are not padding merely because this table
 does not report them.
@@ -203,7 +203,7 @@ PDB-reported writable contributions cover913 bytes;287 are not reported:
 |---|---:|---|
 |Rebuilt 0x01004018|8|Zero bytes between recorded CRT initialized data and ATL pointer|
 |Rebuilt 0x01004024|12|Zero bytes between ATL pointer and recorded MFC BSS|
-|Rebuilt 0x0100438D|267|Includes the three known pilot globals; cannot be called a padding span|
+|Rebuilt 0x0100438D|267|Includes the three known reconstruction globals; cannot be called a padding span|
 
 The two small gaps are verified zero in the actual PE. Input sections already
 inspected in the previous milestone have4-byte alignment; their flags alone
@@ -245,7 +245,7 @@ inputs of every library were rebuilt without GL.
 Actual result:
 
 - .data virtual1192 (original1184, difference+8), raw512 retained.
-- Initialized MAP .data length36, BSS begins at40. Pilot globals move before
+- Initialized MAP .data length36, BSS begins at40. Reconstruction globals move before
   library BSS; original counterpart ordering is not recovered.
 - natstart contribution now starts01004010; native source allocations become
   visible in the PDB contribution table. The data layout changes materially.

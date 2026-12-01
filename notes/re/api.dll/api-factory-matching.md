@@ -45,7 +45,7 @@ The source used placement construction then reread its application local.
 Rejected as a full getter match; factory-diagnostic.json preserves this result.
 
 Trial2 assigned placement-new's returned pointer to that local:
-`application = new (application) ApplicationBoundaryPilot;`.
+`application = new (application) ApplicationBoundary;`.
 Prediction: omit exactly that reload and recover the72-byte body/branch offsets.
 Actual run:vm-share/modules/api/runs/api-factory-object-20261103-002.
 api-factory.obj SHA256

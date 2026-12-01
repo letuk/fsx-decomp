@@ -44,7 +44,7 @@ RVA/path-length results. It does not assert full binary equality or execution.
 ## Comparator changes and controls
 
 Four legacy scripts subtracted hardcoded0x00400000 from rebuilt VAs:
-compare-copy-pilot.ps1, compare-formatter-pilot.ps1, compare-version-pilot.ps1 and
+compare-string-copy.ps1, compare-string-format.ps1, compare-version-checks.ps1 and
 compare-show-error.ps1 (including its referenced fallback-string read). They now
 read the actual PE ImageBase via scripts/lib/pe-image.ps1. Body lengths, original
 addresses, required reference targets and normalized fields are unchanged.

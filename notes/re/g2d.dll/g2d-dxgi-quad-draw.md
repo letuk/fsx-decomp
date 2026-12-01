@@ -12,7 +12,7 @@ Public COM slots were checked against Windows SDK 10.0.26100.0 d3d10.h.
 | 2067f500 | Bits 0 through 3 select null-state calls in order to RSSetState, OMSetDepthStencilState, OMSetBlendState and IASetInputLayout. The blend reset passes a null factor pointer and mask 0xffffffff. |
 | 206db4b0 | Live cross-reference from 206db390 to 2067ea50. This higher-level caller still needs source integration. |
 
-The pilot exposes a normal C++ draw interface in place of the original
+The reconstruction exposes a normal C++ draw interface in place of the original
 mixed register/stack convention, uses library byte comparison and
 copies, and groups the repeated shader slot calls into loops. It
 preserves the original snapshot update before Map and the early error

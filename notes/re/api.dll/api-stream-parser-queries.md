@@ -24,7 +24,7 @@ The source names describe reconstructed roles. This slice covers api.dll.
 Assembly corrects the exported C's void return for the section-presence,
 enumeration and scalar-wrapper entries. Each returns its callee's EAX.
 It also confirms that `20130410` receives the path in ECX and the selector
-on the stack. Pilot entry points use explicit stack arguments and preserve
+on the stack. Reconstruction entry points use explicit stack arguments and preserve
 the recorded export stack widths. The native object is a source-integration
 artifact with no finalized export table.
 

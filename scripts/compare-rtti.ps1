@@ -19,7 +19,7 @@ function Type-Names($pe){
  $raw=$pe.Bytes;$header=[BitConverter]::ToInt32($raw,60);$table=$header+24+[BitConverter]::ToUInt16($raw,$header+20)
  for($i=0;$i -lt $pe.Sections.Count;$i++){$section=$table+40*$i;$name=[Text.Encoding]::ASCII.GetString($raw,$section,8).Trim([char]0);if($name -eq '.rsrc'){continue};$s=$pe.Sections[$i];$text=[Text.Encoding]::ASCII.GetString($raw,$s[2],$s[1]);foreach($m in [regex]::Matches($text,'\.\?A[UV][\x21-\x7e]{1,100}\x00')){[pscustomobject]@{VA=('{0:X8}' -f ($pe.Base+$s[0]+$m.Index));Name=$m.Value.TrimEnd([char]0)}}}
 }
-$rows=foreach($pair in @(@('Application',0x01001398,'??_7FSXAppPilot@@6B@'),@('Message filter',0x01001458,'??_7FSXMessageFilterPilot@@6B@'))){
+$rows=foreach($pair in @(@('Application',0x01001398,'??_7FSXApp@@6B@'),@('Message filter',0x01001458,'??_7FSXMessageFilter@@6B@'))){
  $m=[regex]::Match($map,'(?m)^\s*\S+\s+'+[regex]::Escape($pair[2])+'\s+([0-9a-fA-F]{8})\b');if(!$m.Success){throw 'Missing rebuilt vtable'};$vt=[Convert]::ToInt64($m.Groups[1].Value,16)
  [pscustomobject]@{Role=$pair[0];OriginalTable=('{0:X8}' -f $pair[1]);RebuiltTable=('{0:X8}' -f $vt);OriginalPrecedingWord=('{0:X8}' -f (U32 $a ($pair[1]-4)));RebuiltPrecedingWord=('{0:X8}' -f (U32 $b ($vt-4)));OriginalHasLocalCol=(Has-Col $a $pair[1]);RebuiltHasLocalCol=(Has-Col $b $vt)}
 }

@@ -13,7 +13,7 @@ DC means GDI device context. The HDC at `2020d134` is separate from the
 palette cache at `2020e688`. `2012c92c` calls CreateCompatibleDC with null
 when the global is zero and stores the result. This occurs before it
 checks the window's +0x74 key. A null creation result is stored and the
-next registration can retry. The pilot now defines the HDC used by the
+next registration can retry. The reconstruction now defines the HDC used by the
 palette, DC wrappers and bitmap drawing.
 
 For a nonzero window +0x74 key, `2012c92c` looks up the shared surface
@@ -21,7 +21,7 @@ registry at `201f94e0`. The original array starts empty with growth 32
 and stride 64. A new record stores the key at +0, copies eight DWORDs
 from window +0x78 into +4, and initializes an embedded callback array
 at +0x24 with growth 32 and stride 4. The window pointer is appended
-only if absent. The pilot reuses the previously modeled callback-array
+only if absent. The reconstruction reuses the previously modeled callback-array
 append and removal operations and implements the four-byte equality
 lookups directly.
 

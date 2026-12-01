@@ -29,7 +29,7 @@ signed 20a08db8 is at least 11. The MAIN state names are open.
 
 ## Source and verification
 
-src/api-pilot/main_window_modal.cpp adds both bodies, the focus and
+src/api/main_window_modal.cpp adds both bodies, the focus and
 graphics paths, the byte flag getter/setter and the close override
 setter. Interactive verification calls the reconstructed bodies
 directly. The existing dialog-mode setter and refresh visitor are
@@ -46,7 +46,7 @@ The ledger remains 5,263 code bytes and 288 metadata bytes. New body
 matches, complete DLL linking and runtime verification remain open.
 Ghidra stayed read-only and reported changed=false for api.dll.
 
-The pilot renamed closeField4c to modalDepth, closeField50 to
+The reconstruction renamed closeField4c to modalDepth, closeField50 to
 closeOverride and split the former unknown54 into modalSavedFocus
 and an opaque +0x58 DWORD. These are reconstructed field names.
 Suggested Ghidra names, unapplied. At 20125a61, param_1 →
