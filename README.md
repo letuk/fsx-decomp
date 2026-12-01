@@ -61,8 +61,9 @@ the evidence and open questions for `fsx.exe`.
 Modules that have a reccmp target build on the host with Visual C++ 2005 RTM
 (cl 14.00.50727.42) through CMake and Ninja. The build links only the
 reconstructed functions; [reccmp](https://github.com/isledecomp/reccmp) then
-compares every annotated function with the original. Currently `sim1.dll`
-(target `SIM1`) is set up.
+compares every annotated function with the original. Every module with
+reconstructed source has a target: `API`, `FE`, `FSX`, `G2D`, `GPS`, `SIM1` and
+`SIMSCHEDULER`.
 
 Requirements: CMake 3.20 or later, Ninja, [uv](https://docs.astral.sh/uv/),
 the Visual Studio 2005 Professional DVD image at
@@ -98,14 +99,19 @@ tables.
 Annotate source with reccmp markers directly above each definition, such as
 `// FUNCTION: SIM1 0x20c4f620` or `// GLOBAL: SIM1 0x20c7c180`. The target ID
 comes from `reccmp-project.yml`. To add a module, add its target to
-`reccmp-project.yml` and a library target to `CMakeLists.txt` with
-`reccmp_add_target`, then run `scripts/setup-reccmp.ps1` again.
+`reccmp-project.yml` and a `fsx_add_module` call to `CMakeLists.txt`, then
+run `scripts/setup-reccmp.ps1` again.
 
-The sim1 target uses the native COFF profile (`/O2 /Oy- /hotpatch /GS /Zi /Gy
-/GL- /fp:fast /MD`) and links with `/OPT:NOREF`, so functions without callers
-stay in the image. Functions that the original receives in registers through
-whole-program optimization do not match in this profile. The XP worker
-workflow remains the reference for linked and LTCG comparisons.
+Each module target uses the compiler profile of its XP worker builds; see
+`CMakeLists.txt`. All of them link with `/OPT:NOREF`, so functions without
+callers stay in the image. `api`, `g2d` and `simscheduler` still reference
+functions and data that have no source yet. They link with
+`/FORCE:UNRESOLVED`, and those references show up as differences in reccmp.
+Functions that the original receives in registers through whole-program
+optimization do not match in a native COFF profile. The XP worker workflow
+remains the reference for linked and LTCG comparisons. The LTCG probes in
+`src/simscheduler/probes` are not part of the build, so reccmp reports their
+three functions as missing.
 
 LLMs have assisted with analysis, source generation, and comparison tooling.
 Match claims are backed by original listings, recorded builds, and comparator

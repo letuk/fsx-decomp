@@ -1,0 +1,4 @@
+LIBRARY api.dll
+EXPORTS
+    NotifySchedulerApiAttach@0 @103 NONAME
+    NotifySchedulerApiDetach@0 @104 NONAME

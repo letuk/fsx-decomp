@@ -6,7 +6,8 @@ static void ReleaseG2dWindowStateInterface(void* pointer)
     if (pointer) G2dSlot<ReleaseMethod>(pointer, 8)(pointer);
 }
 
-// 2067f3f0. Clear flagged slots before releasing them.
+// Clear flagged slots before releasing them.
+// FUNCTION: G2D 0x2067f3f0
 static void ResetG2dWindowStateEntry(void* entry)
 {
     BYTE& initialized = G2dWindowField<BYTE>(entry, 4);
@@ -22,7 +23,8 @@ static void ResetG2dWindowStateEntry(void* entry)
     initialized = 0;
 }
 
-// 2067f260. Release remaining interfaces in reverse order.
+// Release remaining interfaces in reverse order.
+// FUNCTION: G2D 0x2067f260
 static void DestroyG2dWindowStateEntry(void* entry)
 {
     if (G2dWindowField<BYTE>(entry, 5)) {
@@ -33,7 +35,8 @@ static void DestroyG2dWindowStateEntry(void* entry)
         ReleaseG2dWindowStateInterface(G2dWindowField<void*>(entry, offset));
 }
 
-// 2067e9c0. The eight entries are owned. The catalogue shaders are borrowed.
+// The eight entries are owned. The catalogue shaders are borrowed.
+// FUNCTION: G2D 0x2067e9c0
 static void ResetG2dWindowSharedState(void* holder)
 {
     for (unsigned int i = 0; i < 8; ++i) {

@@ -17,7 +17,8 @@ static void SetG2dClearTargetViews(void* device, UINT count, void* const* color,
     G2dSlot<SetTargetsMethod>(device, 0x60)(device, count, color, depth);
 }
 
-// 206db310. The original receives the target in ESI.
+// The original receives the target in ESI.
+// FUNCTION: G2D 0x206db310
 int FinishG2dRegisteredClearTargetSource(void* target)
 {
     BYTE& active = G2dWindowField<BYTE>(target, 0);
@@ -63,7 +64,8 @@ static __declspec(noinline) bool HasG2dTargetWindow(void* registry, HWND present
     return false;
 }
 
-// 206db1e0. The stack arguments are the presentation window and options.
+// The stack arguments are the presentation window and options.
+// FUNCTION: G2D 0x206db1e0
 static __declspec(noinline) int BindG2dRegisteredClearTarget(void* target, HWND presentation, DWORD options)
 {
     void* window = G2dWindowField<void*>(target, 0x0c);
@@ -108,14 +110,16 @@ static __declspec(noinline) int BindG2dRegisteredClearTarget(void* target, HWND 
     return 0;
 }
 
-// 206d9950. The tree key comparison is unsigned in the original.
+// The tree key comparison is unsigned in the original.
+// FUNCTION: G2D 0x206d9950
 static __declspec(noinline) void* FindG2dRegisteredClearTarget(void* registry, HWND key)
 {
     return FindG2dTargetTreeValue(static_cast<BYTE*>(registry) + 0x40,
                                      reinterpret_cast<ULONG_PTR>(key));
 }
 
-// 206db9b0. Registry +0x4c aliases the host window's +0x15c field.
+// Registry +0x4c aliases the host window's +0x15c field.
+// FUNCTION: G2D 0x206db9b0
 int SelectG2dRegisteredClearTargetSource(void* registry, HWND presentation, HWND key, DWORD options)
 {
     void*& active = G2dWindowField<void*>(registry, 0x4c);
@@ -156,7 +160,8 @@ static void DestroyG2dClearTargetValues(void* node, void* sentinel)
     DestroyG2dClearTargetValues(G2dWindowField<void*>(node, 8), sentinel);
 }
 
-// 206dbd20. Unbind selected views before destroying registry values.
+// Unbind selected views before destroying registry values.
+// FUNCTION: G2D 0x206dbd20
 void ResetG2dClearTargetRegistrySource(void* registry)
 {
     void*& active = G2dWindowField<void*>(registry, 0x4c);

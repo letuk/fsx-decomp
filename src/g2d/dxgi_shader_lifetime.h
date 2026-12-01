@@ -46,7 +46,8 @@ static void FreeG2dShaderDefines(G2dShaderDefine* begin, G2dShaderDefine* end)
     FreeG2dHeapSlotBoundary(&storage);
 }
 
-// 20680210. The catalogue copies into a newly constructed, empty range.
+// The catalogue copies into a newly constructed, empty range.
+// FUNCTION: G2D 0x20680210
 static void CopyG2dShaderDefines(G2dShaderObjectObserved& shader,
                                      const G2dShaderRecordObserved& record)
 {

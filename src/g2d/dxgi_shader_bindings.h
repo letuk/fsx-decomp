@@ -25,7 +25,8 @@ struct G2dShaderBindings {
 C_ASSERT(sizeof(G2dShaderBindings) == 0x10);
 C_ASSERT(offsetof(G2dShaderBindings, entries) == 0x0c);
 
-// 206807c0. A miss yields the insertion index.
+// A miss yields the insertion index.
+// FUNCTION: G2D 0x206807c0
 static DWORD FindG2dShaderBindingIndex(const G2dShaderBindings& bindings,
                                            const std::string& key)
 {
@@ -39,7 +40,8 @@ static DWORD FindG2dShaderBindingIndex(const G2dShaderBindings& bindings,
     return first;
 }
 
-// 20680590. The caller only reads the value during this lookup.
+// The caller only reads the value during this lookup.
+// FUNCTION: G2D 0x20680590
 static const G2dShaderBinding* FindG2dShaderBinding(
     const G2dShaderBindings& bindings, const std::string& key)
 {
@@ -57,7 +59,8 @@ static void FreeG2dShaderBindingEntries(G2dShaderBindingEntry* entries, DWORD co
 
 static const DWORD kG2dShaderBindingLimit = 0x1c71c71;
 
-// 20680880. Growth for the shader collection initialized with flag 4.
+// Growth for the shader collection initialized with flag 4.
+// FUNCTION: G2D 0x20680880
 static void GrowG2dShaderBindings(G2dShaderBindings& bindings)
 {
     DWORD capacity = bindings.capacity ? bindings.capacity * 2 : bindings.growth;
@@ -80,7 +83,8 @@ static void GrowG2dShaderBindings(G2dShaderBindings& bindings)
     bindings.flags |= 1;
 }
 
-// 20680710. Preserve the first value when the key is repeated.
+// Preserve the first value when the key is repeated.
+// FUNCTION: G2D 0x20680710
 static void InsertG2dShaderBinding(G2dShaderBindings& bindings,
                                        const G2dShaderBinding& binding)
 {

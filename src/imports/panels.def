@@ -1,0 +1,5 @@
+LIBRARY panels.dll
+EXPORTS
+    PanelsOrdinal34@12 @34 NONAME
+    PanelsOrdinal38@4 @38 NONAME
+    PanelsOrdinal72@8 @72 NONAME

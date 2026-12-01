@@ -45,12 +45,15 @@ typedef int (__thiscall *G2dStatusMethod)(void*);
 typedef void (__thiscall *G2dNotifyMethod)(void*);
 typedef void (__thiscall *G2dWordMethod)(void*, DWORD);
 
-extern "C" G2dControllerObserved* __cdecl GetG2dControllerSource() // 20698050 / ordinal 4
+// Ordinal 4
+// FUNCTION: G2D 0x20698050
+extern "C" G2dControllerObserved* __cdecl GetG2dControllerSource()
 {
     return g_g2dController;
 }
 
-// 206987b0. The copied range keeps the iteration independent of slot callbacks.
+// The copied range keeps the iteration independent of slot callbacks.
+// FUNCTION: G2D 0x206987b0
 static void SuspendG2dWindows(G2dControllerObserved* controller)
 {
     if (controller->initialized && !G2dSlot<G2dFlagMethod>(controller, 0x44)(controller)) return;
@@ -63,7 +66,8 @@ static void SuspendG2dWindows(G2dControllerObserved* controller)
     }
 }
 
-// 20698780 / slot +0x14.
+// Slot +0x14.
+// FUNCTION: G2D 0x20698780
 extern "C" void __fastcall SuspendG2dControllerSource(G2dControllerObserved* controller)
 {
     if (controller->suspendGate) {
@@ -74,7 +78,8 @@ extern "C" void __fastcall SuspendG2dControllerSource(G2dControllerObserved* con
     controller->apiWindowState = 0;
 }
 
-// 20698730 / slot +0x10.
+// Slot +0x10.
+// FUNCTION: G2D 0x20698730
 extern "C" int __fastcall BeginG2dControllerTransitionSource(G2dControllerObserved* controller)
 {
     if ((controller->initialized && !G2dSlot<G2dFlagMethod>(controller, 0x44)(controller)) ||
@@ -86,7 +91,8 @@ extern "C" int __fastcall BeginG2dControllerTransitionSource(G2dControllerObserv
     return status;
 }
 
-static bool g_g2dRefreshingController; // 20709bf0
+// GLOBAL: G2D 0x20709bf0
+static bool g_g2dRefreshingController;
 
 class G2dRefreshScope {
 public:
@@ -97,7 +103,8 @@ private:
     G2dRefreshScope& operator=(const G2dRefreshScope&);
 };
 
-// 20698ca0. Retain the order of the three original per-window passes.
+// Retain the order of the three original per-window passes.
+// FUNCTION: G2D 0x20698ca0
 static int RefreshG2dControllerWindows(G2dControllerObserved* controller)
 {
     void* apiController = ReadApiWindowControllerBoundary();
@@ -138,7 +145,8 @@ static int RefreshG2dControllerWindows(G2dControllerObserved* controller)
     return 0;
 }
 
-// 20698c70 / slot +0x38.
+// Slot +0x38.
+// FUNCTION: G2D 0x20698c70
 extern "C" int __fastcall RefreshG2dControllerSource(G2dControllerObserved* controller)
 {
     if (QueryApiQuitBoundary()) return 0;
@@ -154,7 +162,8 @@ static DWORD WINAPI ShowG2dFailureDialog(void* parameters)
     return static_cast<DWORD>(MessageBoxIndirectA(static_cast<MSGBOXPARAMSA*>(parameters)));
 }
 
-// 20699720 / ordinal 65.
+// Ordinal 65.
+// FUNCTION: G2D 0x20699720
 extern "C" void __cdecl ReportG2dStartupFailureSource()
 {
     char title[256] = "Error starting graphics system";
@@ -217,7 +226,8 @@ extern "C" bool __fastcall QueryG2dLegacyRestartSource(G2dControllerObserved*)
     return true;
 }
 
-// 206988d0. A zero result acquires the shared backend initialization gate.
+// A zero result acquires the shared backend initialization gate.
+// FUNCTION: G2D 0x206988d0
 static bool BlockG2dBackendInitialization(G2dControllerObserved* controller)
 {
     if (controller->suspendGate || QueryApiQuitBoundary() ||
@@ -230,7 +240,8 @@ static bool BlockG2dBackendInitialization(G2dControllerObserved* controller)
     return false;
 }
 
-// 20698950. Preserve the error even when no secondary windows need attention.
+// Preserve the error even when no secondary windows need attention.
+// FUNCTION: G2D 0x20698950
 static int CompleteG2dBackendWindows(G2dControllerObserved* controller, int status, bool partial)
 {
     if (controller->windowsBegin && controller->windowsBegin != controller->windowsEnd) {
@@ -272,7 +283,8 @@ static int FinishG2dBackendInitialization(G2dControllerObserved* controller, int
     return status;
 }
 
-// 20689b80 / D3D9 slot +0x4c.
+// D3D9 slot +0x4c.
+// FUNCTION: G2D 0x20689b80
 extern "C" int __fastcall InitializeG2dLegacyBackendSource(G2dBackendControllerObserved* backend)
 {
     G2dControllerObserved* controller = &backend->common;
@@ -309,7 +321,8 @@ extern "C" int __fastcall InitializeG2dLegacyBackendSource(G2dBackendControllerO
     return FinishG2dBackendInitialization(controller, status);
 }
 
-// 20693730 / DXGI slot +0x4c. The COM slot calls use stack-based receivers.
+// DXGI slot +0x4c. The COM slot calls use stack-based receivers.
+// FUNCTION: G2D 0x20693730
 extern "C" int __fastcall InitializeG2dDxgiBackendSource(G2dDxgiControllerObserved* backend)
 {
     G2dControllerObserved* controller = &backend->common.common;

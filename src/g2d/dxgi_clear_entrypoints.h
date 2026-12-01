@@ -17,7 +17,8 @@ static void UnpackG2dClearRgb(DWORD packed, FLOAT* color)
     color[2] = static_cast<FLOAT>((packed & 0xff) / 255.0);
 }
 
-// 20690570. EDX is unused; the rectangle and packed color arrive on the stack.
+// EDX is unused; the rectangle and packed color arrive on the stack.
+// FUNCTION: G2D 0x20690570
 bool __fastcall SetG2dWindowViewportAndClearSource(void* window, void*, const RECT* rectangle, DWORD packed)
 {
     typedef void (WINAPI *SetViewportsMethod)(void*, UINT, const G2dClearViewport*);
@@ -40,7 +41,8 @@ bool __fastcall SetG2dWindowViewportAndClearSource(void* window, void*, const RE
     return ClearG2dDxgiTargetSource(target, 1, color, 1.0f, 0) == 0;
 }
 
-// 206b9440. Both original stack arguments are unused.
+// Both original stack arguments are unused.
+// FUNCTION: G2D 0x206b9440
 int __fastcall ClearG2dRendererDefaultSource(void* renderer, void*, DWORD, DWORD)
 {
     if (G2dSlot<G2dStatusMethod>(renderer, 0x194)(renderer)) {
@@ -52,7 +54,8 @@ int __fastcall ClearG2dRendererDefaultSource(void* renderer, void*, DWORD, DWORD
     return 0;
 }
 
-// 206b94c0. The first original stack argument is unused.
+// The first original stack argument is unused.
+// FUNCTION: G2D 0x206b94c0
 int __fastcall ClearG2dRendererSource(void* renderer, void*, DWORD, DWORD flags,
                                           DWORD packed, FLOAT depth, DWORD stencil)
 {

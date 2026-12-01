@@ -12,7 +12,8 @@ static void* GetG2dTaggedClearView(void* wrapper, DWORD expectedTag)
     return G2dWindowField<void*>(wrapper, 0x24);
 }
 
-// 2067a270. The compositor supplies its receiver in EAX.
+// The compositor supplies its receiver in EAX.
+// FUNCTION: G2D 0x2067a270
 static int ClearG2dCompositorTarget(void* compositor, DWORD flags, const FLOAT* color,
                                         FLOAT depth, DWORD stencil)
 {
@@ -43,7 +44,8 @@ struct G2dClearSwapChainDesc {
 };
 C_ASSERT(sizeof(G2dClearSwapChainDesc) == 0x3c);
 
-// 206db390. Choose between an alternate target, device clear and scissored draw.
+// Choose between an alternate target, device clear and scissored draw.
+// FUNCTION: G2D 0x206db390
 int ClearG2dDxgiTargetSource(void* target, DWORD flags, const FLOAT* color,
                                   FLOAT depth, DWORD stencil)
 {

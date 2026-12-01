@@ -2,7 +2,8 @@
 
 #include "dxgi_quad_draw_state.h"
 
-// 2068d500. The original updates the CPU snapshot before attempting Map.
+// The original updates the CPU snapshot before attempting Map.
+// FUNCTION: G2D 0x2068d500
 static int UploadG2dQuadConstant(void* constant)
 {
     typedef HRESULT (WINAPI *MapMethod)(void*, UINT, UINT, void**);
@@ -22,7 +23,8 @@ static int UploadG2dQuadConstant(void* constant)
     return 0;
 }
 
-// 2067f500. Clear only the pipeline state selected by the entry.
+// Clear only the pipeline state selected by the entry.
+// FUNCTION: G2D 0x2067f500
 static void ClearG2dQuadPipelineState(void* entry)
 {
     typedef void (WINAPI *SetPointerMethod)(void*, void*);
@@ -36,7 +38,8 @@ static void ClearG2dQuadPipelineState(void* entry)
     if (flags & 8) G2dSlot<SetPointerMethod>(device, 0x2c)(device, NULL); // IASetInputLayout
 }
 
-// 2067ea50. The original carries holder and stateArgument in EAX and ECX.
+// The original carries holder and stateArgument in EAX and ECX.
+// FUNCTION: G2D 0x2067ea50
 int DrawG2dQuadSource(void* holder, DWORD stateArgument, UINT entryIndex,
                            const FLOAT* quadValues, FLOAT extraValue)
 {

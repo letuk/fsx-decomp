@@ -16,7 +16,8 @@ extern "C" void __cdecl AppendG2dWindowResourcesBoundary(void*); // 206d99f0
 #include "dxgi_clear_entrypoints.h"
 #include "dxgi_clear_targets.h"
 
-// 2067e860. The inline constant is constructed even if initialization failed.
+// The inline constant is constructed even if initialization failed.
+// FUNCTION: G2D 0x2067e860
 static void DestroyG2dWindowSharedState(void* holder)
 {
     G2dWindowField<void**>(holder, 0) = g_g2dWindowSharedStateTable;
@@ -32,7 +33,8 @@ static void DestroyG2dWindowSharedState(void* holder)
     DestroyG2dQuadConstant(constant);
 }
 
-// 2067e7b0. EDX is unused; the deletion flags arrive on the stack.
+// EDX is unused; the deletion flags arrive on the stack.
+// FUNCTION: G2D 0x2067e7b0
 void* __fastcall DeleteG2dWindowSharedStateSource(void* holder, void*, DWORD flags)
 {
     DestroyG2dWindowSharedState(holder);
@@ -43,7 +45,8 @@ void* __fastcall DeleteG2dWindowSharedStateSource(void* holder, void*, DWORD fla
     return holder;
 }
 
-// 2067fad0. Cache the reflected slot after validating a constant buffer's size.
+// Cache the reflected slot after validating a constant buffer's size.
+// FUNCTION: G2D 0x2067fad0
 static bool BindG2dShaderConstant(void* constant, void* shader)
 {
     typedef UINT (__thiscall *ConstantByteSizeMethod)(void*);
@@ -106,7 +109,8 @@ int CreateG2dWindowDeviceResourcesSource(void* window, void** destination)
     return 0;
 }
 
-// 206d74c0. Publish the counted holder before initializing its shader entries.
+// Publish the counted holder before initializing its shader entries.
+// FUNCTION: G2D 0x206d74c0
 int CreateG2dDeviceSharedStateSource(void* device, void** destination)
 {
     void* holder = AllocateG2dWindowStorage(0x30);
@@ -122,7 +126,8 @@ int CreateG2dDeviceSharedStateSource(void* device, void** destination)
     return holder ? InitializeG2dShaderCatalogue(holder) : -1;
 }
 
-// 2067e8d0. Entries 0, 1 and 3 are borrowed from the device's catalogue.
+// Entries 0, 1 and 3 are borrowed from the device's catalogue.
+// FUNCTION: G2D 0x2067e8d0
 static int InitializeG2dWindowSharedState(void* holder)
 {
     memset(static_cast<BYTE*>(holder) + 0x84, 0, 0x20);

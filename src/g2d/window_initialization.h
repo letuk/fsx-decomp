@@ -44,7 +44,8 @@ static void ReadG2dLegacyAdapterMemory(void* window)
         ReadG2dLegacyAdapterMemoryBoundary(ReadG2dWindowAdapterIndex(window));
 }
 
-// 20685a60. Window allocation and publication are handled by the controller.
+// Window allocation and publication are handled by the controller.
+// FUNCTION: G2D 0x20685a60
 int InitializeG2dLegacyWindowSource(void* window)
 {
     G2dSlot<G2dWordMethod>(window, 0x8c)(window, 0);
@@ -137,7 +138,8 @@ int InitializeG2dLegacyWindowSource(void* window)
     return 0;
 }
 
-// 2068fc80. Nonzero prerequisite statuses propagate to the caller.
+// Nonzero prerequisite statuses propagate to the caller.
+// FUNCTION: G2D 0x2068fc80
 int InitializeG2dDxgiWindowSource(void* window)
 {
     G2dSlot<G2dWordMethod>(window, 0x8c)(window, 0);

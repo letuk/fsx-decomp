@@ -5,7 +5,8 @@ typedef HRESULT (WINAPI *G2dCreateDevice)(void*, DWORD, HMODULE, UINT, UINT, voi
 extern G2dCreateDevice g_g2dCreateD3d10Device; // 20704c78
 extern "C" const DWORD* __cdecl FindG2dOutputModeBoundary(void*, DWORD, DWORD, DWORD); // 20697080
 
-// 20691100. The original receives the destination in ESI and window on the stack.
+// The original receives the destination in ESI and window on the stack.
+// FUNCTION: G2D 0x20691100
 int ConfigureG2dDxgiOutputSource(void* window, DWORD* mode)
 {
     void* output = G2dWindowField<void*>(window, 0x100);
@@ -23,7 +24,8 @@ int ConfigureG2dDxgiOutputSource(void* window, DWORD* mode)
     return 0;
 }
 
-// 20690e90. The first pair counts as changed only if both words differ.
+// The first pair counts as changed only if both words differ.
+// FUNCTION: G2D 0x20690e90
 static bool G2dDxgiDescriptorChanged(const DWORD* next, const DWORD* previous)
 {
     if (next[2] != previous[2] && next[3] != previous[3]) return true;
@@ -35,7 +37,8 @@ static bool G2dDxgiDescriptorChanged(const DWORD* next, const DWORD* previous)
     return false;
 }
 
-// 20690d40. The optional device-flags output originally arrives in EAX.
+// The optional device-flags output originally arrives in EAX.
+// FUNCTION: G2D 0x20690d40
 int PrepareG2dDxgiWindowSource(void* window, BYTE* descriptorChanged, BYTE* flagsChanged = NULL)
 {
     if (descriptorChanged) *descriptorChanged = 0;
@@ -104,7 +107,8 @@ static bool ShareG2dDxgiHolder(void*& destination, void* source, unsigned int of
 
 #include "dxgi_window_resources.h"
 
-// 20690f00. The original carries the window in EDI.
+// The original carries the window in EDI.
+// FUNCTION: G2D 0x20690f00
 int ConfigureG2dDxgiDeviceSource(void* window)
 {
     void* primary = G2dWindowField<void*>(window, 0x108);

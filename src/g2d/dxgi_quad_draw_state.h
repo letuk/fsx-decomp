@@ -1,6 +1,7 @@
 #pragma once
 
-// 2067f1e0. The original allocation is 0x298 bytes.
+// The original allocation is 0x298 bytes.
+// FUNCTION: G2D 0x2067f1e0
 static __declspec(noinline) void ConstructG2dQuadDrawState(void* entry)
 {
     G2dWindowField<DWORD>(entry, 0) = 0;
@@ -56,7 +57,8 @@ static __declspec(noinline) int CreateG2dQuadDrawStates(void* entry)
     return 0;
 }
 
-// 2067f480. Apply enabled states in the original order.
+// Apply enabled states in the original order.
+// FUNCTION: G2D 0x2067f480
 static __declspec(noinline) void ApplyG2dQuadDrawState(void* entry)
 {
     typedef void (WINAPI *SetPointerMethod)(void*, void*);
@@ -74,7 +76,8 @@ static __declspec(noinline) void ApplyG2dQuadDrawState(void* entry)
     if (flags & 8) G2dSlot<SetPointerMethod>(device, 0x2c)(device, G2dWindowField<void*>(entry, 0x294));
 }
 
-// 2067eb50. Each index represents one combination of color, depth and stencil.
+// Each index represents one combination of color, depth and stencil.
+// FUNCTION: G2D 0x2067eb50
 static int PrepareG2dQuadDrawState(void* holder, UINT index, DWORD stencilReference)
 {
     if (index >= 8) return -1;

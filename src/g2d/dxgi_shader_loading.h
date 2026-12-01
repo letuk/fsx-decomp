@@ -29,7 +29,8 @@ private:
     G2dShaderInterface& operator=(const G2dShaderInterface&);
 };
 
-// 2067fe30. Slot +0x2c returns the stage prefix in the caller's string storage.
+// Slot +0x2c returns the stage prefix in the caller's string storage.
+// FUNCTION: G2D 0x2067fe30
 static int PrepareG2dShader(void* shader)
 {
     typedef std::string* (__thiscall *StagePrefixMethod)(void*, void*);
@@ -99,7 +100,8 @@ struct G2dReflectedBufferDesc {
 };
 C_ASSERT(sizeof(G2dReflectedBufferDesc) == 0x14);
 
-// 2067fbb0. The constant-buffer view is borrowed from the reflection interface.
+// The constant-buffer view is borrowed from the reflection interface.
+// FUNCTION: G2D 0x2067fbb0
 static int LoadG2dShader(void* shader)
 {
     typedef void* (WINAPI *BlobPointerMethod)(void*);

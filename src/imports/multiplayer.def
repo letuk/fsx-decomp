@@ -1,0 +1,3 @@
+LIBRARY multiplayer.dll
+EXPORTS
+    MultiplayerOrdinal4@0 @4 NONAME

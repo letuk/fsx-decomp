@@ -45,22 +45,113 @@ endfunction()
 
 fsx_add_import_library(api "${CMAKE_CURRENT_SOURCE_DIR}/src/imports/api.def")
 fsx_add_import_library(util "${CMAKE_CURRENT_SOURCE_DIR}/src/imports/util.def")
+fsx_add_import_library(multiplayer "${CMAKE_CURRENT_SOURCE_DIR}/src/imports/multiplayer.def")
+fsx_add_import_library(panels "${CMAKE_CURRENT_SOURCE_DIR}/src/imports/panels.def")
+fsx_add_import_library(simscheduler-api "${CMAKE_CURRENT_SOURCE_DIR}/src/imports/simscheduler-api.def")
 
-# Compiler options shared by the native COFF matching profile of the sim1 module.
-set(SIM1_COMPILE_OPTIONS /nologo /W4 /O2 /Oy- /hotpatch /GS /Zi /Gy /GL- /fp:fast)
+# Options every matching module compiles with. Module profiles add or override options;
+# for repeated options cl.exe uses the last one, and per-source options come last.
+set(FSX_BASE_COMPILE_OPTIONS /nologo /W4 /O2 /hotpatch /GS /Zi)
+set(FSX_BASE_LINK_OPTIONS /NOLOGO /DEBUG /INCREMENTAL:NO /OPT:NOICF /MANIFEST:NO)
 
-# sim1.dll: only the reconstructed functions. The image exists for function-level
-# comparison with reccmp, so /OPT:NOREF keeps every function without an export or caller.
-file(GLOB SIM1_SOURCES CONFIGURE_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/sim1/*.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/sim1/*.h")
-add_library(sim1 SHARED ${SIM1_SOURCES})
-target_compile_options(sim1 PRIVATE ${SIM1_COMPILE_OPTIONS})
-target_link_options(sim1 PRIVATE
-    /NOLOGO /NOENTRY /DEBUG /INCREMENTAL:NO /OPT:NOREF /OPT:NOICF /MANIFEST:NO
-    "/MAP:$<TARGET_FILE_DIR:sim1>/sim1.map")
-target_link_libraries(sim1 PRIVATE api-import util-import)
-set_target_properties(sim1 PROPERTIES PREFIX "" OUTPUT_NAME sim1)
-reccmp_add_target(sim1 ID SIM1)
+# Adds a comparison image for one original module. The image contains only the
+# reconstructed functions; /OPT:NOREF keeps functions that have no export or caller,
+# so reccmp can compare each of them with the original.
+#
+#   fsx_add_module(<target> ID <reccmp id> SOURCES <files...>
+#                  [EXECUTABLE] [OPTIONS <cl options...>] [LINK_OPTIONS <link options...>]
+#                  [LIBRARIES <libraries...>] [ALLOW_UNRESOLVED])
+#
+# ALLOW_UNRESOLVED links with /FORCE:UNRESOLVED for modules whose reconstructed code still
+# calls functions or reads data that have no source yet. Those references resolve to zero
+# in the image, and reccmp reports them as differences until the targets are reconstructed.
+function(fsx_add_module TARGET)
+    cmake_parse_arguments(ARG "EXECUTABLE;ALLOW_UNRESOLVED" "ID" "SOURCES;OPTIONS;LINK_OPTIONS;LIBRARIES" ${ARGN})
+    if(ARG_EXECUTABLE)
+        add_executable(${TARGET} ${ARG_SOURCES})
+    else()
+        add_library(${TARGET} SHARED ${ARG_SOURCES})
+        target_link_options(${TARGET} PRIVATE /NOENTRY)
+        set_target_properties(${TARGET} PROPERTIES PREFIX "")
+    endif()
+    target_compile_options(${TARGET} PRIVATE ${FSX_BASE_COMPILE_OPTIONS} ${ARG_OPTIONS})
+    target_link_options(${TARGET} PRIVATE ${FSX_BASE_LINK_OPTIONS} /OPT:NOREF ${ARG_LINK_OPTIONS}
+        "/MAP:$<TARGET_FILE_DIR:${TARGET}>/${TARGET}.map")
+    target_link_libraries(${TARGET} PRIVATE ${ARG_LIBRARIES})
+    if(ARG_ALLOW_UNRESOLVED)
+        target_link_options(${TARGET} PRIVATE /FORCE:UNRESOLVED /IGNORE:4006,4088)
+    endif()
+    reccmp_add_target(${TARGET} ID ${ARG_ID})
+endfunction()
+
+set(SRC "${CMAKE_CURRENT_SOURCE_DIR}/src")
+
+# api.dll: factory_boundary.cpp is the broad translation unit that includes most of the
+# reconstructed sources; the remaining top-level units are listed beside it. The original
+# links the cabinet decompressor statically from the SDK's fdi.lib.
+fsx_add_module(api ID API
+    SOURCES
+        ${SRC}/api/factory_boundary.cpp
+        ${SRC}/api/callback_registry.cpp
+        ${SRC}/api/construction_default_copies.cpp
+        ${SRC}/api/heap.cpp
+        ${SRC}/api/heap_state.cpp
+        ${SRC}/api/resolved_path_copy.cpp
+        ${SRC}/api/window_state.cpp
+    OPTIONS /Oy- /Gy /GL- /GR-
+    LIBRARIES fdi.lib ws2_32.lib shlwapi.lib winmm.lib version.lib imm32.lib wintrust.lib crypt32.lib
+    ALLOW_UNRESOLVED)
+set_source_files_properties(${SRC}/api/callback_registry.cpp PROPERTIES COMPILE_OPTIONS /GR)
+
+# fe.dll: the magnetic grid is a native COFF unit; the variation code needs LTCG.
+fsx_add_module(fe ID FE
+    SOURCES ${SRC}/fe/magnetic_grid.cpp ${SRC}/fe/magnetic_variation.cpp
+    OPTIONS /Oy- /Gy /GL-
+    LINK_OPTIONS /LTCG)
+set_source_files_properties(${SRC}/fe/magnetic_variation.cpp PROPERTIES
+    COMPILE_OPTIONS "/GL;/fp:fast;/QIfist")
+
+# fsx.exe: MFC application startup. startup_context.cpp includes the version checks,
+# the error message box and the OLE message filter; afx_initialize.cpp holds the MFC
+# module state initialization.
+fsx_add_module(fsx ID FSX EXECUTABLE
+    SOURCES ${SRC}/fsx/startup_context.cpp ${SRC}/fsx/application_interface.cpp ${SRC}/fsx/afx_initialize.cpp
+    OPTIONS /Oy- /GL
+    LINK_OPTIONS /LTCG /SUBSYSTEM:WINDOWS
+    LIBRARIES kernel32.lib user32.lib ole32.lib)
+target_compile_definitions(fsx PRIVATE _AFXDLL)
+set_source_files_properties(${SRC}/fsx/startup_context.cpp PROPERTIES COMPILE_OPTIONS /EHsc)
+
+# g2d.dll: controller_transition.cpp includes the window and DXGI headers.
+fsx_add_module(g2d ID G2D
+    SOURCES ${SRC}/g2d/controller_transition.cpp
+    OPTIONS /Oy- /Gy /GL- /EHsc
+    ALLOW_UNRESOLVED)
+
+# gps.dll
+fsx_add_module(gps ID GPS
+    SOURCES ${SRC}/gps/registration.cpp ${SRC}/gps/module_data.cpp
+    OPTIONS /Oy- /Gy /GL- /EHs /GR-
+    LIBRARIES api-import multiplayer-import panels-import)
+
+# simscheduler.dll: the scheduler object is compiled with frame pointer omission.
+# MATCH_UNWIND_HELPERS compiles the annotated unwind helper definitions.
+fsx_add_module(simscheduler ID SIMSCHEDULER
+    SOURCES
+        ${SRC}/simscheduler/scheduler_object.cpp
+        ${SRC}/simscheduler/scheduler_object_accessors.cpp
+        ${SRC}/simscheduler/scheduler_dll_startup.cpp
+    OPTIONS /Oy- /Gy /GL- /EHs /GR-
+    LIBRARIES simscheduler-api-import
+    ALLOW_UNRESOLVED)
+set_source_files_properties(${SRC}/simscheduler/scheduler_object.cpp PROPERTIES
+    COMPILE_OPTIONS /Oy COMPILE_DEFINITIONS MATCH_UNWIND_HELPERS)
+
+# sim1.dll: native COFF matching profile.
+file(GLOB SIM1_SOURCES CONFIGURE_DEPENDS "${SRC}/sim1/*.cpp" "${SRC}/sim1/*.h")
+fsx_add_module(sim1 ID SIM1
+    SOURCES ${SIM1_SOURCES}
+    OPTIONS /Oy- /Gy /GL- /fp:fast
+    LIBRARIES api-import util-import)
 
 reccmp_configure()

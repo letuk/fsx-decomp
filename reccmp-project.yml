@@ -1,9 +1,111 @@
 targets:
+  API:
+    filename: api.dll
+    source_root: src/api
+    hash:
+      sha256: 9cd195aeada1505f8ca73c6419ab0f03a8e7e7fc08550b754a4cc4030c370003
+    data_sources: []
+    encoding: utf-8
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+      ignore_variables: []
+      icon:
+    marker_aliases: {}
+  FE:
+    filename: fe.dll
+    source_root: src/fe
+    hash:
+      sha256: ba04a13f5f6c377768b732e364a8ac4c3b61afa54dae824df9614fa91532682c
+    data_sources: []
+    encoding: utf-8
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+      ignore_variables: []
+      icon:
+    marker_aliases: {}
+  FSX:
+    filename: fsx.exe
+    source_root: src/fsx
+    hash:
+      sha256: 61fae3f2b6f4338bb9d45fcc87a8fcaa1c56876088bfd9dd2bf950b1c5a57735
+    data_sources: []
+    encoding: utf-8
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+      ignore_variables: []
+      icon:
+    marker_aliases: {}
+  G2D:
+    filename: g2d.dll
+    source_root: src/g2d
+    hash:
+      sha256: 3cbae511a0b229dd3d3e55d8a24867921c97b84f6a5ec0daaa469d84ccdb5cd3
+    data_sources: []
+    encoding: utf-8
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+      ignore_variables: []
+      icon:
+    marker_aliases: {}
+  GPS:
+    filename: gps.dll
+    source_root: src/gps
+    hash:
+      sha256: e36be481bf8a6a8a0a56ea72d57961b169050f70de401766c17fb374ee74e609
+    data_sources: []
+    encoding: utf-8
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+      ignore_variables: []
+      icon:
+    marker_aliases: {}
   SIM1:
     filename: sim1.dll
     source_root: src/sim1
     hash:
       sha256: 18be04c6a85a3ccf3c5dae1411c652fa15ccbea62e0913780a1b784a9d3f3fc8
+    data_sources: []
+    encoding: utf-8
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+      ignore_variables: []
+      icon:
+    marker_aliases: {}
+  SIMSCHEDULER:
+    filename: simscheduler.dll
+    source_root: src/simscheduler
+    hash:
+      sha256: 16059b50e722bfa10357582def8d422a8222f620189e40c8878928a7ddaa9dd4
     data_sources: []
     encoding: utf-8
     ghidra:

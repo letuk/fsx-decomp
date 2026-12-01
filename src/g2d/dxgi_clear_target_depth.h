@@ -7,7 +7,8 @@ void* InsertG2dDepthByDescriptionBoundary(void*, const ULONGLONG*, void*); // 20
 bool InsertG2dDepthByIdBoundary(void*, DWORD, void*); // 206dbe30
 void EraseG2dDepthDescriptionNodeBoundary(void*, void*); // 206d95f0
 
-// 206d9270. The factory returns one locally owned reference.
+// The factory returns one locally owned reference.
+// FUNCTION: G2D 0x206d9270
 static __declspec(noinline) int CreateG2dTargetDepthResource(
     void* resources, const ULONGLONG* key, void** result)
 {
@@ -57,7 +58,8 @@ static __declspec(noinline) void* FindG2dTargetTreeValue(void* tree, ULONG_PTR k
     return NULL;
 }
 
-// 206d9190. The secondary map indexes pooled resources by their ID.
+// The secondary map indexes pooled resources by their ID.
+// FUNCTION: G2D 0x206d9190
 static __declspec(noinline) int ReturnG2dTargetDepthResource(void* resources, DWORD resourceId)
 {
     void* resource = FindG2dTargetTreeValue(static_cast<BYTE*>(resources) + 0x18, resourceId);
@@ -73,7 +75,8 @@ static void ReleaseG2dTargetInterface(void* pointer)
     if (pointer) G2dSlot<ReleaseMethod>(pointer, 8)(pointer);
 }
 
-// 206db540. GetBuffer(0, IID_ID3D10Texture2D) returns a temporary interface.
+// GetBuffer(0, IID_ID3D10Texture2D) returns a temporary interface.
+// FUNCTION: G2D 0x206db540
 static __declspec(noinline) int ReadG2dTargetBackBufferDesc(void* target, DWORD* desc)
 {
     typedef HRESULT (WINAPI *GetBufferMethod)(void*, UINT, const GUID&, void**);
@@ -115,7 +118,8 @@ static void* NextG2dDepthPoolNode(void* node, void* sentinel)
     return next;
 }
 
-// 206d9060. Multiple entries can share the same resource key.
+// Multiple entries can share the same resource key.
+// FUNCTION: G2D 0x206d9060
 static __declspec(noinline) int AcquireG2dTargetDepthResource(
     void* resources, const ULONGLONG* key, void** result)
 {
@@ -144,7 +148,8 @@ static __declspec(noinline) int AcquireG2dTargetDepthResource(
     return CreateG2dTargetDepthResource(resources, key, result);
 }
 
-// 206d8c40. A matching descriptor keeps the existing view.
+// A matching descriptor keeps the existing view.
+// FUNCTION: G2D 0x206d8c40
 static __declspec(noinline) int ConfigureG2dTargetDepthView(void* resource, const DWORD* desc)
 {
     typedef HRESULT (WINAPI *CreateViewMethod)(void*, void*, const DWORD*, void**);

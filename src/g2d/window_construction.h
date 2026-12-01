@@ -38,7 +38,8 @@ static void ZeroG2dWindowDwords(void* window, const unsigned int* offsets, size_
         G2dWindowField<DWORD>(window, offsets[i]) = 0;
 }
 
-// 20696ba0. Two VC8 strings occupy +0x54 and +0x70.
+// Two VC8 strings occupy +0x54 and +0x70.
+// FUNCTION: G2D 0x20696ba0
 static void ConstructG2dBaseWindow(void* window, UINT windowIndex, UINT adapterIndex, UINT outputIndex)
 {
     static const unsigned int zeroFields[] = {

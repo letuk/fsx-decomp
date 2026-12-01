@@ -1,6 +1,7 @@
 #pragma once
 
-// 2067e570. Quad constant table slot zero receives the object in ECX.
+// Quad constant table slot zero receives the object in ECX.
+// FUNCTION: G2D 0x2067e570
 __declspec(naked) UINT __fastcall GetG2dQuadConstantByteWidthSource(void*)
 {
     __asm {
@@ -18,7 +19,8 @@ __declspec(naked) UINT __fastcall GetG2dQuadConstantByteWidthSource(void*)
 extern void* g_g2dConstantBufferBaseTable[]; // 2066850c
 extern void* g_g2dShaderResourceBaseTable[]; // 20668de0
 
-// 2067e7e0. The CPU payload pointers refer to storage owned by the holder.
+// The CPU payload pointers refer to storage owned by the holder.
+// FUNCTION: G2D 0x2067e7e0
 static void DestroyG2dQuadConstant(void* constant)
 {
     typedef ULONG (WINAPI *ReleaseMethod)(void*);
@@ -29,7 +31,8 @@ static void DestroyG2dQuadConstant(void* constant)
     G2dWindowField<std::string>(constant, 8).~basic_string();
 }
 
-// 2067ec80. Only the standalone deleting entry can free the receiver itself.
+// Only the standalone deleting entry can free the receiver itself.
+// FUNCTION: G2D 0x2067ec80
 void* __fastcall DeleteG2dQuadConstantSource(void* constant, void*, DWORD flags)
 {
     DestroyG2dQuadConstant(constant);
@@ -72,7 +75,8 @@ struct G2dQuadBufferDesc {
 };
 C_ASSERT(sizeof(G2dQuadBufferDesc) == 0x14);
 
-// 2068d460. ESI and EDI are the original constant and device receivers.
+// ESI and EDI are the original constant and device receivers.
+// FUNCTION: G2D 0x2068d460
 static int InitializeG2dQuadConstant(void* constant, void* device)
 {
     typedef HRESULT (WINAPI *CreateBufferMethod)(void*, const G2dQuadBufferDesc*, const void*, void**);

@@ -1,4 +1,8 @@
 LIBRARY api.dll
 EXPORTS
+    ApiOrdinal106@16 @106 NONAME
+    ApiOrdinal108@4 @108 NONAME
     SimFillBytes@12 @109 NONAME
+    ApiOrdinal231@8 @231 NONAME
+    ApiOrdinal232@8 @232 NONAME
     SimPublishedPosition @304 NONAME DATA
