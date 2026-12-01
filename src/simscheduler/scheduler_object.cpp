@@ -477,7 +477,7 @@ static __declspec(noinline) bool FindSchedulerEntry(
 }
 
 #if !defined(MATCH_INSERTION_LTCG)
-// Original: simscheduler.dll 0x20cc3b70.
+// FUNCTION: SIMSCHEDULER 0x20cc3b70
 static __declspec(noinline) int RemoveSchedulerEntryReferences(
     SchedulerLiveEntryList* live, SchedulerTimedEntry* const* entry)
 {
@@ -1227,7 +1227,7 @@ static __forceinline void ReleaseNamedContext(SchedulerContext* context)
 }
 
 #if defined(MATCH_UNWIND_HELPERS)
-// Original: simscheduler.dll 0x20cc15f0
+// FUNCTION: SIMSCHEDULER 0x20cc15f0
 extern "C" void ReturnUnconstructedContextStorage(SchedulerContext* storage)
 {
     ReleaseSchedulerContextStorage(storage);
@@ -1634,7 +1634,7 @@ public:
     double seconds;
 };
 
-// Original: simscheduler.dll 0x20cc2fa0.
+// FUNCTION: SIMSCHEDULER 0x20cc2fa0
 extern "C" __declspec(noinline) void __fastcall PropagateSchedulerTime(
     void*, SchedulerContext* context, SchedulerPropagationTime time)
 {
@@ -1649,7 +1649,7 @@ extern "C" __declspec(noinline) void __fastcall PropagateSchedulerTime(
     memcpy(&context->time, &time.seconds, sizeof(time.seconds));
 }
 
-// Original: simscheduler.dll 0x20cc2c40.
+// FUNCTION: SIMSCHEDULER 0x20cc2c40
 extern "C" void __stdcall SetSchedulerUpdateEnabled(SchedulerContext* context, unsigned int enabled)
 {
     context->flags ^= (context->flags ^ enabled) & 1;

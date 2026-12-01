@@ -6,13 +6,13 @@ namespace sim1 {
 extern "C" __declspec(dllimport) void __stdcall SimFillBytes(void* buffer, int value, unsigned bytes);
 extern double gravityAcceleration;
 
-// Original: sim1.dll 0x20bf6a20
+// FUNCTION: SIM1 0x20bf6a20
 void BoundForceContributor::Evaluate(double step, Vector3* force, Vector3* moment)
 {
     callback(context, step, force, moment);
 }
 
-// Original: sim1.dll 0x20bccae0
+// FUNCTION: SIM1 0x20bccae0
 __declspec(noinline) void ForceContributors::Accumulate(double step, Vector3* force, Vector3* moment)
 {
     SimFillBytes(force, 0, sizeof(*force));
@@ -34,7 +34,7 @@ __declspec(noinline) void ForceContributors::Accumulate(double step, Vector3* fo
     }
 }
 
-// Original: sim1.dll 0x20bccef0
+// FUNCTION: SIM1 0x20bccef0
 __declspec(noinline) void MassProperties::Recalculate(int forceUpdate)
 {
     if (forceUpdate == 0 && dirty == 0) {

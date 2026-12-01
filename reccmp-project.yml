@@ -1,0 +1,18 @@
+targets:
+  SIM1:
+    filename: sim1.dll
+    source_root: src/sim1
+    hash:
+      sha256: 18be04c6a85a3ccf3c5dae1411c652fa15ccbea62e0913780a1b784a9d3f3fc8
+    data_sources: []
+    encoding: utf-8
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+      ignore_variables: []
+      icon:
+    marker_aliases: {}

@@ -14,7 +14,7 @@ static __forceinline double ClampComponent(double value, double limit)
     return value < limit ? value : limit;
 }
 
-// Original: sim1.dll 0x20c42d90
+// FUNCTION: SIM1 0x20c42d90
 void FlightDynamics::PrepareAccelerations()
 {
     IntegrationHistory& state = *history;
@@ -57,7 +57,7 @@ void FlightDynamics::PrepareAccelerations()
     angularAcceleration.z = ClampComponent(az, 5.23);
 }
 
-// Original: sim1.dll 0x20c43110
+// FUNCTION: SIM1 0x20c43110
 void FlightDynamics::IntegrateVelocities(double step)
 {
     IntegrationHistory& state = *history;
@@ -126,7 +126,8 @@ void FlightDynamics::IntegrateVelocities(double step)
     state.transformedAngularVelocity.z = cosine * wy + wz * sine;
 }
 
-// Original: sim1.dll 0x20bdeec0, heading transform slot +0x04
+// Heading transform slot +0x04
+// FUNCTION: SIM1 0x20bdeec0
 void HeadingTransform::RotateForward(Vector3* output, const Vector3* input)
 {
     Vector3 snapshot;
@@ -139,7 +140,8 @@ void HeadingTransform::RotateForward(Vector3* output, const Vector3* input)
     output->z = cosineHeading * input->z - sineHeading * input->x;
 }
 
-// Original: sim1.dll 0x20bdef30, heading transform slot +0x08
+// Heading transform slot +0x08
+// FUNCTION: SIM1 0x20bdef30
 void HeadingTransform::RotateInverse(Vector3* output, const Vector3* input)
 {
     Vector3 snapshot;
@@ -152,7 +154,8 @@ void HeadingTransform::RotateInverse(Vector3* output, const Vector3* input)
     output->z = cosineHeading * input->z + sineHeading * input->x;
 }
 
-// Original: sim1.dll 0x20bdefa0, heading transform slot +0x0c
+// Heading transform slot +0x0c
+// FUNCTION: SIM1 0x20bdefa0
 void HeadingTransform::Refresh(const FlightDynamics* dynamics)
 {
     sineHeading = static_cast<float>(dynamics->headingSine);

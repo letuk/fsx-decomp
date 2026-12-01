@@ -28,7 +28,8 @@ static BYTE* CallbackArrayRecord(const CallbackArrayObserved* array, DWORD index
     return static_cast<BYTE*>(array->records) + index * array->stride;
 }
 
-// Original: api.dll 0x2013bdcc (ordinal 172)
+// Exported as ordinal 172.
+// FUNCTION: API 0x2013bdcc
 extern "C" void* __stdcall GetCallbackArrayRecord(const CallbackArrayObserved* array, DWORD index)
 {
     if (index >= static_cast<DWORD>(array->count))

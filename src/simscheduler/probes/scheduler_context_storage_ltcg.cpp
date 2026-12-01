@@ -3,7 +3,7 @@
 
 extern "C" SchedulerContext* AcquireSchedulerContextStorage();
 
-// Original: simscheduler.dll 0x20cc20b0
+// FUNCTION: SIMSCHEDULER 0x20cc20b0
 static __declspec(noinline) void ReleaseContextPoolStorage(SchedulerContext* storage)
 {
     ReturnSchedulerPoolStorage(schedulerContextPool, storage);
@@ -26,7 +26,7 @@ __declspec(dllexport) SchedulerContext* __stdcall ProbeConstructPooledContext(co
     return new SchedulerContext(name);
 }
 
-// Original: simscheduler.dll 0x20cc28c0
+// FUNCTION: SIMSCHEDULER 0x20cc28c0
 __declspec(dllexport) SchedulerContext* SchedulerContext::destroy(unsigned int flags)
 {
     this->~SchedulerContext();

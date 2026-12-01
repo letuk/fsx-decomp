@@ -20,9 +20,12 @@ equivalence for an entire DLL or executable. See the
 .
 ├── src/                  Reconstructed C++ and bounded experiments by module
 ├── notes/re/             Module findings, shared notes, provenance, and status
+├── cmake/                VC8 toolchain file and reccmp CMake helpers
 ├── scripts/              Analysis, VM build, comparison, and regression scripts
 ├── tools/re-dashboard/   Local progress dashboard and its generator
+├── tools/vs2005/         VC8 extracted from the VS2005 DVD image, ignored by Git
 ├── original/             Local reference binaries, ignored by Git
+├── build/                Local CMake build output, ignored by Git
 ├── ghidra/               Local Ghidra project, ignored by Git
 ├── vm-share/             Local XP worker, build queue, and run results, ignored by Git
 └── artifacts/            Local exports, comparison evidence, and backups, ignored by Git
@@ -52,6 +55,57 @@ Builds use original binaries and development tools supplied locally. Choose
 a module workflow from the [build and comparison guide](scripts/matching/README.md).
 The [toolchain notes](notes/re/fsx.exe/build-environment-factors.md) describe
 the evidence and open questions for `fsx.exe`.
+
+## Local build and reccmp
+
+Modules that have a reccmp target build on the host with Visual C++ 2005 RTM
+(cl 14.00.50727.42) through CMake and Ninja. The build links only the
+reconstructed functions; [reccmp](https://github.com/isledecomp/reccmp) then
+compares every annotated function with the original. Currently `sim1.dll`
+(target `SIM1`) is set up.
+
+Requirements: CMake 3.20 or later, Ninja, [uv](https://docs.astral.sh/uv/),
+the Visual Studio 2005 Professional DVD image at
+`tools/en_vs_2005_pro_dvd.iso`, and the original binaries in `original/`.
+
+One-time setup, from the repository root:
+
+```powershell
+./scripts/setup-vc8.ps1
+./scripts/setup-reccmp.ps1
+```
+
+`setup-vc8.ps1` extracts the compiler into `tools/vs2005` with an
+administrative MSI extraction. Nothing is installed. `setup-reccmp.ps1`
+installs a pinned reccmp into `.venv` and writes `reccmp-user.yml` with the
+paths of the originals.
+
+Build and compare:
+
+```powershell
+cmake --preset vc8
+cmake --build --preset vc8
+cd build
+../.venv/Scripts/python.exe ../scripts/reccmp-run.py reccmp --target SIM1
+```
+
+Add `--verbose 0x<address>` to show the diff of one function, or
+`--html report.html` for a browsable report. `scripts/reccmp-run.py` runs any
+reccmp tool (`reccmp`, `datacmp`, `vtable`, `stackcmp`, ...) with a fix for
+modules that export by ordinal only. reccmp itself mishandles such export
+tables.
+
+Annotate source with reccmp markers directly above each definition, such as
+`// FUNCTION: SIM1 0x20c4f620` or `// GLOBAL: SIM1 0x20c7c180`. The target ID
+comes from `reccmp-project.yml`. To add a module, add its target to
+`reccmp-project.yml` and a library target to `CMakeLists.txt` with
+`reccmp_add_target`, then run `scripts/setup-reccmp.ps1` again.
+
+The sim1 target uses the native COFF profile (`/O2 /Oy- /hotpatch /GS /Zi /Gy
+/GL- /fp:fast /MD`) and links with `/OPT:NOREF`, so functions without callers
+stay in the image. Functions that the original receives in registers through
+whole-program optimization do not match in this profile. The XP worker
+workflow remains the reference for linked and LTCG comparisons.
 
 LLMs have assisted with analysis, source generation, and comparison tooling.
 Match claims are backed by original listings, recorded builds, and comparator

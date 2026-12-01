@@ -106,7 +106,7 @@ __declspec(dllexport) double gravityAcceleration;
 extern double gravityAcceleration;
 #endif
 
-// Original: sim1.dll 0x20c48710.
+// FUNCTION: SIM1 0x20c48710
 void FlightDynamics::UpdatePropellerLoadFactor(double step) const
 {
     const unsigned propellerDeiceCircuit = 0x11;
@@ -137,13 +137,13 @@ void FlightDynamics::UpdatePropellerLoadFactor(double step) const
     }
 }
 
-// Original: sim1.dll 0x20c48250.
+// FUNCTION: SIM1 0x20c48250
 __declspec(noinline) int TurbineEngineState::HasAutomaticFeatherTorque() const
 {
     return normalizedShaftTorque > 0.17;
 }
 
-// Original: sim1.dll 0x20c48270.
+// FUNCTION: SIM1 0x20c48270
 __declspec(noinline) void FlightDynamics::UpdateAutomaticFeatherArming() const
 {
     const IntegrationHistory& state = *history;
@@ -194,7 +194,8 @@ __declspec(noinline) void FlightDynamics::UpdateAutomaticFeatherArming() const
     }
 }
 
-// Original: sim1.dll 0x20c47420, with the mapped passes extracted into a separate method.
+// With the mapped passes extracted into a separate method.
+// FUNCTION: SIM1 0x20c47420
 void FlightDynamics::UpdateMappedPropellers(double step) const
 {
     UpdateAutomaticFeatherArming();
@@ -269,7 +270,7 @@ void FlightDynamics::UpdateMappedPropellersAfterPreparation(double step) const
     }
 }
 
-// Original: sim1.dll 0x20c480b0
+// FUNCTION: SIM1 0x20c480b0
 __declspec(noinline) void EngineForceRecord::UpdateInducedAirSpeed(const FlightDynamics& airplane,
                                                                    const PropellerForceRecord& propeller,
                                                                    const PropellerStepInputs& step)
@@ -287,7 +288,7 @@ __declspec(noinline) void EngineForceRecord::UpdateInducedAirSpeed(const FlightD
     }
 }
 
-// Original: sim1.dll 0x20c1cbf0
+// FUNCTION: SIM1 0x20c1cbf0
 __declspec(noinline) int FlightDynamics::UsesGroundContactLimits() const
 {
     if (history->qualifiedGroundContactCount != 0 && history->flapDeflectionFactor >= 1.0) {
@@ -298,7 +299,8 @@ __declspec(noinline) int FlightDynamics::UsesGroundContactLimits() const
     return 0;
 }
 
-// Original: sim1.dll 0x20c47720. The extracted calculations retain their original ranges below.
+// The extracted calculations retain their original ranges below.
+// FUNCTION: SIM1 0x20c47720
 void FlightDynamics::UpdatePropellerBladePitch(unsigned propellerIndex, unsigned engineIndex,
                                                PropellerStepInputs& inputs, double step) const
 {
@@ -354,7 +356,7 @@ __declspec(noinline) void PropellerForceRecord::UpdateFixedPitch(const FlightDyn
     }
 }
 
-// Original: sim1.dll 0x20c485c0
+// FUNCTION: SIM1 0x20c485c0
 __declspec(noinline) int PropellerForceRecord::UpdateFeatherState(const IntegrationHistory& state, unsigned engineIndex,
                                                                   double step)
 {
@@ -448,13 +450,13 @@ __declspec(noinline) void PropellerForceRecord::ApplyGovernorPitch(const FlightD
     }
 }
 
-// Original: sim1.dll 0x20bcc030
+// FUNCTION: SIM1 0x20bcc030
 __declspec(noinline) double PropellerCoefficientTable::Evaluate(double advanceRatio, double bladePitchDegrees) const
 {
     return EvaluateCoefficientTable(*this, advanceRatio, bladePitchDegrees);
 }
 
-// Original: sim1.dll 0x20c47ae0
+// FUNCTION: SIM1 0x20c47ae0
 double __fastcall PropellerForceRecord::CalculateAerodynamicTorque(const FlightDynamics& airplane,
                                                                    const PropellerStepInputs& inputs) const
 {
@@ -480,7 +482,7 @@ double __fastcall PropellerForceRecord::CalculateAerodynamicTorque(const FlightD
         6.283185307179586;
 }
 
-// Original: sim1.dll 0x20c47ba0
+// FUNCTION: SIM1 0x20c47ba0
 void __fastcall PropellerForceRecord::IntegrateSpeed(const IntegrationHistory& state, PropellerStepInputs& inputs,
                                                      double engineTorque, double step)
 {
@@ -508,7 +510,7 @@ void __fastcall PropellerForceRecord::IntegrateSpeed(const IntegrationHistory& s
     rotationPhase = static_cast<float>(AdvanceWrappedAngle(rotationPhase, signedRpm * 0.1047197551 * step));
 }
 
-// Original: sim1.dll 0x20c47c90
+// FUNCTION: SIM1 0x20c47c90
 void PropellerForceRecord::UpdateThrust(const IntegrationHistory& state, const PropellerStepInputs& inputs,
                                         double engineTorque)
 {
@@ -567,7 +569,7 @@ void PropellerForceRecord::UpdateThrust(const IntegrationHistory& state, const P
     thrust *= settings.propellerThrustScalar;
 }
 
-// Original: sim1.dll 0x20c48150
+// FUNCTION: SIM1 0x20c48150
 void __fastcall PropellerForceRecord::UpdateSynchronization(const IntegrationHistory& state,
                                                              const EngineForceRecord& engine, double step)
 {
@@ -585,7 +587,7 @@ void __fastcall PropellerForceRecord::UpdateSynchronization(const IntegrationHis
     }
 }
 
-// Original: sim1.dll 0x20c01010
+// FUNCTION: SIM1 0x20c01010
 static __declspec(noinline) void __stdcall AccumulateEngineThrust(
     const ThrustOrientation* orientation, double thrust,
     Vector3& forceSum, Vector3& momentSum, const Vector3& leverArm)
@@ -615,7 +617,7 @@ static __declspec(noinline) void __stdcall AccumulateEngineThrust(
     momentSum.z += leverArm.x * force.y - leverArm.y * force.x;
 }
 
-// Original: sim1.dll 0x20c010f0
+// FUNCTION: SIM1 0x20c010f0
 void FlightDynamics::CollectPropulsionForces(double, Vector3* forceOutput, Vector3* momentOutput)
 {
     IntegrationHistory* state = history;
@@ -679,7 +681,7 @@ void FlightDynamics::CollectPropulsionForces(double, Vector3* forceOutput, Vecto
     *momentOutput = moment;
 }
 
-// Original: sim1.dll 0x20c2bc20
+// FUNCTION: SIM1 0x20c2bc20
 void EngineForceRecord::UpdateTurbineSpeedOutput(TurbineEngineState* turbine) const
 {
     if (speedFraction > 0.5) {

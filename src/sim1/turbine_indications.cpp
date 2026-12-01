@@ -39,7 +39,8 @@ static __forceinline double IndicationSpoolSpeed(const TurbineEngineState& turbi
     return engineType == 3 || engineType == 5 ? turbine.turbineTorqueCurveInput : 0.0;
 }
 
-// Original: sim1.dll 0x20c2c980. The turbine record originally arrives in EDI.
+// The turbine record originally arrives in EDI.
+// FUNCTION: SIM1 0x20c2c980
 void TurbineEngineState::UpdatePressureRatio(const IntegrationHistory& history, double step)
 {
     const PropulsionConfiguration& settings = *history.propulsionConfiguration;
@@ -51,7 +52,7 @@ void TurbineEngineState::UpdatePressureRatio(const IntegrationHistory& history, 
     pressureRatio += (target - pressureRatio) * settings.pressureRatioResponse * step;
 }
 
-// Original: sim1.dll 0x20c2caa0.
+// FUNCTION: SIM1 0x20c2caa0
 void TurbineEngineState::UpdateTurbineTemperature(const FlightDynamics& airplane, const EngineForceRecord& engine,
                                                 double step)
 {
@@ -70,7 +71,7 @@ void TurbineEngineState::UpdateTurbineTemperature(const FlightDynamics& airplane
     turbineTemperature += (turbineInletTemperatureRatio * target - turbineTemperature) * response * step;
 }
 
-// Original: sim1.dll 0x20c2ce50.
+// FUNCTION: SIM1 0x20c2ce50
 void UpdateTurbineExhaustTemperature(const FlightDynamics& airplane, EngineForceRecord& engine,
                                      const TurbineEngineState& turbine, double step)
 {
@@ -86,7 +87,7 @@ void UpdateTurbineExhaustTemperature(const FlightDynamics& airplane, EngineForce
     engine.exhaustTemperature = updated > ambient ? updated : ambient;
 }
 
-// Original: sim1.dll 0x20c2cbe0.
+// FUNCTION: SIM1 0x20c2cbe0
 void UpdateTurbineDriveSignal(const IntegrationHistory& history, EngineForceRecord& engine,
                               const TurbineEngineState& turbine, double step)
 {
@@ -117,7 +118,7 @@ void UpdateTurbineDriveSignal(const IntegrationHistory& history, EngineForceReco
                                settings.spoolDriveResponse * step;
 }
 
-// Original: sim1.dll 0x20c2cd80.
+// FUNCTION: SIM1 0x20c2cd80
 void UpdateTurbineOilTemperature(const FlightDynamics& airplane, EngineForceRecord& engine,
                                  const TurbineEngineState& turbine, double step)
 {
@@ -130,7 +131,7 @@ void UpdateTurbineOilTemperature(const FlightDynamics& airplane, EngineForceReco
     engine.oilTemperature += (target - engine.oilTemperature) * settings.oilTemperatureResponse * step;
 }
 
-// Original: sim1.dll 0x20c2cf80.
+// FUNCTION: SIM1 0x20c2cf80
 void UpdateTurbineOilPressure(const FlightDynamics& airplane, unsigned engineIndex, float step)
 {
     const IntegrationHistory& history = *airplane.history;

@@ -15,7 +15,7 @@ extern unsigned magneticLatitudeCount;
 extern unsigned magneticLongitudeCount;
 extern const float* magneticVariationGrid;
 
-// Original: fe.dll 0x203ecb90
+// FUNCTION: FE 0x203ecb90
 __declspec(noinline) double InterpolateMagneticAngle(
     const double& first, const double& second, const double& fraction)
 {
@@ -48,7 +48,7 @@ __declspec(noinline) double InterpolateMagneticAngle(
     return angle;
 }
 
-// Original: fe.dll 0x203ec9a0
+// FUNCTION: FE 0x203ec9a0
 __declspec(noinline) float SampleMagneticVariation(const GeographicDegrees* position)
 {
     const float* grid = magneticVariationGrid;
@@ -98,7 +98,7 @@ __declspec(noinline) float SampleMagneticVariation(const GeographicDegrees* posi
     return static_cast<float>(variation);
 }
 
-// Original: fe.dll 0x203ec5d0
+// FUNCTION: FE 0x203ec5d0
 __declspec(noinline) int SampleFixedMagneticVariation(const FixedGeographicPosition* position)
 {
     GeographicDegrees degrees;
@@ -108,14 +108,16 @@ __declspec(noinline) int SampleFixedMagneticVariation(const FixedGeographicPosit
                                                (4294967296.0 / 360.0)));
 }
 
-// Original: fe.dll 0x203efc30 (ordinal 3)
+// Exported as ordinal 3.
+// FUNCTION: FE 0x203efc30
 extern "C" __declspec(dllexport) int __stdcall GetFixedMagneticVariation(
     const FixedGeographicPosition* position)
 {
     return SampleFixedMagneticVariation(position);
 }
 
-// Original: fe.dll 0x203efc50 (ordinal 4)
+// Exported as ordinal 4.
+// FUNCTION: FE 0x203efc50
 extern "C" __declspec(dllexport) float __stdcall GetMagneticVariation(const GeographicDegrees* position)
 {
     return SampleMagneticVariation(position);

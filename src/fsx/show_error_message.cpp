@@ -22,7 +22,7 @@ private:
     char text[512];
 };
 
-// Original: fsx.exe 0x01001d30
+// FUNCTION: FSX 0x01001d30
 extern "C" DWORD __stdcall ShowErrorMessage(UINT errorId, ULONG_PTR messageArgument,
     const char* caption, DWORD messageBoxStyle, WORD iconResourceId,
     HINSTANCE hStringResourceModule)

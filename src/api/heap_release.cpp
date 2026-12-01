@@ -1,6 +1,6 @@
 #include "heap_boundary.h"
 
-// Original: api.dll 0x200f40a9
+// FUNCTION: API 0x200f40a9
 extern "C" __declspec(noinline) void __cdecl FreeOwnedPrivateHeapPointer(void* pointer)
 {
     if (pointer != NULL)
@@ -8,19 +8,19 @@ extern "C" __declspec(noinline) void __cdecl FreeOwnedPrivateHeapPointer(void* p
 }
 
 #pragma optimize("s", on)
-// Original: api.dll 0x2014e744
+// FUNCTION: API 0x2014e744
 extern "C" void* __stdcall AllocateProcessHeapStorage(SIZE_T bytes)
 {
     return HeapAlloc(GetProcessHeap(), 0, bytes);
 }
 
-// Original: api.dll 0x2014e75f
+// FUNCTION: API 0x2014e75f
 extern "C" __declspec(noinline) BOOL __stdcall FreeProcessHeapStorage(void* pointer)
 {
     return HeapFree(GetProcessHeap(), 0, pointer);
 }
 
-// Original: api.dll 0x20150c15
+// FUNCTION: API 0x20150c15
 extern "C" __declspec(noinline) HRESULT __stdcall FreePrefixedBufferStorage(void* pointer)
 {
     if (pointer != NULL)

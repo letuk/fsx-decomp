@@ -4,7 +4,8 @@
 
 namespace sim1 {
 
-// Original: sim1.dll 0x20c2b6d0. Shared start and visual effects dispatch pass through the owning adapter.
+// Shared start and visual effects dispatch pass through the owning adapter.
+// FUNCTION: SIM1 0x20c2b6d0
 void FlightDynamics::UpdateTurbineEngines(double step, TurbineStartActions& actions)
 {
     IntegrationHistory& state = *history;

@@ -8,7 +8,8 @@ typedef char CheckFuelFlow[offsetof(EngineForceRecord, fuelFlow) == 0xc0 ? 1 : -
 typedef char CheckFuelTankStart[offsetof(IntegrationHistory, internalFuelTanks) == 0x2cc ? 1 : -1];
 typedef char CheckFuelTankFlags[offsetof(ExternalFuelTankState, selectionMask) == 0x10 ? 1 : -1];
 
-// Original: sim1.dll 0x20bf8170. The turbine-specific fuel demand uses the previous step's outputs.
+// The turbine-specific fuel demand uses the previous step's outputs.
+// FUNCTION: SIM1 0x20bf8170
 __declspec(noinline) static void CalculateTurbineFuelFlow(const IntegrationHistory& history, unsigned engineIndex)
 {
     const PropulsionConfiguration& settings = *history.propulsionConfiguration;
@@ -69,7 +70,8 @@ static __forceinline void SelectFuelBank(EngineForceRecord& engine, const Extern
     }
 }
 
-// Original: sim1.dll 0x20bf79e0. The original receiver points to engine +0xb4.
+// The original receiver points to engine +0xb4.
+// FUNCTION: SIM1 0x20bf79e0
 __declspec(noinline) static void SelectEngineFuelTanks(const IntegrationHistory& history, EngineForceRecord& engine)
 {
     const ExternalFuelTankState* tanks = history.internalFuelTanks;

@@ -12,10 +12,11 @@ typedef char CheckElectricalCircuits[offsetof(ElectricalRuntime, circuits) == 0x
 typedef char CheckElectricalFallback[offsetof(ElectricalRuntime, fallbackAvailability) == 0x244 ? 1 : -1];
 typedef char CheckElectricalCircuitBus[offsetof(ElectricalCircuitConfiguration, busIndex) == 0x10 ? 1 : -1];
 
-// Original: sim1.dll 0x20c7c008. The configuration reader writes this option.
+// The configuration reader writes this option.
+// GLOBAL: SIM1 0x20c7c008
 int electricAlwaysAvailable;
 
-// Original: sim1.dll 0x20bfef40.
+// FUNCTION: SIM1 0x20bfef40
 __declspec(noinline) const double* ElectricalRuntime::FindBusVoltage(unsigned busIndex) const
 {
     if (busIndex < sizeof(buses) / sizeof(buses[0])) {
@@ -24,7 +25,7 @@ __declspec(noinline) const double* ElectricalRuntime::FindBusVoltage(unsigned bu
     return 0;
 }
 
-// Original: sim1.dll 0x20bfee30.
+// FUNCTION: SIM1 0x20bfee30
 __declspec(noinline) int ElectricalRuntime::CircuitAvailability(const FlightDynamics& airplane,
                                                                unsigned circuitIndex) const
 {

@@ -31,7 +31,7 @@ private:
 BEGIN_MESSAGE_MAP(FSXApp, CWinApp)
 END_MESSAGE_MAP()
 
-// Original: fsx.exe 0x01001660
+// FUNCTION: FSX 0x01001660
 inline FSXApp::FSXApp() : singleInstanceEvent(NULL)
 {
     singleInstanceEvent = CreateEventA(NULL, FALSE, FALSE, "FS98MAIN");
@@ -79,7 +79,7 @@ BOOL FSXApp::HasRequiredD3DXVersion(HMODULE module, const char* exportName)
     return checkVersion != NULL && checkVersion(d3dSdkVersion, d3dxSdkVersion);
 }
 
-// Original: fsx.exe 0x010019e0
+// FUNCTION: FSX 0x010019e0
 BOOL FSXApp::InitInstance()
 {
     AfxEnableControlContainer();

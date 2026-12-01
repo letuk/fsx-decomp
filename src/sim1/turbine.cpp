@@ -79,7 +79,8 @@ void TurbineEngineState::UpdateGrossThrust(const IntegrationHistory& history) co
     turbineGrossThrust = coefficient * performance.staticThrust * turbineInletPressureRatio;
 }
 
-// Original: sim1.dll 0x20c2c2e0. The original receives the turbine record in EDI.
+// The original receives the turbine record in EDI.
+// FUNCTION: SIM1 0x20c2c2e0
 void TurbineEngineState::UpdateRamDrag(const IntegrationHistory& history) const
 {
     const TurbinePerformanceData& performance = *history.propulsionConfiguration->turbinePerformance;
@@ -88,7 +89,8 @@ void TurbineEngineState::UpdateRamDrag(const IntegrationHistory& history) const
     turbineRamDrag = history.speedOfSound * inletMach * massFlow / gravityAcceleration;
 }
 
-// Original: sim1.dll 0x20c2bb20. History and the turbine record originally arrive in EAX and EDX.
+// History and the turbine record originally arrive in EAX and EDX.
+// FUNCTION: SIM1 0x20c2bb20
 __declspec(noinline) float TurbineEngineState::AfterburnerFraction(const IntegrationHistory& history) const
 {
     const TurbinePerformanceData* performance = history.propulsionConfiguration->turbinePerformance;
@@ -98,7 +100,8 @@ __declspec(noinline) float TurbineEngineState::AfterburnerFraction(const Integra
     return static_cast<float>(static_cast<double>(afterburnerStage) / performance->afterburnerStages);
 }
 
-// Original: sim1.dll 0x20c2c4e0. History and the turbine record originally arrive in EAX and EDX.
+// History and the turbine record originally arrive in EAX and EDX.
+// FUNCTION: SIM1 0x20c2c4e0
 __declspec(noinline) double TurbineEngineState::ReverserThrustFactor(const IntegrationHistory& history) const
 {
     const TurbinePerformanceData& performance = *history.propulsionConfiguration->turbinePerformance;
@@ -111,7 +114,8 @@ __declspec(noinline) double TurbineEngineState::ReverserThrustFactor(const Integ
     return 1.0;
 }
 
-// Original: sim1.dll 0x20c2c620. The original also receives history in EAX and the turbine in EBX.
+// The original also receives history in EAX and the turbine in EBX.
+// FUNCTION: SIM1 0x20c2c620
 void TurbineEngineState::PublishNetThrust(const IntegrationHistory& history, EngineForceRecord& engine)
 {
     const volatile double reverserFactor = ReverserThrustFactor(history);
@@ -137,7 +141,8 @@ void TurbineEngineState::UpdateSpeedBlend(double step)
     filteredSpeedBlend += (target - filteredSpeedBlend) * 2.0 * step;
 }
 
-// Original: sim1.dll 0x20c2b9d0. The original receives history in ESI.
+// The original receives history in ESI.
+// FUNCTION: SIM1 0x20c2b9d0
 void __fastcall TurbineEngineState::UpdateInletConditions(const IntegrationHistory& history)
 {
     const double machLimit = history.propulsionConfiguration->turbinePerformance->useHalfMachLimit ? 0.5 : 1.0;
@@ -150,7 +155,8 @@ void __fastcall TurbineEngineState::UpdateInletConditions(const IntegrationHisto
     turbineInletTemperatureRoot = sqrt(storedTemperatureRatio);
 }
 
-// Original: sim1.dll 0x20c2c6d0. EBX holds the turbine and EDI the engine in the original.
+// EBX holds the turbine and EDI the engine in the original.
+// FUNCTION: SIM1 0x20c2c6d0
 void TurbineEngineState::UpdateSpoolSpeed(const EngineForceRecord& engine, double axialSpeed, double step,
                                          double inletTemperatureRatio)
 {
@@ -192,7 +198,8 @@ void TurbineEngineState::UpdateSpoolSpeed(const EngineForceRecord& engine, doubl
     turbineSpeed = sqrt(inletTemperatureRatio) * storedSpoolSpeed;
 }
 
-// Original: sim1.dll 0x20c2c850. The internal original receives the engine in EBX.
+// The internal original receives the engine in EBX.
+// FUNCTION: SIM1 0x20c2c850
 void EngineForceRecord::UpdateTurbineShaftTorque(const FlightDynamics& airplane, TurbineEngineState& turbine, double step)
 {
     const PropulsionConfiguration& settings = *airplane.history->propulsionConfiguration;

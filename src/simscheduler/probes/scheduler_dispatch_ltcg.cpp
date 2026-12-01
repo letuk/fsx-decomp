@@ -227,7 +227,7 @@ static __declspec(noinline) void __stdcall SaveSchedulerFlightState(void* payloa
 #endif
 
 #pragma optimize("y", off)
-// Original: simscheduler.dll 0x20cc1400
+// FUNCTION: SIMSCHEDULER 0x20cc1400
 __declspec(dllexport) void __stdcall SchedulerGroup10Callback(unsigned int event, void* payload)
 {
     switch (event) {

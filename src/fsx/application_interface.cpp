@@ -5,5 +5,5 @@
 #include "application_interface.h"
 GetApplicationFunc pfnGetApplication = 0;
 
-// Original: fsx.exe 0x010014c8
+// GLOBAL: FSX 0x010014c8
 const char emptyErrorCaption[] = "";

@@ -359,7 +359,8 @@ double AirplaneMomentModel::CalculateAngleCurveMoment(const AirplaneDynamics& ai
     return ScaleAngleCurveMoment(*coefficients, state, state.aerodynamicAngleDegrees);
 }
 
-// Original: sim1.dll 0x20c4ff30, concrete coefficient-model slot +0x58.
+// Concrete coefficient-model slot +0x58.
+// FUNCTION: SIM1 0x20c4ff30
 __declspec(noinline) double AirplaneCoefficientModel::CalculateBaselineMoment() const
 {
     if (tables == 0) {
@@ -404,7 +405,8 @@ typedef char CheckElevatorEffectiveness[offsetof(AirplaneConfiguration, settings
 typedef char CheckControlSurfaceSlot[offsetof(FlightPositionDispatch, controlSurfaces) == 0x118 ? 1 : -1];
 typedef char CheckRawAlpha[offsetof(IntegrationHistory, rawAerodynamicAngleDegrees) == 0x194 ? 1 : -1];
 
-// Original: sim1.dll 0x20c4fce0, concrete coefficient-model slot +0x5c.
+// Concrete coefficient-model slot +0x5c.
+// FUNCTION: SIM1 0x20c4fce0
 __declspec(noinline) double AirplaneCoefficientModel::CalculateElevatorCoefficient() const
 {
     if (tables == 0) {
@@ -449,7 +451,8 @@ typedef char CheckPitchControlModifier[offsetof(AirplaneControlSurfaces, pitchCo
 typedef char CheckPitchRate[offsetof(IntegrationHistory, transformedAngularVelocity.x) == 0x134 ? 1 : -1];
 typedef char CheckPitchRateScale[offsetof(IntegrationHistory, pitchRateMomentScale) == 0x760 ? 1 : -1];
 
-// Original: sim1.dll 0x20c4fe00, concrete coefficient-model slot +0x60.
+// Concrete coefficient-model slot +0x60.
+// FUNCTION: SIM1 0x20c4fe00
 __declspec(noinline) double AirplaneCoefficientModel::CalculatePitchRateCoefficient() const
 {
     if (tables == 0) {
@@ -494,7 +497,8 @@ typedef char CheckAngleOfAttackRateCurve[offsetof(AirplaneAerodynamicTables, ang
 typedef char CheckAngleOfAttackRate[offsetof(IntegrationHistory, angleOfAttackRate) == 0x1cc ? 1 : -1];
 typedef char CheckAirRelativeVelocity[offsetof(IntegrationHistory, airRelativeVelocity) == 0x104 ? 1 : -1];
 
-// Original: sim1.dll 0x20c50020, concrete coefficient-model slot +0x68.
+// Concrete coefficient-model slot +0x68.
+// FUNCTION: SIM1 0x20c50020
 __declspec(noinline) double AirplaneCoefficientModel::CalculateAngleOfAttackRateCoefficient() const
 {
     if (tables == 0) {
@@ -549,7 +553,8 @@ typedef char CheckTailIncidenceBase[offsetof(AirplaneAerodynamicTables, horizont
 typedef char CheckTailIncidenceMach[offsetof(AirplaneAerodynamicTables, machHorizontalTailIncidenceMoment) == 0x596 ? 1 : -1];
 typedef char CheckTailIncidenceCurve[offsetof(AirplaneAerodynamicTables, horizontalTailIncidenceAlphaCurve) == 0xb64 ? 1 : -1];
 
-// Original: sim1.dll 0x20c500c0, concrete coefficient-model slot +0x64.
+// Concrete coefficient-model slot +0x64.
+// FUNCTION: SIM1 0x20c500c0
 __declspec(noinline) double AirplaneCoefficientModel::CalculateHorizontalTailIncidenceCoefficient() const
 {
     if (tables == 0) {
@@ -589,7 +594,8 @@ typedef char CheckElevatorTrimEffectiveness[offsetof(AirplaneConfiguration, sett
 typedef char CheckElevatorTrimPressureCurve[offsetof(AirplaneConfiguration, settings.elevatorTrimPressureCurve) == 0x57c ? 1 : -1];
 typedef char CheckDynamicPressure[offsetof(IntegrationHistory, dynamicPressure) == 0x1dc ? 1 : -1];
 
-// Original: sim1.dll 0x20c501a0, concrete coefficient-model slot +0x6c.
+// Concrete coefficient-model slot +0x6c.
+// FUNCTION: SIM1 0x20c501a0
 __declspec(noinline) double AirplaneCoefficientModel::CalculateElevatorTrimCoefficient() const
 {
     if (tables == 0) {
@@ -632,7 +638,8 @@ typedef char CheckSupplementalAerodynamics[offsetof(FlightDynamics, supplemental
 typedef char CheckSimpleAerodynamics[offsetof(PropulsionMomentControl, simpleAerodynamics) == 4 ? 1 : -1];
 typedef char CheckPitchRadians[offsetof(FlightDynamics, pitchRadians) == 0xc0 ? 1 : -1];
 
-// Original: sim1.dll 0x20c50270, concrete coefficient-model slot +0x70.
+// Concrete coefficient-model slot +0x70.
+// FUNCTION: SIM1 0x20c50270
 __declspec(noinline) double AirplaneCoefficientModel::GetPitchCoefficientSlot70() const
 {
     if (tables == 0) {
@@ -641,7 +648,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetPitchCoefficientSlot70(
     return tables->pitchCoefficientSlot70;
 }
 
-// Original: sim1.dll 0x20c50290, concrete coefficient-model slot +0x74.
+// Concrete coefficient-model slot +0x74.
+// FUNCTION: SIM1 0x20c50290
 __declspec(noinline) double AirplaneCoefficientModel::GetFlapPitchCoefficient() const
 {
     if (tables == 0) {
@@ -650,7 +658,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetFlapPitchCoefficient() 
     return tables->flapPitchMoment;
 }
 
-// Original: sim1.dll 0x20c502b0, concrete coefficient-model slot +0x78.
+// Concrete coefficient-model slot +0x78.
+// FUNCTION: SIM1 0x20c502b0
 __declspec(noinline) double AirplaneCoefficientModel::GetSpoilerPitchCoefficient() const
 {
     if (tables == 0) {
@@ -659,7 +668,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetSpoilerPitchCoefficient
     return tables->spoilerPitchMoment;
 }
 
-// Original: sim1.dll 0x20c502d0, concrete coefficient-model slot +0x7c.
+// Concrete coefficient-model slot +0x7c.
+// FUNCTION: SIM1 0x20c502d0
 __declspec(noinline) double AirplaneCoefficientModel::GetSlipstreamElevatorCoefficient() const
 {
     if (tables == 0) {
@@ -668,7 +678,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetSlipstreamElevatorCoeff
     return tables->slipstreamElevatorMoment;
 }
 
-// Original: sim1.dll 0x20c502f0, concrete coefficient-model slot +0x80.
+// Concrete coefficient-model slot +0x80.
+// FUNCTION: SIM1 0x20c502f0
 __declspec(noinline) double AirplaneCoefficientModel::GetSlipstreamPitchRateCoefficient() const
 {
     if (tables == 0) {
@@ -677,7 +688,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetSlipstreamPitchRateCoef
     return tables->slipstreamPitchRateMoment;
 }
 
-// Original: sim1.dll 0x20c50870, concrete coefficient-model slot +0x98.
+// Concrete coefficient-model slot +0x98.
+// FUNCTION: SIM1 0x20c50870
 __declspec(noinline) double AirplaneCoefficientModel::GetSpoilerRollCoefficient() const
 {
     if (tables == 0) {
@@ -686,7 +698,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetSpoilerRollCoefficient(
     return tables->spoilerRoll;
 }
 
-// Original: sim1.dll 0x20c50890, concrete coefficient-model slot +0x9c.
+// Concrete coefficient-model slot +0x9c.
+// FUNCTION: SIM1 0x20c50890
 __declspec(noinline) double AirplaneCoefficientModel::GetAileronTrimRollCoefficient() const
 {
     if (tables == 0) {
@@ -727,7 +740,8 @@ double AirplaneMomentModel::CalculateSimplePitchMoment(double pitch, double elev
     return pitchRateMoment * 3.0 + elevatorMoment * 0.4;
 }
 
-// Original: sim1.dll 0x20c013a0, pitch component of the normal airplane aerodynamic model.
+// Pitch component of the normal airplane aerodynamic model.
+// FUNCTION: SIM1 0x20c013a0
 double AirplaneMomentModel::CalculatePitchMoment(const AirplaneDynamics& airplane, const Vector3& force) const
 {
     if (coefficients == 0) {
@@ -817,7 +831,8 @@ __declspec(noinline) double AirplaneMomentModel::CalculateSimpleRollMoment(doubl
     return firstAileron * 0.75 + secondAileron * 0.75 + spoilers + yawRate * 1.3;
 }
 
-// Original: sim1.dll 0x20c01890, roll component of the normal airplane aerodynamic model.
+// Roll component of the normal airplane aerodynamic model.
+// FUNCTION: SIM1 0x20c01890
 double AirplaneMomentModel::CalculateRollMoment(AirplaneDynamics& airplane, const Vector3& force) const
 {
     if (coefficients == 0) {
@@ -914,7 +929,8 @@ typedef char CheckExternalTankState[offsetof(IntegrationHistory, firstExternalTa
     offsetof(IntegrationHistory, secondExternalTank) == 0x40c && offsetof(ExternalFuelTankState, flags) == 0xc &&
     offsetof(ExternalFuelTank, lateralPosition) == 4 && offsetof(ExternalFuelTank, capacity) == 0x10 ? 1 : -1];
 
-// Original: sim1.dll 0x20c50dc0, concrete coefficient-model slot +0xb8.
+// Concrete coefficient-model slot +0xb8.
+// FUNCTION: SIM1 0x20c50dc0
 __declspec(noinline) double AirplaneCoefficientModel::GetSlipstreamRudderYawCoefficient() const
 {
     if (tables == 0) {
@@ -923,7 +939,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetSlipstreamRudderYawCoef
     return tables->slipstreamRudderYaw;
 }
 
-// Original: sim1.dll 0x20c50de0, concrete coefficient-model slot +0xbc.
+// Concrete coefficient-model slot +0xbc.
+// FUNCTION: SIM1 0x20c50de0
 __declspec(noinline) double AirplaneCoefficientModel::GetSlipstreamRollRateYawCoefficient() const
 {
     if (tables == 0) {
@@ -932,7 +949,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetSlipstreamRollRateYawCo
     return tables->slipstreamRollRateYaw;
 }
 
-// Original: sim1.dll 0x20c50e00, concrete coefficient-model slot +0xc0.
+// Concrete coefficient-model slot +0xc0.
+// FUNCTION: SIM1 0x20c50e00
 __declspec(noinline) double AirplaneCoefficientModel::GetRudderTrimYawCoefficient() const
 {
     if (tables == 0) {
@@ -1024,7 +1042,8 @@ __declspec(noinline) double AirplaneMomentModel::CalculateSimpleYawMoment(double
     return rudder * 0.75 + yawRate + rollRate + sideslip;
 }
 
-// Original: sim1.dll 0x20c020a0, yaw component of the normal airplane aerodynamic model.
+// Yaw component of the normal airplane aerodynamic model.
+// FUNCTION: SIM1 0x20c020a0
 double AirplaneMomentModel::CalculateYawMoment(AirplaneDynamics& airplane, const Vector3& force) const
 {
     if (coefficients == 0) {
@@ -1088,7 +1107,8 @@ typedef char CheckForceState[offsetof(IntegrationHistory, aerodynamicLift) == 0x
 typedef char CheckForceConfiguration[offsetof(AirplaneConfiguration, settings.cruiseLiftScalar) == 0x112c &&
     offsetof(AirplaneGeometry, dragCorrectionSelector) == 0x48 ? 1 : -1];
 
-// Original: sim1.dll 0x20c4f640, coefficient-model slot +0x1c.
+// Coefficient-model slot +0x1c.
+// FUNCTION: SIM1 0x20c4f640
 __declspec(noinline) double AirplaneCoefficientModel::GetSpoilerLiftCoefficient() const
 {
     if (tables == 0) {
@@ -1097,7 +1117,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetSpoilerLiftCoefficient(
     return tables->spoilerLift;
 }
 
-// Original: sim1.dll 0x20c4fa50, coefficient-model slot +0x30.
+// Coefficient-model slot +0x30.
+// FUNCTION: SIM1 0x20c4fa50
 __declspec(noinline) double AirplaneCoefficientModel::GetFlapDragCoefficient() const
 {
     if (tables == 0) {
@@ -1106,7 +1127,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetFlapDragCoefficient() c
     return tables->flapDrag;
 }
 
-// Original: sim1.dll 0x20c4fa90, coefficient-model slot +0x38.
+// Coefficient-model slot +0x38.
+// FUNCTION: SIM1 0x20c4fa90
 __declspec(noinline) double AirplaneCoefficientModel::GetSpoilerDragCoefficient() const
 {
     if (tables == 0) {
@@ -1115,7 +1137,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetSpoilerDragCoefficient(
     return tables->spoilerDrag;
 }
 
-// Original: sim1.dll 0x20c00a00, lift and wing-load publication.
+// Lift and wing-load publication.
+// FUNCTION: SIM1 0x20c00a00
 __declspec(noinline) double AirplaneMomentModel::CalculateLift(AirplaneDynamics& airplane) const
 {
     if (coefficients == 0) {
@@ -1177,7 +1200,8 @@ __declspec(noinline) double AirplaneMomentModel::CalculateLift(AirplaneDynamics&
     return lift;
 }
 
-// Original: sim1.dll 0x20c00d80, drag and drag-state publication.
+// Drag and drag-state publication.
+// FUNCTION: SIM1 0x20c00d80
 __declspec(noinline) double AirplaneMomentModel::CalculateDrag(AirplaneDynamics& airplane) const
 {
     if (coefficients == 0) {
@@ -1217,7 +1241,8 @@ __declspec(noinline) double AirplaneMomentModel::CalculateDrag(AirplaneDynamics&
     return drag;
 }
 
-// Original: sim1.dll 0x20c00f40, aerodynamic lateral force.
+// Aerodynamic lateral force.
+// FUNCTION: SIM1 0x20c00f40
 __declspec(noinline) double AirplaneMomentModel::CalculateSideForce(const AirplaneDynamics& airplane) const
 {
     if (coefficients == 0) {
@@ -1312,7 +1337,8 @@ typedef char CheckSlipstreamInputs[offsetof(FlightDynamics, environment) == 0x18
     offsetof(FlightEnvironment, airDensity) == 0x134 && offsetof(EngineForceRecord, inducedAirSpeed) == 0x3c &&
     offsetof(IntegrationHistory, engineForces) == 0x43c && offsetof(PropulsionConfiguration, engineCount) == 0x454 ? 1 : -1];
 
-// Original: sim1.dll 0x20c45760. Publish the centerline propeller slipstream inputs for the tail.
+// Publish the centerline propeller slipstream inputs for the tail.
+// FUNCTION: SIM1 0x20c45760
 void AirplaneDynamics::UpdatePropellerSlipstream()
 {
     IntegrationHistory& state = *history;
@@ -1376,7 +1402,8 @@ typedef char CheckFlapGroupLayout[offsetof(IntegrationHistory, flapGroups) == 0x
 typedef char CheckFlapGroupSlots[offsetof(AirplaneCoefficientDispatch, flapGroupLift) == 0x18 &&
     offsetof(AirplaneCoefficientDispatch, flapGroupDrag) == 0x34 && offsetof(AirplaneCoefficientDispatch, flapGroupPitch) == 0x70 ? 1 : -1];
 
-// Original: sim1.dll 0x20c4f620, coefficient-model slot +0x18.
+// Coefficient-model slot +0x18.
+// FUNCTION: SIM1 0x20c4f620
 __declspec(noinline) double AirplaneCoefficientModel::GetFlapGroupLiftCoefficient() const
 {
     if (tables == 0) {
@@ -1385,7 +1412,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetFlapGroupLiftCoefficien
     return tables->flapGroupLift;
 }
 
-// Original: sim1.dll 0x20c4fa70, coefficient-model slot +0x34.
+// Coefficient-model slot +0x34.
+// FUNCTION: SIM1 0x20c4fa70
 __declspec(noinline) double AirplaneCoefficientModel::GetFlapGroupDragCoefficient() const
 {
     if (tables == 0) {
@@ -1394,7 +1422,8 @@ __declspec(noinline) double AirplaneCoefficientModel::GetFlapGroupDragCoefficien
     return tables->flapGroupDrag;
 }
 
-// Original: sim1.dll 0x20c00840, coefficient update from the runtime flap-group list.
+// Coefficient update from the runtime flap-group list.
+// FUNCTION: SIM1 0x20c00840
 void AirplaneMomentModel::UpdateFlapGroupCoefficients(const AirplaneDynamics& airplane) const
 {
     const IntegrationHistory& state = *airplane.history;

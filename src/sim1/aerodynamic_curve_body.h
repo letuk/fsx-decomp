@@ -1,5 +1,6 @@
 // Definition included inside namespace sim1 by the owning TU or its comparison context.
-// Original: sim1.dll 0x20bcbf60. The original lookup receives the curve in ESI.
+// The original lookup receives the curve in ESI.
+// FUNCTION: SIM1 0x20bcbf60
 __declspec(noinline) double __fastcall SampleAerodynamicCurve(const AerodynamicCurve* curve, double angle)
 {
     if (curve == 0 || curve->count == 0) {

@@ -4,14 +4,15 @@
 
 namespace sim1 {
 
-// Original shared turbine governor target at sim1.dll 0x20c7ba68.
+// Shared turbine governor target.
+// GLOBAL: SIM1 0x20c7ba68
 double turbineGovernorTarget;
 
 static const AerodynamicCurveStorage<4> reverserPositionSchedule = {
     {4}, {{0.0, 0.25}, {0.5, 0.25}, {1.0, 0.11}, {1.15, 0.0}}
 };
 
-// Original: sim1.dll 0x20c2bc90.
+// FUNCTION: SIM1 0x20c2bc90
 double TurbineEngineState::CalculateThrottleInput(const IntegrationHistory& history, const EngineForceRecord& engine)
 {
     const PropulsionConfiguration& settings = *history.propulsionConfiguration;
@@ -44,7 +45,7 @@ double TurbineEngineState::CalculateThrottleInput(const IntegrationHistory& hist
            (1.0 - engine.turbineEffect->throttlePenalty);
 }
 
-// Original: sim1.dll 0x20c2bdd0.
+// FUNCTION: SIM1 0x20c2bdd0
 void TurbineEngineState::UpdateGovernorTarget(const IntegrationHistory& history, const EngineForceRecord& engine,
                                               double throttle) const
 {
@@ -65,7 +66,7 @@ void TurbineEngineState::UpdateGovernorTarget(const IntegrationHistory& history,
     }
 }
 
-// Original: sim1.dll 0x20c2beb0.
+// FUNCTION: SIM1 0x20c2beb0
 void TurbineEngineState::UpdateFuelSchedule(const IntegrationHistory& history, const EngineForceRecord& engine,
                                            double step)
 {
@@ -100,7 +101,7 @@ void TurbineEngineState::UpdateFuelSchedule(const IntegrationHistory& history, c
     }
 }
 
-// Original: sim1.dll 0x20c2bff0.
+// FUNCTION: SIM1 0x20c2bff0
 bool TurbineEngineState::CanSustainCombustion(unsigned engineType) const
 {
     if (engineType == 1) {
@@ -109,7 +110,8 @@ bool TurbineEngineState::CanSustainCombustion(unsigned engineType) const
     return (engineType == 3 || engineType == 5) && turbineSpeed > 10.0;
 }
 
-// Original: sim1.dll 0x20c205d0. The shared effect creation is provided by the owning adapter.
+// The shared effect creation is provided by the owning adapter.
+// FUNCTION: SIM1 0x20c205d0
 __declspec(noinline) static void InitiateTurbineCombustion(FlightDynamics& airplane, EngineForceRecord& engine,
                                                           TurbineStartActions& actions)
 {
@@ -120,7 +122,7 @@ __declspec(noinline) static void InitiateTurbineCombustion(FlightDynamics& airpl
     engine.ignitionElapsed = 0.0;
 }
 
-// Original: sim1.dll 0x20c2c040.
+// FUNCTION: SIM1 0x20c2c040
 void TurbineEngineState::UpdateCombustion(FlightDynamics& airplane, EngineForceRecord& engine,
                                          TurbineStartActions& actions)
 {
@@ -143,7 +145,7 @@ void TurbineEngineState::UpdateCombustion(FlightDynamics& airplane, EngineForceR
     }
 }
 
-// Original: sim1.dll 0x20c2c410.
+// FUNCTION: SIM1 0x20c2c410
 void TurbineEngineState::UpdateReverserPosition(const IntegrationHistory& history, const EngineForceRecord& engine,
                                               double step)
 {
@@ -165,7 +167,7 @@ void TurbineEngineState::UpdateReverserPosition(const IntegrationHistory& histor
     reverserPosition += change * response * step;
 }
 
-// Original: sim1.dll 0x20c2c350.
+// FUNCTION: SIM1 0x20c2c350
 void TurbineEngineState::UpdateBleedFactor(const IntegrationHistory& history, const EngineForceRecord& engine,
                                            double step)
 {
@@ -184,7 +186,7 @@ void TurbineEngineState::UpdateBleedFactor(const IntegrationHistory& history, co
     bleedFactor += (target - bleedFactor) * 4.0 * step;
 }
 
-// Original: sim1.dll 0x20c2c120.
+// FUNCTION: SIM1 0x20c2c120
 void TurbineEngineState::UpdateJetHighSpool(const IntegrationHistory& history, EngineForceRecord& engine, double step)
 {
     const TurbinePerformanceData& performance = *history.propulsionConfiguration->turbinePerformance;
@@ -210,7 +212,7 @@ void TurbineEngineState::UpdateJetHighSpool(const IntegrationHistory& history, E
     engine.propellerDerivedRpm = highSpoolFraction * performance.ratedHighSpoolRpm;
 }
 
-// Original: sim1.dll 0x20c2c230.
+// FUNCTION: SIM1 0x20c2c230
 void TurbineEngineState::UpdateJetLowSpool(const IntegrationHistory& history, double step)
 {
     const TurbinePerformanceData& performance = *history.propulsionConfiguration->turbinePerformance;

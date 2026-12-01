@@ -1,7 +1,7 @@
 #include <windows.h>
 
 #pragma optimize("s", on)
-// Original: api.dll 0x2014e674
+// FUNCTION: API 0x2014e674
 extern "C" HRESULT __stdcall AddUnsignedChecked(DWORD left, DWORD right, DWORD* result)
 {
     const DWORD sum = left + right;
@@ -15,7 +15,7 @@ extern "C" HRESULT __stdcall AddUnsignedChecked(DWORD left, DWORD right, DWORD* 
     return status;
 }
 
-// Original: api.dll 0x2015347a
+// FUNCTION: API 0x2015347a
 extern "C" HRESULT __stdcall SubtractUnsignedChecked(DWORD left, DWORD right, DWORD* result)
 {
     const DWORD difference = left - right;
@@ -29,7 +29,7 @@ extern "C" HRESULT __stdcall SubtractUnsignedChecked(DWORD left, DWORD right, DW
     return status;
 }
 
-// Original: api.dll 0x20171131
+// FUNCTION: API 0x20171131
 extern "C" __declspec(noinline) HRESULT __stdcall SubtractUnsigned64Checked(
     ULONGLONG left, ULONGLONG right, ULONGLONG* result)
 {
@@ -44,13 +44,14 @@ extern "C" __declspec(noinline) HRESULT __stdcall SubtractUnsigned64Checked(
     return status;
 }
 
-// Original: api.dll 0x201711d2
+// FUNCTION: API 0x201711d2
 extern "C" HRESULT __stdcall ForwardUnsigned64Subtraction(ULONGLONG left, ULONGLONG right, ULONGLONG* result)
 {
     return SubtractUnsigned64Checked(left, right, result);
 }
 
-// Original: api.dll 0x201513ba. The second stack argument is unused.
+// The second stack argument is unused.
+// FUNCTION: API 0x201513ba
 extern "C" HRESULT __stdcall CheckNonnegativeLong(LONG value, LONG)
 {
     HRESULT status = S_OK;
@@ -60,7 +61,7 @@ extern "C" HRESULT __stdcall CheckNonnegativeLong(LONG value, LONG)
 }
 #pragma optimize("", on)
 
-// Original: api.dll 0x20153784
+// FUNCTION: API 0x20153784
 extern "C" int __stdcall CompareUnsigned32(const DWORD* left, const DWORD* right)
 {
     const DWORD rightValue = *right;

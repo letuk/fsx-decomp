@@ -1,0 +1,4 @@
+LIBRARY api.dll
+EXPORTS
+    SimFillBytes@12 @109 NONAME
+    SimPublishedPosition @304 NONAME DATA

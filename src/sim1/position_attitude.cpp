@@ -41,14 +41,14 @@ static unsigned __int64 PackCoordinate(double scaled)
 }
 #pragma float_control(pop)
 
-// Original: sim1.dll 0x20bd1d90
+// FUNCTION: SIM1 0x20bd1d90
 __declspec(noinline) void FlightDynamics::StoreWorldVelocity(Vector3 velocity)
 {
     worldVelocity = velocity;
     horizontalSpeed = sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
 }
 
-// Original: sim1.dll 0x20bd1bd0
+// FUNCTION: SIM1 0x20bd1bd0
 __declspec(noinline) void FlightDynamics::SetLongitude(double radians)
 {
     const double pi = 3.141592653589793;
@@ -69,7 +69,7 @@ __declspec(noinline) void FlightDynamics::SetLongitude(double radians)
     }
 }
 
-// Original: sim1.dll 0x20bd1c90
+// FUNCTION: SIM1 0x20bd1c90
 __declspec(noinline) void FlightDynamics::SetAltitude(double feet)
 {
     if (!(feet < 100000000.0)) {

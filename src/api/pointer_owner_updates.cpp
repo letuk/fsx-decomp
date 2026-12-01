@@ -51,7 +51,7 @@ private:
 };
 
 #pragma optimize("s", on)
-// Original: api.dll 0x20161815
+// FUNCTION: API 0x20161815
 __declspec(noinline) InterfacePointerOwner* InterfacePointerOwner::TakeFrom(IUnknown** source)
 {
     IUnknown* transferred = *source;
@@ -60,42 +60,42 @@ __declspec(noinline) InterfacePointerOwner* InterfacePointerOwner::TakeFrom(IUnk
     return this;
 }
 
-// Original: api.dll 0x20161834
+// FUNCTION: API 0x20161834
 __declspec(noinline) PrivateHeapPointerOwner* PrivateHeapPointerOwner::ReplaceAndReturn(void* replacement)
 {
     Replace(replacement);
     return this;
 }
 
-// Original: api.dll 0x2016184b
+// FUNCTION: API 0x2016184b
 __declspec(noinline) void PrefixedBufferOwner::Replace(void* replacement)
 {
     Release();
     value = replacement;
 }
 
-// Original: api.dll 0x20161862
+// FUNCTION: API 0x20161862
 __declspec(noinline) PrefixedBufferOwner* PrefixedBufferOwner::ReplaceAndReturn(void* replacement)
 {
     Replace(replacement);
     return this;
 }
 
-// Original: api.dll 0x201611be
+// FUNCTION: API 0x201611be
 __declspec(noinline) void InterfacePointerOwner::Attach(IUnknown* replacement)
 {
     Release();
     value = replacement;
 }
 
-// Original: api.dll 0x201611d5
+// FUNCTION: API 0x201611d5
 __declspec(noinline) void PrivateHeapPointerOwner::Replace(void* replacement)
 {
     Release();
     value = replacement;
 }
 
-// Original: api.dll 0x201611ec
+// FUNCTION: API 0x201611ec
 __declspec(noinline) void MappedViewOwner::Release()
 {
     if (view != NULL) {
@@ -104,7 +104,7 @@ __declspec(noinline) void MappedViewOwner::Release()
     }
 }
 
-// Original: api.dll 0x20161203
+// FUNCTION: API 0x20161203
 __declspec(noinline) void InterfacePointerOwner::Release()
 {
     if (value != NULL) {
@@ -113,7 +113,7 @@ __declspec(noinline) void InterfacePointerOwner::Release()
     }
 }
 
-// Original: api.dll 0x20161030
+// FUNCTION: API 0x20161030
 __declspec(noinline) void PrivateHeapPointerOwner::Release()
 {
     if (value != NULL) {
@@ -122,7 +122,7 @@ __declspec(noinline) void PrivateHeapPointerOwner::Release()
     }
 }
 
-// Original: api.dll 0x2015115f
+// FUNCTION: API 0x2015115f
 __declspec(noinline) void PrefixedBufferOwner::Release()
 {
     if (value != NULL) {
@@ -131,14 +131,14 @@ __declspec(noinline) void PrefixedBufferOwner::Release()
     }
 }
 
-// Original: api.dll 0x20161219
+// FUNCTION: API 0x20161219
 __declspec(noinline) void MappedViewOwner::Replace(const void* replacement)
 {
     Release();
     view = replacement;
 }
 
-// Original: api.dll 0x20161230
+// FUNCTION: API 0x20161230
 __declspec(noinline) MappedViewOwner* MappedViewOwner::TakeFrom(const void** source)
 {
     const void* transferred = *source;
@@ -147,7 +147,7 @@ __declspec(noinline) MappedViewOwner* MappedViewOwner::TakeFrom(const void** sou
     return this;
 }
 
-// Original: api.dll 0x2016124f
+// FUNCTION: API 0x2016124f
 extern "C" LONG __stdcall ShareReferenceCounter(LONG* counter, LONG** slot)
 {
     *slot = counter;
@@ -165,7 +165,7 @@ private:
     void* value;
 };
 
-// Original: api.dll 0x20161047
+// FUNCTION: API 0x20161047
 __declspec(noinline) void ProcessHeapPointerOwner::Release()
 {
     if (value != NULL) {
@@ -174,7 +174,7 @@ __declspec(noinline) void ProcessHeapPointerOwner::Release()
     }
 }
 
-// Original: api.dll 0x2016194d
+// FUNCTION: API 0x2016194d
 __declspec(noinline) void ProcessHeapPointerOwner::Replace(void* replacement)
 {
     Release();
@@ -198,7 +198,7 @@ private:
     CriticalSectionStorage* storage;
 };
 
-// Original: api.dll 0x2016105d
+// FUNCTION: API 0x2016105d
 __declspec(noinline) void CriticalSectionLease::Release()
 {
     if (storage != NULL) {
@@ -207,7 +207,7 @@ __declspec(noinline) void CriticalSectionLease::Release()
     }
 }
 
-// Original: api.dll 0x20161937
+// FUNCTION: API 0x20161937
 extern "C" HRESULT __stdcall TransferInterfacePointer(InterfacePointerOwner* owner, IUnknown** source)
 {
     owner->TakeFrom(source);
@@ -227,7 +227,7 @@ private:
     HANDLE value;
 };
 
-// Original: api.dll 0x20160f6d
+// FUNCTION: API 0x20160f6d
 __declspec(noinline) void FileMappingHandleOwner::Close()
 {
     const HANDLE current = value;
@@ -237,28 +237,28 @@ __declspec(noinline) void FileMappingHandleOwner::Close()
     }
 }
 
-// Original: api.dll 0x20160f45
+// FUNCTION: API 0x20160f45
 __declspec(noinline) void FileMappingHandleOwner::Replace(HANDLE replacement)
 {
     Close();
     value = HandleValueRejected(replacement) ? INVALID_HANDLE_VALUE : replacement;
 }
 
-// Original: api.dll 0x20161077
+// FUNCTION: API 0x20161077
 __declspec(noinline) FileMappingHandleOwner* FileMappingHandleOwner::ReplaceAndReturn(HANDLE replacement)
 {
     Replace(replacement);
     return this;
 }
 
-// Original: api.dll 0x20161669
+// FUNCTION: API 0x20161669
 FileMappingHandleOwner* FileMappingHandleOwner::ReplaceThroughOwner(HANDLE replacement)
 {
     ReplaceAndReturn(replacement);
     return this;
 }
 
-// Original: api.dll 0x20161680
+// FUNCTION: API 0x20161680
 __declspec(noinline) FileMappingHandleOwner* FileMappingHandleOwner::TakeFrom(FileMappingHandleOwner* source)
 {
     const HANDLE transferred = source->value;
@@ -278,7 +278,7 @@ private:
     FileMappingHandleOwner handle;
 };
 
-// Original: api.dll 0x20161964
+// FUNCTION: API 0x20161964
 __declspec(noinline) MappedFileOwner* MappedFileOwner::TakeFrom(MappedFileOwner* source)
 {
     view.TakeFrom(&source->view.view);
@@ -286,7 +286,7 @@ __declspec(noinline) MappedFileOwner* MappedFileOwner::TakeFrom(MappedFileOwner*
     return this;
 }
 
-// Original: api.dll 0x20161e65
+// FUNCTION: API 0x20161e65
 extern "C" HRESULT __stdcall TransferMappedFile(MappedFileOwner* owner, MappedFileOwner* source)
 {
     owner->TakeFrom(source);
@@ -294,7 +294,7 @@ extern "C" HRESULT __stdcall TransferMappedFile(MappedFileOwner* owner, MappedFi
 }
 
 #pragma optimize("", on)
-// Original: api.dll 0x2014eb01
+// FUNCTION: API 0x2014eb01
 __declspec(noinline) void CriticalSectionStorage::EnterWhenIdle()
 {
     EnterCriticalSection(&section);
@@ -305,7 +305,7 @@ __declspec(noinline) void CriticalSectionStorage::EnterWhenIdle()
 }
 
 #pragma optimize("s", on)
-// Original: api.dll 0x20161c75
+// FUNCTION: API 0x20161c75
 void CriticalSectionLease::Replace(CriticalSectionStorage* replacement)
 {
     Release();
@@ -324,7 +324,7 @@ private:
     CRITICAL_SECTION counterSection;
 };
 
-// Original: api.dll 0x20161785
+// FUNCTION: API 0x20161785
 __declspec(noinline) void ActivityCounter::AddActivity()
 {
     EnterCriticalSection(&state.section);
@@ -335,7 +335,7 @@ __declspec(noinline) void ActivityCounter::AddActivity()
     LeaveCriticalSection(&state.section);
 }
 
-// Original: api.dll 0x201617cd
+// FUNCTION: API 0x201617cd
 __declspec(noinline) void ActivityCounter::RemoveActivity()
 {
     EnterCriticalSection(&counterSection);
@@ -353,7 +353,7 @@ private:
     ActivityCounter* counter;
 };
 
-// Original: api.dll 0x20161c95
+// FUNCTION: API 0x20161c95
 __declspec(noinline) void ActivityLease::Release()
 {
     if (counter != NULL) {
@@ -362,7 +362,7 @@ __declspec(noinline) void ActivityLease::Release()
     }
 }
 
-// Original: api.dll 0x20161caa
+// FUNCTION: API 0x20161caa
 void ActivityLease::Replace(ActivityCounter* replacement)
 {
     Release();
@@ -371,7 +371,7 @@ void ActivityLease::Replace(ActivityCounter* replacement)
         replacement->AddActivity();
 }
 
-// Original: api.dll 0x20161bdd
+// FUNCTION: API 0x20161bdd
 PrivateHeapPointerOwner* PrivateHeapPointerOwner::ReplaceThroughOwner(void* replacement)
 {
     ReplaceAndReturn(replacement);
@@ -388,7 +388,7 @@ private:
     DWORD stateAt08;
 };
 
-// Original: api.dll 0x20161bf4
+// FUNCTION: API 0x20161bf4
 void ProcessHeapBufferOwner::Reset()
 {
     storage.Release();
@@ -396,35 +396,35 @@ void ProcessHeapBufferOwner::Reset()
     stateAt04 = 0;
 }
 
-// Original: api.dll 0x20161c5e
+// FUNCTION: API 0x20161c5e
 PrefixedBufferOwner* PrefixedBufferOwner::ReplaceThroughOwner(void* replacement)
 {
     ReplaceAndReturn(replacement);
     return this;
 }
 
-// Original: api.dll 0x20161d26
+// FUNCTION: API 0x20161d26
 ProcessHeapPointerOwner* ProcessHeapPointerOwner::ReplaceAndReturn(void* replacement)
 {
     Replace(replacement);
     return this;
 }
 
-// Original: api.dll 0x20162571
+// FUNCTION: API 0x20162571
 __declspec(noinline) void MappedFileOwner::Close()
 {
     handle.Close();
     view.Release();
 }
 
-// Original: api.dll 0x20162fd5
+// FUNCTION: API 0x20162fd5
 void __stdcall InterfacePointerOwner::ReleaseIfPresent(InterfacePointerOwner* owner)
 {
     if (owner != NULL)
         owner->Release();
 }
 
-// Original: api.dll 0x20163585
+// FUNCTION: API 0x20163585
 void __stdcall MappedFileOwner::CloseIfPresent(MappedFileOwner* owner)
 {
     if (owner != NULL)

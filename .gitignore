@@ -25,3 +25,11 @@
 
 # Generated dashboard embeds local evidence and original listings.
 /tools/re-dashboard/dist/
+
+# Local VC8 toolchain, CMake build output, and reccmp environment.
+/tools/vs2005/
+/build/
+/.venv/
+reccmp-user.yml
+reccmp-build.yml
+__pycache__/

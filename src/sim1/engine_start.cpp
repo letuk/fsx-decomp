@@ -11,7 +11,8 @@ typedef char CheckAutoStartCrankTime[offsetof(IntegrationHistory, autoStartCrank
 typedef char CheckAutoStartArm[offsetof(IntegrationHistory, autoStartArm) == 0x824 ? 1 : -1];
 typedef char CheckElectricalOverride[offsetof(ElectricalRuntime, fallbackAvailability) == 0x244 ? 1 : -1];
 
-// Original: sim1.dll 0x20c214b0. The original also receives the starter record in EBX.
+// The original also receives the starter record in EBX.
+// FUNCTION: SIM1 0x20c214b0
 void UpdateEngineStarterPower(const FlightDynamics& airplane, int engineNumber)
 {
     IntegrationHistory& history = *airplane.history;
@@ -30,7 +31,7 @@ void UpdateEngineStarterPower(const FlightDynamics& airplane, int engineNumber)
     }
 }
 
-// Original: sim1.dll 0x20c2a130.
+// FUNCTION: SIM1 0x20c2a130
 __declspec(noinline) static double __stdcall AdvanceEngineControl(double current, double target, double rate, double step)
 {
     if (current < target) {
@@ -44,7 +45,8 @@ __declspec(noinline) static double __stdcall AdvanceEngineControl(double current
     return current;
 }
 
-// Original: sim1.dll 0x20c2d410. The shared start event and effects dispatch use the owning adapter.
+// The shared start event and effects dispatch use the owning adapter.
+// FUNCTION: SIM1 0x20c2d410
 void UpdateTurbineAutoStart(FlightDynamics& airplane, EngineForceRecord& engine, TurbineEngineState& turbine,
                             unsigned engineIndex, double step, TurbineStartActions& actions)
 {
@@ -131,7 +133,8 @@ static __forceinline unsigned CountRunningEngines(const IntegrationHistory& hist
     return running;
 }
 
-// Original: sim1.dll 0x20c211c0. The shared message renderer remains an adapter call.
+// The shared message renderer remains an adapter call.
+// FUNCTION: SIM1 0x20c211c0
 void ToggleAutomaticEngineStart(FlightDynamics& airplane, unsigned result, TurbineStartActions& actions)
 {
     IntegrationHistory* history = airplane.history;
