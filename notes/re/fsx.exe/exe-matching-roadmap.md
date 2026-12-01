@@ -1,5 +1,99 @@
 # FSX EXE matching roadmap
 
+## 2026-12-01 local CMake build (VC8 RTM, `cmake --preset vc8`)
+
+The host build carries the original link profile and release packaging and
+supersedes the VM golden as the working reference. reccmp: 52/52 functions
+paired and aligned at their original addresses, 51 at 100.00 %, accuracy
+99.99 %; reccmp-datacmp: 39 variables, no issues.
+
+Whole-image comparison (`build/fsx.exe` against the original, both 0x29e000
+bytes of image): headers, Rich header, section table, the initial `.data`
+image, all `.bss` addresses, the complete `.rsrc` section (311 resources,
+directory and data layout) and the debug record shape match. 785 file bytes
+differ, plus the 9280-byte Authenticode signature that only the original has:
+
+| Bytes | Location | Cause |
+|---:|---|---|
+| 4+4+17 | header timestamp, debug directory timestamp, RSDS GUID/age | link time; not reproducible from source |
+| 2+5 | PE checksum, security directory entry | Microsoft Authenticode signature; not reproducible |
+| ~1000 region | IAT initial values, import descriptors, hint/name table | name table follows selection order (see below) |
+| 2+2+2+2 | IAT `0x010010f8`/`0x01001104`, thunks `0x010021ae`/`0x01002c3a` | MFC `#5230` and `#1207` swapped |
+| 2 | `0x01001e0b` | ShowErrorMessage `TEST EAX,EAX` vs `CMP EAX,EBX` |
+
+Build inputs (CMakeLists.txt, `fsx` target):
+
+- `/GR-`; `/OPT:REF /OPT:ICF /OPT:NOWIN98 /FUNCTIONPADMIN:5 /BASE:0x01000000
+  /STACK:0x40000,0x2000 /MERGE:.rdata=.text`, header flags and 5.2 versions.
+  `/OPT:NOWIN98` gives the original 512-byte file alignment.
+- `/PDBALTPATH:.\build\release\symbols\intermediate\fsx.pdb`: the 69-byte
+  debug record reserves the original space before SafeSEH (codeview-gap.md).
+- `src/fsx/function_order.txt` (`/ORDER`): application functions, CObject/ATL
+  helpers and the 66 MFC thunks. The current-message callback has C linkage;
+  with C++ external linkage LTCG emits the two dynamic initializers in the
+  opposite order, and a `static` callback cannot be ordered. C stdcall names
+  are written without the leading underscore (`GetCurrentMessage@0`).
+- Libraries `atls.lib mfcs80.lib mfc80.lib msvcrt.lib` first: ATL getter pointer
+  leads `.data`, all 32 CRT IAT slots and all 80 import thunk addresses match.
+- `src/fsx/import_order.rsp`: 102 `/INCLUDE:__imp_...` lines (kernel32, MFC
+  without AfxWinMain, three CRT imports) calibrated for the local linker. The
+  linker applies a fixed positional permutation to the selection order when it
+  assigns IAT slots, but writes the hint/name table in selection order. The
+  file is the inverse of that permutation; IAT slots are right, the name table
+  order is not. An original-order selection gives the opposite trade-off. The
+  original has both in the same order, which these inputs cannot reproduce.
+- LTCG orders `.bss` and the dynamic initializers by symbol name. The
+  application object is named `theApp` (MFC wizard convention); with
+  `g_fsxApp` the window and application objects swap.
+- `_afxForceEXCLUDE` is defined in application_interface.cpp, so MFC's
+  nolib.obj is not linked: the original Rich header has one native C++ library
+  object fewer, and its unreferenced four-byte variable sits at `0x01004380`
+  before the getter. This restores every `.bss` address and the `.data`
+  virtual size 0x4a0.
+- `src/fsx/fsx.rc`: version information as source; icons, cursors, Game
+  Explorer data and manifests extracted at build time from the local original
+  with scripts/extract-pe-resources.py (not committed). Statement order
+  reproduces the original icon image numbering.
+- Post-build packaging (`FSX_PACKAGE`, default ON):
+  scripts/update-pe-resources.py rewrites `.rsrc` with
+  BeginUpdateResource/EndUpdateResource. The original resource directories all
+  have version 4.0, which the API writes and cvtres does not; the rewritten
+  section is byte-identical. Then BinPlace 6.1.6920.0 from the WDK 7.1
+  (scripts/setup-binplace.ps1) shortens the debug record to `fsx.pdb` with the
+  40 zero bytes of the original and sets the checksum.
+
+Checked and rejected on the host:
+
+- VS2005 SP1 compiler and linker (14.00/8.00.50727.762, extracted with 7-Zip
+  into a scratch directory, not installed): output identical to RTM except
+  build metadata. SP1 is not needed for fsx.exe.
+- Status-check forms for ShowErrorMessage: early return, bool flag, `int`,
+  split direct-copy branch, shared status with and without `S_OK` initializer,
+  a display helper (static and forced inline), inverted branch conditions
+  (four forms), all 120 orders of the five
+  local declarations. All keep `CMP EAX,EBX` or enlarge the difference.
+- Renaming the ShowErrorMessage helper class and method (10 x 3 names) or the
+  function itself (5 names): no change at `0x01001e0b`.
+- Import name table versus IAT: the original also permutes msvcr80, user32
+  and ole32 (name rank by IAT slot: msvcr80 identical to ours; user32
+  `[1,2,0]`, ole32 `[1,0]`), but kernel32 is the identity. The local linker
+  always reverses a leading group of kernel32 names (`[7,5,4,3,2,1,0,8,...,6]`
+  with the current selection, `[2,1,0,4,...]` without any Windows selection),
+  independent of selection content and position, `/ORDER`, ICF, function
+  padding and the entry INCLUDE.
+- Placing AfxWinMain's IAT slot: it is always assigned `0x010010f8`; dropping or
+  moving neighbouring selections does not move it, and selecting it moves its
+  thunk.
+- Building without LTCG: most functions change.
+- Public symbols: the Microsoft symbol server has no PDB for this image
+  (`fsx.pdb/B08C0927413B4DA5BED4B287A2E2B7B21`, 2026-12-01: `fsx.pdb`,
+  `fsx.pd_` and `file.ptr` return 404), so the original section contributions
+  and link order are not available.
+- Separate translation units for version checks, error box and OLE filter:
+  `.rdata` grows by 16 bytes and InitializeOleAndMessageFilter changes.
+
+## 2026-11-03 VM plan
+
 Updated 2026-11-03. Scope: fsx.exe only; DLL implementation work is separate.
 Original SHA256:
 61FAE3F2B6F4338BB9D45FCC87A8FCAA1C56876088BFD9DD2BF950B1C5A57735.

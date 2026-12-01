@@ -1,0 +1,165 @@
+// Resource script for fsx.exe, reconstructed from the original .rsrc section.
+//
+// The version information is reconstructed here. The icons, cursors, Game
+// Explorer definition (GDF) data and the two manifests are binary or
+// tool-generated assets; the build extracts them from the local original image
+// with scripts/extract-pe-resources.py into the directory that is passed to rc
+// with /i (see CMakeLists.txt). Without the original image the build defines
+// FSX_NO_ORIGINAL_ASSETS and compiles only the version information.
+//
+// rc numbers the icon and cursor images in statement order. This order
+// reproduces the original numbering: the English icon group (images 1-12), the
+// four cursors (13-16), then the icon group of every further language in the
+// order below (17-240). All languages use sublanguage 1; the Platform SDK of
+// VC8 names only some of them.
+
+#include <winresrc.h>
+
+#define IDI_FSX                         101
+#define IDC_FSX_CURSOR_1                102
+#define IDC_FSX_CURSOR_2                103
+#define IDC_FSX_CURSOR_3                104
+#define IDC_FSX_CURSOR_4                105
+#define IDR_COMMON_CONTROLS_MANIFEST    101
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+#ifndef FSX_NO_ORIGINAL_ASSETS
+IDI_FSX             ICON    "GROUP_ICON_101_1033.ico"
+IDC_FSX_CURSOR_1    CURSOR  "GROUP_CURSOR_102_1033.cur"
+IDC_FSX_CURSOR_2    CURSOR  "GROUP_CURSOR_103_1033.cur"
+IDC_FSX_CURSOR_3    CURSOR  "GROUP_CURSOR_104_1033.cur"
+IDC_FSX_CURSOR_4    CURSOR  "GROUP_CURSOR_105_1033.cur"
+__GDF_XML           DATA    "DATA___GDF_XML_1033.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1033.bin"
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 10,0,61637,0
+ PRODUCTVERSION 10,0,61637,0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0x0L
+ FILEOS VOS__WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Microsoft Flight Simulator\256"
+            VALUE "CompanyName", "Microsoft Corp."
+            VALUE "InternalName", "fsx"
+            VALUE "LegalCopyright", "Copyright \251 Microsoft Corporation. All rights reserved."
+            VALUE "LegalTrademarks", "Microsoft\256 is a registered trademark of Microsoft Corporation."
+            VALUE "OriginalFilename", "fsx.exe"
+            VALUE "ProductName", "Microsoft\256 Flight Simulator X"
+            VALUE "FileVersion", "10.0.61637.0 (FSX-Xpack.20070926-1421)"
+            VALUE "ProductVersion", "10.0.61637.0 (FSX-Xpack.20070926-1421)"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+#ifndef FSX_NO_ORIGINAL_ASSETS
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "MANIFEST_1_1033.manifest"
+IDR_COMMON_CONTROLS_MANIFEST       RT_MANIFEST "MANIFEST_101_1033.manifest"
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1024.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1024.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1024.bin"
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_TRADITIONAL
+IDI_FSX             ICON    "GROUP_ICON_101_1028.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1028.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1028.bin"
+
+LANGUAGE LANG_DANISH, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1030.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1030.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1030.bin"
+
+LANGUAGE LANG_FINNISH, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1035.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1035.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1035.bin"
+
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+IDI_FSX             ICON    "GROUP_ICON_101_1036.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1036.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1036.bin"
+
+LANGUAGE LANG_GERMAN, SUBLANG_GERMAN
+IDI_FSX             ICON    "GROUP_ICON_101_1031.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1031.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1031.bin"
+
+LANGUAGE LANG_ITALIAN, SUBLANG_ITALIAN
+IDI_FSX             ICON    "GROUP_ICON_101_1040.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1040.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1040.bin"
+
+LANGUAGE LANG_JAPANESE, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1041.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1041.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1041.bin"
+
+LANGUAGE LANG_KOREAN, SUBLANG_KOREAN
+IDI_FSX             ICON    "GROUP_ICON_101_1042.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1042.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1042.bin"
+
+LANGUAGE LANG_NORWEGIAN, SUBLANG_NORWEGIAN_BOKMAL
+IDI_FSX             ICON    "GROUP_ICON_101_1044.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1044.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1044.bin"
+
+LANGUAGE LANG_SPANISH, SUBLANG_SPANISH
+IDI_FSX             ICON    "GROUP_ICON_101_1034.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1034.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1034.bin"
+
+LANGUAGE LANG_SWEDISH, SUBLANG_SWEDISH
+IDI_FSX             ICON    "GROUP_ICON_101_1053.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1053.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1053.bin"
+
+LANGUAGE LANG_GREEK, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1032.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1032.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1032.bin"
+
+LANGUAGE LANG_POLISH, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1045.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1045.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1045.bin"
+
+LANGUAGE LANG_CZECH, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1029.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1029.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1029.bin"
+
+LANGUAGE LANG_SLOVAK, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1051.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1051.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1051.bin"
+
+LANGUAGE LANG_RUSSIAN, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1049.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1049.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1049.bin"
+
+LANGUAGE LANG_HUNGARIAN, SUBLANG_DEFAULT
+IDI_FSX             ICON    "GROUP_ICON_101_1038.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1038.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1038.bin"
+
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+IDI_FSX             ICON    "GROUP_ICON_101_1046.ico"
+__GDF_XML           DATA    "DATA___GDF_XML_1046.bin"
+__GDF_THUMBNAIL     DATA    "DATA___GDF_THUMBNAIL_1046.bin"
+#endif

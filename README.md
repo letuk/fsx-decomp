@@ -59,8 +59,11 @@ the evidence and open questions for `fsx.exe`.
 ## Local build and reccmp
 
 Modules that have a reccmp target build on the host with Visual C++ 2005 RTM
-(cl 14.00.50727.42) through CMake and Ninja. The build links only the
-reconstructed functions; [reccmp](https://github.com/isledecomp/reccmp) then
+(cl 14.00.50727.42) through CMake and Ninja. A DLL target links only the
+reconstructed functions. `fsx.exe` is linked as a complete program with the
+original link profile, function order and import selection (see
+[the fsx.exe roadmap](notes/re/fsx.exe/exe-matching-roadmap.md)).
+[reccmp](https://github.com/isledecomp/reccmp) then
 compares every annotated function with the original. Every module with
 reconstructed source has a target: `API`, `FE`, `FSX`, `G2D`, `GPS`, `SIM1` and
 `SIMSCHEDULER`.
@@ -80,6 +83,19 @@ One-time setup, from the repository root:
 administrative MSI extraction. Nothing is installed. `setup-reccmp.ps1`
 installs a pinned reccmp into `.venv` and writes `reccmp-user.yml` with the
 paths of the originals.
+
+Optional, for the release packaging of `fsx.exe` (7-Zip and the WDK 7.1 image
+at `tools/GRMWDK_EN_7600_1.ISO`):
+
+```powershell
+./scripts/setup-binplace.ps1
+```
+
+It extracts BinPlace from the ISO into `tools/binplace` with 7-Zip; nothing is
+installed. Without it, `fsx.exe` keeps its longer debug record. The `fsx.exe`
+build also extracts the icons, cursors, Game Explorer data and manifests from
+`original/fsx.exe` into `build/fsx-resources`; these assets are not part of
+the repository.
 
 Build and compare:
 

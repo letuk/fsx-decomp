@@ -22,6 +22,10 @@ private:
     char text[512];
 };
 
+// Known residual: at +0xdb (0x01001e0b) the original tests the status with
+// TEST EAX,EAX; this build emits CMP EAX,EBX (EBX holds zero). VC8 RTM and SP1
+// produce the same bytes. Early-return, bool-flag, int and split-branch forms
+// were tried locally; they keep CMP or produce larger differences.
 // FUNCTION: FSX 0x01001d30
 extern "C" DWORD __stdcall ShowErrorMessage(UINT errorId, ULONG_PTR messageArgument,
     const char* caption, DWORD messageBoxStyle, WORD iconResourceId,
@@ -31,6 +35,7 @@ extern "C" DWORD __stdcall ShowErrorMessage(UINT errorId, ULONG_PTR messageArgum
     DWORD result = 0;
     ErrorFormatString resource;
     char messageText[1024];
+
     HRESULT formatStatus = S_OK;
 
     if (hStringResourceModule != NULL) {
@@ -45,33 +50,34 @@ extern "C" DWORD __stdcall ShowErrorMessage(UINT errorId, ULONG_PTR messageArgum
         }
     } else {
         formatStatus = StringCchPrintfA(messageText, sizeof(messageText),
+            // STRING: FSX 0x01001384
             "Error ID = %d\r\n%s", errorId, messageArgument);
     }
-    const bool directText = hStringResourceModule != NULL && errorId == 0;
-    if (directText || (static_cast<DWORD>(formatStatus) & 0x80000000UL) == 0) {
-        parameters.cbSize = sizeof(parameters);
-        if (pfnGetApplication != NULL) {
-            Application* application = pfnGetApplication();
-            parameters.hwndOwner = GetLastActivePopup(application->GetWindowHandle(0));
-        } else {
-            parameters.hwndOwner = NULL;
-        }
-        parameters.lpszText = messageText;
-        parameters.lpszCaption = (*caption != '\0') ? caption : NULL;
-        parameters.dwStyle = messageBoxStyle | MB_SETFOREGROUND | MB_USERICON;
-        parameters.hInstance = AfxGetModuleState()->m_hCurrentInstanceHandle;
-        parameters.lpszIcon = MAKEINTRESOURCEA(iconResourceId);
-        parameters.hwndOwner = NULL;
-        parameters.dwStyle = (parameters.dwStyle & ~MB_USERICON) | MB_TOPMOST | MB_ICONWARNING;
+    if (FAILED(formatStatus))
+        return result;
 
-        HANDLE thread = CreateThread(NULL, 0,
-            reinterpret_cast<LPTHREAD_START_ROUTINE>(&MessageBoxIndirectA),
-            &parameters, 0, NULL);
-        if (thread != NULL) {
-            WaitForSingleObject(thread, INFINITE);
-            GetExitCodeThread(thread, &result);
-            CloseHandle(thread);
-        }
+    parameters.cbSize = sizeof(parameters);
+    if (pfnGetApplication != NULL) {
+        Application* application = pfnGetApplication();
+        parameters.hwndOwner = GetLastActivePopup(application->GetWindowHandle(0));
+    } else {
+        parameters.hwndOwner = NULL;
+    }
+    parameters.lpszText = messageText;
+    parameters.lpszCaption = (*caption != '\0') ? caption : NULL;
+    parameters.dwStyle = messageBoxStyle | MB_SETFOREGROUND | MB_USERICON;
+    parameters.hInstance = AfxGetModuleState()->m_hCurrentInstanceHandle;
+    parameters.lpszIcon = MAKEINTRESOURCEA(iconResourceId);
+    parameters.hwndOwner = NULL;
+    parameters.dwStyle = (parameters.dwStyle & ~MB_USERICON) | MB_TOPMOST | MB_ICONWARNING;
+
+    HANDLE thread = CreateThread(NULL, 0,
+        reinterpret_cast<LPTHREAD_START_ROUTINE>(&MessageBoxIndirectA),
+        &parameters, 0, NULL);
+    if (thread != NULL) {
+        WaitForSingleObject(thread, INFINITE);
+        GetExitCodeThread(thread, &result);
+        CloseHandle(thread);
     }
     return result;
 }

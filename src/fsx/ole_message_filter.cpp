@@ -3,6 +3,7 @@
 #include <afxole.h>
 #include <stddef.h>
 
+// VTABLE: FSX 0x01001458
 class FSXMessageFilter : public COleMessageFilter {
 public:
     FSXMessageFilter()
@@ -15,9 +16,14 @@ public:
         EnableNotRespondingDialog(FALSE);
     }
     // Original vtable +0x60 -> 0x010018d0: MOV EAX,1; RET 4.
+    // FUNCTION: FSX 0x010018d0
     virtual BOOL OnMessagePending(const MSG*) { return TRUE; }
 };
 
+// SYNTHETIC: FSX 0x010018a0
+// FSXMessageFilter::`scalar deleting destructor'
+
+// FUNCTION: FSX 0x010018e0
 BOOL InitializeOleAndMessageFilter()
 {
     if (FAILED(CoInitialize(NULL)))

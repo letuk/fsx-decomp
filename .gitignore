@@ -28,6 +28,7 @@
 
 # Local VC8 toolchain, CMake build output, and reccmp environment.
 /tools/vs2005/
+/tools/binplace/
 /build/
 /.venv/
 reccmp-user.yml
