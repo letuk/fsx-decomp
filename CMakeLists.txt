@@ -155,3 +155,26 @@ fsx_add_module(sim1 ID SIM1
     LIBRARIES api-import util-import)
 
 reccmp_configure()
+
+# Compare every target with reccmp after each build and write HTML reports to
+# build/reports (index.html links the per-target reports). Turn off with
+# -DFSX_RECCMP_REPORTS=OFF; the reccmp target stays available to run it on demand.
+option(FSX_RECCMP_REPORTS "Run reccmp and write HTML reports as part of every build" ON)
+set(FSX_RECCMP_PYTHON "${CMAKE_CURRENT_SOURCE_DIR}/.venv/Scripts/python.exe"
+    CACHE FILEPATH "Python interpreter with reccmp installed (see scripts/setup-reccmp.ps1)")
+if(EXISTS "${FSX_RECCMP_PYTHON}")
+    get_property(reccmp_targets GLOBAL PROPERTY RECCMP_TARGETS)
+    if(FSX_RECCMP_REPORTS)
+        set(reccmp_all ALL)
+    endif()
+    add_custom_target(reccmp ${reccmp_all}
+        COMMAND "${FSX_RECCMP_PYTHON}" "${CMAKE_CURRENT_SOURCE_DIR}/scripts/reccmp-run.py"
+            reccmp --all --silent
+        WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
+        COMMENT "Comparing all targets with reccmp; reports in ${CMAKE_BINARY_DIR}/reports"
+        USES_TERMINAL
+        VERBATIM)
+    add_dependencies(reccmp ${reccmp_targets})
+else()
+    message(STATUS "reccmp reports disabled: ${FSX_RECCMP_PYTHON} not found (run scripts/setup-reccmp.ps1)")
+endif()

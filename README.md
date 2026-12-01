@@ -86,15 +86,26 @@ Build and compare:
 ```powershell
 cmake --preset vc8
 cmake --build --preset vc8
-cd build
-../.venv/Scripts/python.exe ../scripts/reccmp-run.py reccmp --target SIM1
 ```
 
-Add `--verbose 0x<address>` to show the diff of one function, or
-`--html report.html` for a browsable report. `scripts/reccmp-run.py` runs any
-reccmp tool (`reccmp`, `datacmp`, `vtable`, `stackcmp`, ...) with a fix for
-modules that export by ordinal only. reccmp itself mishandles such export
-tables.
+Every build ends by comparing all targets with reccmp and writes HTML reports
+to `build/reports`. Open `build/reports/index.html` for links to the reports
+of all targets. Configure with `-DFSX_RECCMP_REPORTS=OFF` to skip this step.
+`cmake --build --preset vc8 --target reccmp` then runs it on demand.
+
+To compare a single target or inspect one function, run reccmp from `build`:
+
+```powershell
+cd build
+../.venv/Scripts/python.exe ../scripts/reccmp-run.py reccmp --target SIM1
+../.venv/Scripts/python.exe ../scripts/reccmp-run.py reccmp --target SIM1 --verbose 0x20c2c4e0
+```
+
+A run with `--target` also writes `reports/<TARGET>.html` unless `--html`
+names another file or `--verbose` is set. `--all` compares every target.
+`scripts/reccmp-run.py` runs any reccmp tool (`reccmp`, `datacmp`, `vtable`,
+`stackcmp`, ...) with a fix for modules that export by ordinal only. reccmp
+itself mishandles such export tables.
 
 Annotate source with reccmp markers directly above each definition, such as
 `// FUNCTION: SIM1 0x20c4f620` or `// GLOBAL: SIM1 0x20c7c180`. The target ID
